@@ -3,6 +3,7 @@ import { buildCategoryHref } from './utils/products';
 import { TOPICS, topicHrefFor, topicsIndexHref } from './data/topics';
 import { CUSTOM_SUBTOPICS } from './data/_custom-cluster';
 import { CUSTOM_MEGA_MENU } from './data/_custom-mega-menu';
+import { APPLICATION_LINES } from './data/_applications-cluster';
 
 export const headerData = {
   links: [
@@ -44,6 +45,20 @@ export const headerData = {
         { text: 'Plastics Recycling', href: getPermalink('/industries/plastics-recycling') },
         { text: 'Converting', href: getPermalink('/industries/converting') },
         { text: 'Metalworking', href: getPermalink('/industries/metalworking') },
+      ],
+    },
+    {
+      // /applications/ — the buyer-dimension silo (application × material ×
+      // machine). Sits next to /industries/ because a buyer chooses a knife
+      // either by the sector they work in or by the line they run.
+      text: 'Applications',
+      href: getPermalink('/applications'),
+      links: [
+        { text: 'All Production Lines', href: getPermalink('/applications') },
+        ...APPLICATION_LINES.map((line) => ({
+          text: line.title,
+          href: getPermalink(`/applications/${line.slug}`),
+        })),
       ],
     },
     {
@@ -90,6 +105,17 @@ export const footerData = {
         { text: 'Plastics Recycling', href: getPermalink('/solutions#plastics-recycling') },
         { text: 'Converting', href: getPermalink('/solutions#converting') },
         { text: 'Metalworking', href: getPermalink('/solutions#metalworking') },
+      ],
+    },
+    {
+      // Buyer-dimension silo — application (line) × material × machine.
+      title: 'Applications',
+      links: [
+        { text: 'All Production Lines', href: getPermalink('/applications') },
+        ...APPLICATION_LINES.map((line) => ({
+          text: line.title,
+          href: getPermalink(`/applications/${line.slug}`),
+        })),
       ],
     },
     {

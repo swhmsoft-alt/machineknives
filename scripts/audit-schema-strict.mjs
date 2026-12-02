@@ -9,12 +9,15 @@ import { glob } from 'glob';
 
 // ─── 路由白名单（基于 src/pages 实际目录）─────────────────────────────────
 const SCHEMA_PERMISSIONS = {
-  '/products/':   ['Product', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
-  '/services/':   ['Service', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
+  '/products/': ['Product', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
+  '/services/': ['Service', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
   '/industries/': ['Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'WebPage', 'ItemList'],
   // /custom/ — the custom blade engineering silo. Content-only: no Product /
   // Offer / Service entities are allowed on these routes.
-  '/custom/':     ['Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'WebPage', 'ItemList'],
+  '/custom/': ['Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'WebPage', 'ItemList'],
+  // /applications/ — the buyer-dimension silo (application × material × machine).
+  // Content-only: no Product / Offer / Service entities on these routes.
+  '/applications/': ['Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'WebPage', 'ItemList'],
 };
 
 // 未知路径的兜底白名单（绝对禁止 Product / Offer / Service 等高危商业实体）
@@ -28,11 +31,25 @@ const SAFE_FALLBACK_TYPES = ['WebPage', 'Article', 'BreadcrumbList', 'FAQPage', 
 //   （见 src/lib/schema.ts → buildB2bOffer()），必须与 src/lib/schema.ts
 //   的 GLOBAL_TYPES 保持同步。
 const GLOBAL_TYPES = [
-  'Organization', 'WebSite', 'ImageObject', 'SearchAction',
-  'ListItem', 'HowToStep', 'Question', 'Answer', 'Offer',
-  'ContactPoint', 'ContactPage', 'Brand', 'Person', 'Country',
-  'PostalAddress', 'GeoCoordinates', 'OpeningHoursSpecification',
-  'PriceSpecification', 'MonetaryAmount',
+  'Organization',
+  'WebSite',
+  'ImageObject',
+  'SearchAction',
+  'ListItem',
+  'HowToStep',
+  'Question',
+  'Answer',
+  'Offer',
+  'ContactPoint',
+  'ContactPage',
+  'Brand',
+  'Person',
+  'Country',
+  'PostalAddress',
+  'GeoCoordinates',
+  'OpeningHoursSpecification',
+  'PriceSpecification',
+  'MonetaryAmount',
 ];
 
 // 阈值（基线后调整）
@@ -58,9 +75,7 @@ function classifyRoute(relPath) {
   const normalizedInput = relPath.replace(/\\/g, '/');
   // 去掉第一段（如 dist/ 或 dist-test/）
   const stripped = normalizedInput.replace(/^[^/]+\//, '');
-  const normalized = '/' + stripped
-    .replace(/\/index\.html$/, '/')
-    .replace(/\.html$/, '');
+  const normalized = '/' + stripped.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
   for (const prefix of Object.keys(SCHEMA_PERMISSIONS)) {
     if (normalized.includes(prefix)) {
       return { matched: prefix, allowed: SCHEMA_PERMISSIONS[prefix], isKnown: true };
@@ -99,7 +114,7 @@ function audit() {
 
   for (const file of htmlFiles) {
     const html = fs.readFileSync(file, 'utf8');
-    const jsonLdBlocks = [...html.matchAll(JSON_LD_RE)].map(m => m[1]);
+    const jsonLdBlocks = [...html.matchAll(JSON_LD_RE)].map((m) => m[1]);
     if (jsonLdBlocks.length === 0) continue;
 
     stats.filesWithSchema++;

@@ -15,12 +15,7 @@
 // by ~/layouts/Layout.astro.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import {
-  buildCategoryHref,
-  getCategoryMeta,
-  humanizeSlugSegment,
-  type Level1Category,
-} from '~/utils/products';
+import { buildCategoryHref, getCategoryMeta, humanizeSlugSegment, type Level1Category } from '~/utils/products';
 import { getPermalink } from '~/utils/permalinks';
 
 export interface BreadcrumbItem {
@@ -60,6 +55,10 @@ const STATIC_PAGE_LABELS: Record<string, string> = {
   // navigation label ("Custom Engineering") so the visible breadcrumb, the
   // JSON-LD BreadcrumbList and the menu entry never disagree.
   custom: 'Custom Engineering',
+  // /applications/ — the buyer-dimension silo. Kept identical to the
+  // navigation label ("Applications") so the visible breadcrumb, the
+  // JSON-LD BreadcrumbList and the menu entry never disagree.
+  applications: 'Applications',
 };
 
 /**
@@ -86,11 +85,25 @@ const CUSTOM_CLUSTER_LABELS: Record<string, string> = {
   'heavy-duty-granulator-rotors': 'Granulator Rotors',
 };
 
+/**
+ * Labels for the /applications/<line>/ and /applications/<line>/<solution>/
+ * segments. The line titles are long engineering headlines, so the breadcrumb
+ * uses the short label from the data file rather than a humanized slug (which
+ * would read "Plastics Granulating And Shredding").
+ */
+const APPLICATION_LABELS: Record<string, string> = {
+  'plastics-granulating-and-shredding': 'Plastics Granulating & Shredding',
+  'glass-filled-nylon-rotor-knives': 'Glass-Filled Nylon Rotor Knives',
+};
+
 const HOME_LABEL = 'Home';
 
 /** Normalise a pathname so the helpers below can split it reliably. */
 function normalize(pathname: string): string[] {
-  return pathname.split('/').map((s) => s.trim()).filter(Boolean);
+  return pathname
+    .split('/')
+    .map((s) => s.trim())
+    .filter(Boolean);
 }
 
 /**
@@ -105,6 +118,10 @@ function resolveSegmentLabel(segment: string, parentSegments: readonly string[])
   // Custom cluster segment (/custom/<subtopic>/ or /custom/<subtopic>/<leaf>/).
   if (parentSegments[0] === 'custom' && parentSegments.length >= 1 && parentSegments.length <= 2) {
     return CUSTOM_CLUSTER_LABELS[segment];
+  }
+  // Application cluster segment (/applications/<line>/ or /applications/<line>/<solution>/).
+  if (parentSegments[0] === 'applications' && parentSegments.length >= 1 && parentSegments.length <= 2) {
+    return APPLICATION_LABELS[segment];
   }
   // Static page label — only when at the top level (length 0 → length 1).
   if (parentSegments.length === 0) {

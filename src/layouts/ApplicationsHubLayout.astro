@@ -1,0 +1,161 @@
+---
+// ApplicationsHubLayout.astro — /applications/
+//
+// The production-line hub. Lists every line in the cluster and the
+// three-dimensional pages that hang off it. Thin binding shell: all content
+// comes from ~/data/_applications-cluster.ts.
+import PageLayout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import Features from '~/components/widgets/Features.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
+
+import CustomRfqWorkbench from '~/components/widgets/CustomRfqWorkbench.astro';
+
+import {
+  APPLICATION_LINES,
+  APPLICATION_SOLUTIONS,
+  APPLICATIONS_HUB,
+  APPLICATIONS_LAST_REVIEWED,
+} from '~/data/_applications-cluster';
+
+import { generatePageSchema, buildArticle, buildFaqPage } from '~/lib/schema';
+
+const SITE_URL = 'https://custommachineknives.com';
+const PAGE_URL = `${SITE_URL}/applications/`;
+
+/** Lines that actually have at least one published solution page. */
+const publishedLines = APPLICATION_LINES.filter((line) =>
+  APPLICATION_SOLUTIONS.some((solution) => solution.line === line.slug)
+);
+
+const HUB_FAQS = [
+  {
+    title: 'How do I choose the right blade for my line?',
+    description:
+      'Start from the production line, then narrow by the material you cut and the machine the blade has to fit. Each line page lists the machine families, the dimensional tolerances, the grade and coating options, and the failure modes that line actually produces.',
+  },
+  {
+    title: 'Can I still order by blade type?',
+    description:
+      'Yes. The full catalogue by blade type is under /products/, and the custom engineering silo under /custom/ carries the reverse-engineering, print-to-part, materials and coating specifications. The application pages sit alongside them and cross-link into both.',
+  },
+  {
+    title: 'Do you reverse-engineer blades from a worn sample?',
+    description:
+      'Yes. Send one worn or failed blade plus the machine model and cutting conditions. The edge profile is recovered on a CMM and an optical projector, the composition by spectrometry and the hardness by Rockwell testing, and the result is a signed 2D approval drawing.',
+  },
+];
+
+/** Hub JSON-LD — WebPage + Article + ItemList of the published lines. */
+const graph = generatePageSchema('webpage', '/applications/', () => [
+  {
+    '@type': 'WebPage',
+    '@id': `${PAGE_URL}#webpage`,
+    url: PAGE_URL,
+    name: APPLICATIONS_HUB.metaTitle,
+    description: APPLICATIONS_HUB.metaDescription,
+    dateModified: APPLICATIONS_LAST_REVIEWED,
+    isPartOf: { '@id': `${SITE_URL}#website` },
+  },
+  buildArticle({
+    headline: APPLICATIONS_HUB.title,
+    description: APPLICATIONS_HUB.metaDescription,
+    dateModified: APPLICATIONS_LAST_REVIEWED,
+    author: { name: 'Custom Machine Knives Engineering', url: `${SITE_URL}/about/` },
+    publisher: { name: 'Custom Machine Knives' },
+    url: PAGE_URL,
+    image: `${SITE_URL}/images/industries/index/six-sectors-overview.webp`,
+  }),
+  {
+    '@type': 'ItemList',
+    name: 'Production lines with published machine knife specifications',
+    itemListElement: publishedLines.map((line, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: line.title,
+      url: `${PAGE_URL}${line.slug}/`,
+    })),
+  },
+  buildFaqPage(HUB_FAQS.map((faq) => ({ q: faq.title, a: faq.description }))),
+]);
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+
+const metadata = {
+  title: APPLICATIONS_HUB.metaTitle,
+  description: APPLICATIONS_HUB.metaDescription,
+  dateModified: APPLICATIONS_LAST_REVIEWED,
+  openGraph: {
+    images: [{ url: '/images/industries/index/six-sectors-overview.webp' }],
+  },
+};
+
+const lineCards = publishedLines.map((line) => {
+  const solutions = APPLICATION_SOLUTIONS.filter((solution) => solution.line === line.slug);
+  return {
+    title: line.title,
+    description:
+      `<strong>${solutions.length} published specification${solutions.length === 1 ? '' : 's'}.</strong> ${line.lead} ` +
+      `<a href="/applications/${line.slug}/" class="text-primary hover:underline font-semibold">Open the line →</a>`,
+    icon: 'tabler:settings',
+  };
+});
+---
+
+<PageLayout metadata={metadata}>
+  <script type="application/ld+json" set:html={jsonLd} />
+
+  <Hero
+    tagline={APPLICATIONS_HUB.eyebrow}
+    title={APPLICATIONS_HUB.title}
+    subtitle={APPLICATIONS_HUB.lead}
+    actions={[
+      { variant: 'primary', text: 'Request a Quote', href: '#rfq-workbench', icon: 'tabler:mail' },
+      { text: 'Browse by Blade Type', href: '/products/' },
+    ]}
+    specs={APPLICATIONS_HUB.specs.map((spec) => ({ ...spec }))}
+    image={{
+      src: '/images/industries/index/six-sectors-overview.webp',
+      alt: 'Industrial machine knife production lines served by Custom Machine Knives',
+    }}
+  />
+
+  <Features
+    id="production-lines"
+    tagline="Select by line"
+    title="Start from the production line that runs your process"
+    subtitle="Each line page narrows the choice by the material being cut and the machine the blade has to fit — then hands you the spec, the failure diagnosis and the price-per-cut logic."
+    items={lineCards}
+    columns={3}
+    defaultIcon="tabler:settings"
+  />
+
+  <FAQs
+    id="faq"
+    tagline="Frequently asked"
+    title="Before you pick a line"
+    subtitle="How this selection path works, and where the blade-type and engineering-capability silos sit relative to it."
+    items={HUB_FAQS}
+    columns={2}
+  />
+
+  <CustomRfqWorkbench interest="Machine Knives by Production Line" />
+
+  <PrecisionCta
+    id="applications-cta"
+    eyebrow="Application Match"
+    title={`<span class="block text-white">Not sure which line</span><span class="mt-1 block bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 50%, #fbbf24 100%);">your process belongs to?</span>`}
+    subtitle="Send a drawing, a worn sample or a written description of the cut. Our engineering team classifies the application and recommends the steel grade, edge geometry and tolerance window within one business day."
+    primaryAction={{ text: 'Start an Enquiry', href: '#rfq-workbench' }}
+    secondaryAction={{ text: 'Browse by Blade Type', href: '/products/', isMailto: false }}
+    trustItems={[
+      'Engineering review in 1 business day',
+      'Grade cross-referencing AISI / JIS / DIN',
+      'No MOQ on custom parts',
+    ]}
+    cardEyebrow="Job #APP-2026"
+    cardCaption="drawing or sample → application class → grade + coating + tolerance"
+  />
+</PageLayout>

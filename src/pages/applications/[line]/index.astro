@@ -1,0 +1,23 @@
+---
+// /applications/<line>/ — the production-line pages.
+//
+// Generated from the APPLICATION_LINES records in ~/data/_applications-cluster.ts.
+// The route file is a thin binding shell; everything visible lives in
+// ApplicationsLineLayout.astro.
+import type { GetStaticPaths } from 'astro';
+
+import ApplicationsLineLayout from '~/layouts/ApplicationsLineLayout.astro';
+import { APPLICATION_LINES, APPLICATION_SOLUTIONS } from '~/data/_applications-cluster';
+
+export const getStaticPaths = (() =>
+  APPLICATION_LINES.filter((line) => APPLICATION_SOLUTIONS.some((solution) => solution.line === line.slug)).map(
+    (line) => ({
+      params: { line: line.slug },
+      props: { line },
+    })
+  )) satisfies GetStaticPaths;
+
+const { line } = Astro.props;
+---
+
+<ApplicationsLineLayout line={line} />

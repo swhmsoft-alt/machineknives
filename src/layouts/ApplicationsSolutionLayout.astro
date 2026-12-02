@@ -1,0 +1,238 @@
+---
+// ApplicationsSolutionLayout.astro — /applications/<line>/<solution>/
+//
+// The three-dimensional landing page. Structure is fixed:
+//   Hero → Direct Answer → Machine & Spec Fit → Material & Coating Match
+//   → Line-Specific Failure Modes → Evidence Case → Related → FAQ → RFQ → CTA
+// Every value comes from one ApplicationSolution record in
+// ~/data/_applications-cluster.ts.
+import PageLayout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
+
+import CustomEngineeringTable from '~/components/widgets/CustomEngineeringTable.astro';
+import CustomRfqWorkbench from '~/components/widgets/CustomRfqWorkbench.astro';
+
+import { APPLICATION_LINES, APPLICATIONS_LAST_REVIEWED, type ApplicationSolution } from '~/data/_applications-cluster';
+
+import { generatePageSchema, buildArticle, buildFaqPage } from '~/lib/schema';
+
+interface Props {
+  solution: ApplicationSolution;
+}
+
+const { solution } = Astro.props;
+
+const line = APPLICATION_LINES.find((item) => item.slug === solution.line);
+
+const SITE_URL = 'https://custommachineknives.com';
+const PAGE_URL = `${SITE_URL}/applications/${solution.line}/${solution.slug}/`;
+
+/** Solution-page JSON-LD — WebPage + Article + FAQPage. No commercial entities. */
+const graph = generatePageSchema('webpage', '/applications/', () => [
+  {
+    '@type': 'WebPage',
+    '@id': `${PAGE_URL}#webpage`,
+    url: PAGE_URL,
+    name: solution.metaTitle,
+    description: solution.metaDescription,
+    dateModified: APPLICATIONS_LAST_REVIEWED,
+    isPartOf: { '@id': `${SITE_URL}#website` },
+  },
+  buildArticle({
+    headline: solution.title,
+    description: solution.metaDescription,
+    dateModified: APPLICATIONS_LAST_REVIEWED,
+    author: { name: 'Custom Machine Knives Engineering', url: `${SITE_URL}/about/` },
+    publisher: { name: 'Custom Machine Knives' },
+    url: PAGE_URL,
+    image: `${SITE_URL}/images/industries/plastics-recycling/granulator-rotor-knife.webp`,
+  }),
+  buildFaqPage(solution.faqs.map((faq) => ({ q: faq.title, a: faq.description }))),
+]);
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+
+const metadata = {
+  title: solution.metaTitle,
+  description: solution.metaDescription,
+  dateModified: APPLICATIONS_LAST_REVIEWED,
+  openGraph: {
+    images: [{ url: '/images/industries/plastics-recycling/granulator-rotor-knife.webp' }],
+  },
+};
+
+const breadcrumb = [
+  { text: 'Home', href: '/' },
+  { text: 'Applications', href: '/applications/' },
+  ...(line ? [{ text: line.title, href: `/applications/${line.slug}/` }] : []),
+  { text: solution.title },
+];
+---
+
+<PageLayout metadata={metadata} breadcrumb={breadcrumb}>
+  <script type="application/ld+json" set:html={jsonLd} />
+
+  <!-- 1. HERO ─────────────────────────────────────────────────────────── -->
+  <Hero
+    tagline={solution.eyebrow}
+    title={solution.title}
+    subtitle={solution.lead}
+    actions={[
+      { variant: 'primary', text: 'Submit Drawing or Sample', href: '#rfq-workbench', icon: 'tabler:clipboard-text' },
+      ...(line
+        ? [{ text: line.title, href: `/applications/${line.slug}/` }]
+        : [{ text: 'All Production Lines', href: '/applications/' }]),
+    ]}
+    specs={solution.specs.map((spec) => ({ ...spec }))}
+    image={{
+      src: '/images/industries/plastics-recycling/granulator-rotor-knife.webp',
+      alt: `${solution.title} — granulator rotor knife`,
+    }}
+  />
+
+  <!-- 2. DIRECT ANSWER BOX ────────────────────────────────────────────── -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+    <div class="rounded-lg border border-slate-200 p-6 shadow-sm md:p-8 dark:border-slate-700">
+      <p class="text-sm font-semibold uppercase tracking-wide text-primary">Direct answer</p>
+      <h2 class="mt-2 font-heading text-2xl font-bold leading-tight tracking-tighter text-default md:text-3xl">
+        {solution.answer.headline}
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-muted">{solution.answer.body}</p>
+    </div>
+  </section>
+
+  <!-- 3. MACHINE & SPEC FIT ───────────────────────────────────────────── -->
+  <CustomEngineeringTable id="machine-fit" table={solution.machineFit} />
+
+  <!-- 4. MATERIAL & COATING MATCH ─────────────────────────────────────── -->
+  <CustomEngineeringTable id="material-match" table={solution.materialMatch} />
+
+  <!-- 5. LINE-SPECIFIC FAILURE MODES ──────────────────────────────────── -->
+  <section class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 md:pb-16">
+    <div class="mb-8">
+      <p class="text-sm font-semibold uppercase tracking-wide text-primary">Failure diagnosis</p>
+      <h2 class="mt-2 font-heading text-2xl font-bold leading-tight tracking-tighter text-default md:text-3xl">
+        What fails on this line, and the countermeasure
+      </h2>
+      <p class="mt-3 max-w-3xl text-lg text-muted">
+        Only the failure modes this production line actually produces. Each one carries the engineering countermeasure
+        and its numeric target.
+      </p>
+    </div>
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        solution.failures.map((item) => (
+          <div class="rounded-lg border border-slate-200 p-6 shadow-sm dark:border-slate-700">
+            <h3 class="text-lg font-bold text-default">{item.failure}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              <span class="font-semibold text-default">Root cause. </span>
+              {item.rootCause}
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              <span class="font-semibold text-default">Countermeasure. </span>
+              {item.solution}
+            </p>
+            <p class="mt-4 font-mono text-xs uppercase tracking-wide text-primary">{item.specs}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 6. EVIDENCE CASE ────────────────────────────────────────────────── -->
+  <section class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 md:pb-16">
+    <div class="mb-8">
+      <p class="text-sm font-semibold uppercase tracking-wide text-primary">Documented outcome</p>
+      <h2 class="mt-2 font-heading text-2xl font-bold leading-tight tracking-tighter text-default md:text-3xl">
+        {solution.evidenceCase.code} — measured on the customer line
+      </h2>
+    </div>
+    <div class="rounded-lg border border-slate-200 p-6 shadow-sm md:p-8 dark:border-slate-700">
+      <dl class="grid gap-6 md:grid-cols-3">
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wide text-secondary dark:text-blue-200">Problem</dt>
+          <dd class="mt-2 leading-relaxed text-muted">{solution.evidenceCase.pain}</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wide text-secondary dark:text-blue-200">Change</dt>
+          <dd class="mt-2 leading-relaxed text-muted">{solution.evidenceCase.solution}</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wide text-secondary dark:text-blue-200">Result</dt>
+          <dd class="mt-2 font-semibold text-default">{solution.evidenceCase.result}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 7. MECHANISM SECTIONS ───────────────────────────────────────────── -->
+  <section class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 md:pb-16">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      {
+        solution.sections.map((section) => (
+          <div class="lg:col-span-6">
+            <h2 class="font-heading text-xl font-bold tracking-tight text-default md:text-2xl">{section.title}</h2>
+            <p class="mt-3 leading-relaxed text-muted">{section.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 8. RELATED PAGES ────────────────────────────────────────────────── -->
+  {
+    solution.related.length > 0 && (
+      <section class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 md:pb-16">
+        <div class="mb-6">
+          <p class="text-sm font-semibold uppercase tracking-wide text-primary">Continue reading</p>
+          <h2 class="mt-2 font-heading text-2xl font-bold leading-tight tracking-tighter text-default md:text-3xl">
+            Related engineering specifications
+          </h2>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2">
+          {solution.related.map((link) => (
+            <a
+              href={link.href}
+              class="group flex flex-col rounded-lg border border-slate-200 p-6 shadow-sm transition-colors hover:border-primary dark:border-slate-700"
+            >
+              <h3 class="text-lg font-bold text-default transition-colors group-hover:text-primary">{link.text}</h3>
+              <p class="mt-2 text-sm text-muted">{link.description}</p>
+              <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                Read the specification
+                <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 9. FAQ ───────────────────────────────────────────────────────────── -->
+  <FAQs
+    id="faq"
+    tagline="Questions on this application"
+    title={`${solution.title} — What Buyers Ask`}
+    subtitle="If your question is not here, put it in the RFQ below and an engineer will answer it directly."
+    items={solution.faqs.map((faq) => ({ ...faq }))}
+  />
+
+  <!-- 10. RFQ WORKBENCH ───────────────────────────────────────────────── -->
+  <CustomRfqWorkbench interest={solution.interest} />
+
+  <!-- 11. CTA CLOSER ──────────────────────────────────────────────────── -->
+  <PrecisionCta
+    id="application-cta"
+    eyebrow="Application Match"
+    title={`<span class="block text-white">Send the machine model</span><span class="mt-1 block bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 50%, #fbbf24 100%);">and the failed blade</span>`}
+    subtitle="An engineer reads it, tells you what the blade is actually failing on, and quotes the material, hardness, tolerance and lead time within one business day."
+    primaryAction={{ text: 'Start an Enquiry', href: '#rfq-workbench' }}
+    secondaryAction={{ text: 'All Production Lines', href: '/applications/', isMailto: false }}
+    trustItems={['Matched rotor and bed sets', 'Feedstock-specific grade recommendation', 'Service-interval forecast']}
+    cardEyebrow="Job #APP-2026"
+    cardCaption="machine model + feedstock → grade + coating + service forecast"
+  />
+</PageLayout>

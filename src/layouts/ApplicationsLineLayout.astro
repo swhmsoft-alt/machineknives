@@ -1,0 +1,166 @@
+---
+// ApplicationsLineLayout.astro — /applications/<line>/
+//
+// One production line. Lists the three-dimensional specification pages that
+// hang off it and states the selection logic of the line itself.
+import PageLayout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
+
+import CustomRfqWorkbench from '~/components/widgets/CustomRfqWorkbench.astro';
+
+import { APPLICATION_SOLUTIONS, APPLICATIONS_LAST_REVIEWED, type ApplicationLine } from '~/data/_applications-cluster';
+
+import { generatePageSchema, buildArticle, buildFaqPage } from '~/lib/schema';
+
+interface Props {
+  line: ApplicationLine;
+}
+
+const { line } = Astro.props;
+
+const solutions = APPLICATION_SOLUTIONS.filter((solution) => solution.line === line.slug);
+
+const SITE_URL = 'https://custommachineknives.com';
+const PAGE_URL = `${SITE_URL}/applications/${line.slug}/`;
+
+const graph = generatePageSchema('webpage', '/applications/', () => [
+  {
+    '@type': 'WebPage',
+    '@id': `${PAGE_URL}#webpage`,
+    url: PAGE_URL,
+    name: line.metaTitle,
+    description: line.metaDescription,
+    dateModified: APPLICATIONS_LAST_REVIEWED,
+    isPartOf: { '@id': `${SITE_URL}#website` },
+  },
+  buildArticle({
+    headline: line.title,
+    description: line.metaDescription,
+    dateModified: APPLICATIONS_LAST_REVIEWED,
+    author: { name: 'Custom Machine Knives Engineering', url: `${SITE_URL}/about/` },
+    publisher: { name: 'Custom Machine Knives' },
+    url: PAGE_URL,
+    image: `${SITE_URL}/images/industries/plastics-recycling/shear-principle-diagram.webp`,
+  }),
+  {
+    '@type': 'ItemList',
+    name: `Machine knife specifications for ${line.title}`,
+    itemListElement: solutions.map((solution, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: solution.title,
+      url: `${PAGE_URL}${solution.slug}/`,
+    })),
+  },
+  buildFaqPage(line.faqs.map((faq) => ({ q: faq.title, a: faq.description }))),
+]);
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+
+const metadata = {
+  title: line.metaTitle,
+  description: line.metaDescription,
+  dateModified: APPLICATIONS_LAST_REVIEWED,
+  openGraph: {
+    images: [{ url: '/images/industries/plastics-recycling/shear-principle-diagram.webp' }],
+  },
+};
+
+const breadcrumb = [
+  { text: 'Home', href: '/' },
+  { text: 'Applications', href: '/applications/' },
+  { text: line.title },
+];
+---
+
+<PageLayout metadata={metadata} breadcrumb={breadcrumb}>
+  <script type="application/ld+json" set:html={jsonLd} />
+
+  <Hero
+    tagline={line.eyebrow}
+    title={line.title}
+    subtitle={line.lead}
+    actions={[
+      { variant: 'primary', text: 'Request a Quote', href: '#rfq-workbench', icon: 'tabler:mail' },
+      { text: 'All Production Lines', href: '/applications/' },
+    ]}
+    specs={line.specs.map((spec) => ({ ...spec }))}
+    image={{
+      src: '/images/industries/plastics-recycling/shear-principle-diagram.webp',
+      alt: `${line.title} — rotor and stator cutting principle`,
+    }}
+  />
+
+  <!-- Selection logic of the line -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      {
+        line.sections.map((section) => (
+          <div class="lg:col-span-6">
+            <h2 class="font-heading text-xl font-bold tracking-tight text-default md:text-2xl">{section.title}</h2>
+            <p class="mt-3 leading-relaxed text-muted">{section.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Published three-dimensional pages -->
+  <section class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 md:pb-16">
+    <div class="mb-8">
+      <p class="text-sm font-semibold uppercase tracking-wide text-primary">Material × Machine</p>
+      <h2 class="mt-2 font-heading text-2xl font-bold leading-tight tracking-tighter text-default md:text-3xl">
+        Pick the material you cut and the machine you run
+      </h2>
+      <p class="mt-3 max-w-3xl text-lg text-muted">
+        Each page below locks one three-dimensional combination: the production line, the material and the machine
+        family. Open the one that matches your line.
+      </p>
+    </div>
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        solutions.map((solution) => (
+          <a
+            href={`/applications/${line.slug}/${solution.slug}/`}
+            class="group flex flex-col rounded-lg border border-slate-200 p-6 shadow-sm transition-colors hover:border-primary dark:border-slate-700"
+          >
+            <p class="text-sm font-semibold uppercase tracking-wide text-primary">{solution.eyebrow}</p>
+            <h3 class="mt-2 text-lg font-bold text-default transition-colors group-hover:text-primary">
+              {solution.title}
+            </h3>
+            <p class="mt-3 text-sm text-muted">{solution.lead}</p>
+            <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+              Open the specification
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <FAQs
+    id="faq"
+    tagline="Questions on this line"
+    title={`${line.title} — What Buyers Ask`}
+    subtitle="If your question is not here, put it in the RFQ below and an engineer will answer it directly."
+    items={line.faqs.map((faq) => ({ ...faq }))}
+  />
+
+  <CustomRfqWorkbench interest={line.interest} />
+
+  <PrecisionCta
+    id="application-line-cta"
+    eyebrow="Application Match"
+    title={`<span class="block text-white">Send the machine model</span><span class="mt-1 block bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 50%, #fbbf24 100%);">and the failed blade</span>`}
+    subtitle="An engineer reads it, tells you what the blade is actually failing on, and quotes the material, hardness, tolerance and lead time within one business day."
+    primaryAction={{ text: 'Start an Enquiry', href: '#rfq-workbench' }}
+    secondaryAction={{ text: 'All Production Lines', href: '/applications/', isMailto: false }}
+    trustItems={['Matched rotor and bed sets', 'Feedstock-specific grade recommendation', 'Service-interval forecast']}
+    cardEyebrow="Job #APP-2026"
+    cardCaption="machine model + feedstock → grade + coating + service forecast"
+  />
+</PageLayout>

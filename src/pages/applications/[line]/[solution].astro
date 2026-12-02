@@ -1,0 +1,21 @@
+---
+// /applications/<line>/<solution>/ — the three-dimensional specification pages.
+//
+// Generated from the APPLICATION_SOLUTIONS records in
+// ~/data/_applications-cluster.ts. The route file is a thin binding shell;
+// everything visible lives in ApplicationsSolutionLayout.astro.
+import type { GetStaticPaths } from 'astro';
+
+import ApplicationsSolutionLayout from '~/layouts/ApplicationsSolutionLayout.astro';
+import { APPLICATION_SOLUTIONS } from '~/data/_applications-cluster';
+
+export const getStaticPaths = (() =>
+  APPLICATION_SOLUTIONS.map((solution) => ({
+    params: { line: solution.line, solution: solution.slug },
+    props: { solution },
+  }))) satisfies GetStaticPaths;
+
+const { solution } = Astro.props;
+---
+
+<ApplicationsSolutionLayout solution={solution} />

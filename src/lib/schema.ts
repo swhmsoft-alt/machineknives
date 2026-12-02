@@ -12,30 +12,55 @@
 // 元数据（headline / author / dateModified）。Article schema 不替换主实体，
 // 只是给 AI 引擎一个可直接抽取的、带作者和时间戳的"知识条目"。
 export const SCHEMA_PERMISSIONS = {
-  '/products/':   ['Product', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
-  '/services/':   ['Service', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
+  '/products/': ['Product', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
+  '/services/': ['Service', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
   '/industries/': ['Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'WebPage', 'ItemList'],
   // /custom/ — the custom blade engineering silo (hub + 5 sub-topics + 11
   // engineering specification pages). Content-only: it describes engineering
   // capability, it does not sell catalogue SKUs, so Product / Offer / Service
   // stay out of the whitelist here on purpose.
-  '/custom/':     ['Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'WebPage', 'ItemList'],
+  '/custom/': ['Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'WebPage', 'ItemList'],
+  // /applications/ — the buyer-dimension silo (application × material × machine).
+  // Content-only, same rationale as /custom/: these pages describe an
+  // engineering selection path, they do not sell catalogue SKUs, so Product /
+  // Offer / Service entities stay out of the whitelist here on purpose.
+  '/applications/': ['Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'WebPage', 'ItemList'],
 } as const;
 
 // 未知路径的兜底白名单（绝对禁止 Product / Offer / Service 等高危商业实体）
 export const SAFE_FALLBACK_TYPES = [
-  'WebPage', 'Article', 'BreadcrumbList', 'FAQPage', 'ItemList', 'AboutPage', 'ContactPage',
+  'WebPage',
+  'Article',
+  'BreadcrumbList',
+  'FAQPage',
+  'ItemList',
+  'AboutPage',
+  'ContactPage',
 ] as const;
 
 // 通用全局实体 + 常见嵌套类型（任何页面都允许）
 export const GLOBAL_TYPES = [
-  'Organization', 'WebSite', 'ImageObject', 'SearchAction',
-  'ListItem', 'HowToStep', 'Question', 'Answer', 'Offer',
-  'ContactPoint', 'ContactPage', 'Brand', 'Person', 'Country',
-  'PostalAddress', 'GeoCoordinates', 'OpeningHoursSpecification',
+  'Organization',
+  'WebSite',
+  'ImageObject',
+  'SearchAction',
+  'ListItem',
+  'HowToStep',
+  'Question',
+  'Answer',
+  'Offer',
+  'ContactPoint',
+  'ContactPage',
+  'Brand',
+  'Person',
+  'Country',
+  'PostalAddress',
+  'GeoCoordinates',
+  'OpeningHoursSpecification',
   // B2B inquiry-based Offer — declared in src/lib/schema.ts → buildB2bOffer().
   // Added alongside Offer so the audit script accepts it as a nested type.
-  'PriceSpecification', 'MonetaryAmount',
+  'PriceSpecification',
+  'MonetaryAmount',
 ] as const;
 
 // ─── 类型定义 ──────────────────────────────────────────────────────────────
@@ -45,13 +70,13 @@ export const GLOBAL_TYPES = [
  * VS Code / astro check 会在拼写错误或非法值时立刻画红线。
  */
 export type AllowedPageType =
-  | 'product-detail'      // /products/<slug>/
-  | 'product-hub'         // /products/
-  | 'service-detail'      // /services/<slug>/
-  | 'service-hub'         // /services/
-  | 'industry-hub'        // /industries/ + 子页面
-  | 'webpage'             // 通用兜底
-  | 'blog-post';          // 博客文章
+  | 'product-detail' // /products/<slug>/
+  | 'product-hub' // /products/
+  | 'service-detail' // /services/<slug>/
+  | 'service-hub' // /services/
+  | 'industry-hub' // /industries/ + 子页面
+  | 'webpage' // 通用兜底
+  | 'blog-post'; // 博客文章
 
 export interface SchemaEntity {
   '@type': string;
@@ -68,9 +93,7 @@ export interface SchemaEntity {
 export function validateSchemaGraph(urlPath: string, graph: SchemaEntity[]): void {
   const matchedRule = Object.keys(SCHEMA_PERMISSIONS).find((prefix) => urlPath.includes(prefix));
   const isKnown = !!matchedRule;
-  const allowed = isKnown
-    ? SCHEMA_PERMISSIONS[matchedRule as keyof typeof SCHEMA_PERMISSIONS]
-    : SAFE_FALLBACK_TYPES;
+  const allowed = isKnown ? SCHEMA_PERMISSIONS[matchedRule as keyof typeof SCHEMA_PERMISSIONS] : SAFE_FALLBACK_TYPES;
 
   for (const entity of graph) {
     const t = entity['@type'];
@@ -82,16 +105,16 @@ export function validateSchemaGraph(urlPath: string, graph: SchemaEntity[]): voi
       if (!isKnown) {
         throw new Error(
           `🚨 [Schema 拦截 - 新增页面保护]\n` +
-          `   拦截到未注册的新增路由: ${urlPath}\n` +
-          `   当前仅允许基础类型: ${SAFE_FALLBACK_TYPES.join(', ')}\n` +
-          `   👉 修复: 若为交易产品，请在 SCHEMA_PERMISSIONS 中注册白名单；` +
-          `若为内容，请修改 pageType 剥离 ${t}。`,
+            `   拦截到未注册的新增路由: ${urlPath}\n` +
+            `   当前仅允许基础类型: ${SAFE_FALLBACK_TYPES.join(', ')}\n` +
+            `   👉 修复: 若为交易产品，请在 SCHEMA_PERMISSIONS 中注册白名单；` +
+            `若为内容，请修改 pageType 剥离 ${t}。`
         );
       }
       throw new Error(
         `🚨 [Schema 拦截 - 越权修改保护]\n` +
-        `   页面 ${urlPath} 尝试越权生成非法实体 "@type":"${t}"！\n` +
-        `   该路径规则仅允许: ${allowed.join(', ')}`,
+          `   页面 ${urlPath} 尝试越权生成非法实体 "@type":"${t}"！\n` +
+          `   该路径规则仅允许: ${allowed.join(', ')}`
       );
     }
   }
@@ -210,7 +233,7 @@ export function buildB2bOffer(): SchemaEntity {
 export function generatePageSchema<T extends AllowedPageType>(
   pageType: T,
   urlPath: string,
-  builder: (type: T) => SchemaEntity[],
+  builder: (type: T) => SchemaEntity[]
 ): SchemaEntity[] {
   const graph = builder(pageType);
   validateSchemaGraph(urlPath, graph);
