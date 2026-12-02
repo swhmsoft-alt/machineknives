@@ -1,0 +1,102 @@
+---
+// CategoryOemCta.astro — segment 5 of the /products/<category>/ landing page.
+//
+// The dual-path "Custom Geometry & Grade" block. It answers the two questions
+// a category-page visitor actually has:
+//
+//   Path 1 — "I know the machine and I want a replacement blade."
+//            No drawing needed: the machine family plus the OEM part number
+//            is enough for us to match and quote.
+//   Path 2 — "I have the old blade and no paperwork."
+//            Send one worn blade; we measure it on the CMM, confirm the
+//            material, and issue a 2D drawing with the reports attached.
+//
+// The dark scan-mode banner underneath is the existing PrecisionCta widget,
+// reused as-is so the visual language stays identical to /custom/ and
+// /products/.
+import { Icon } from 'astro-icon/components';
+
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
+
+import type { CategoryEngineering } from '~/data/_category-engineering';
+
+interface Props {
+  /** The engineering record for this category. */
+  engineering: CategoryEngineering;
+  id?: string;
+}
+
+const { engineering, id = 'category-custom-cta' } = Astro.props;
+
+const paths = [
+  {
+    code: 'Path 1',
+    icon: 'tabler:refresh',
+    title: 'OEM replacement — no drawing required',
+    description:
+      'Give us the slitter, shear or packaging machine family (Kampf, Atlas, Tidland, Dienes, Ishida, Multivac, Ulma, Bosch, Rapid, Cumberland, Herbold and the lines we build for) or the original OEM part number. We match the geometry, grade and tolerance, and quote it as a drop-in replacement.',
+    detail: 'Send: machine model + OEM part number, or the current blade dimensions',
+  },
+  {
+    code: 'Path 2',
+    icon: 'tabler:scan',
+    title: 'Reverse-engineering from your worn blade',
+    description:
+      'Post us one worn circular blade and we will scan it on the coordinate measuring machine, read the original material by spectrometry, and issue a 2D confirmation drawing within 48 hours. The CMM inspection report and the EN 10204 3.1 material certificate ship with the parts.',
+    detail: 'Send: 1 worn blade + machine model + what is failing',
+  },
+];
+---
+
+<WidgetWrapper id={id} containerClass="max-w-7xl mx-auto category-oem-cta">
+  <div class="mb-8 md:mb-12 text-center">
+    <p class="text-sm font-semibold uppercase tracking-wide text-primary">Custom geometry &amp; grade</p>
+    <h2 class="mt-2 font-heading text-3xl font-bold leading-tighter tracking-tighter text-default md:text-4xl">
+      Two Ways to Get the Right {engineering.label}
+    </h2>
+    <p class="mx-auto mt-4 max-w-3xl text-xl text-muted">
+      Most buyers arrive with one of two things: a machine and an OEM part number, or a blade that keeps failing. Both
+      paths end with the same answer — material grade, hardness, tolerance and lead time, in writing.
+    </p>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-2">
+    {
+      paths.map((path) => (
+        <div class="rounded-lg border border-slate-200 shadow-sm dark:border-slate-700 p-6 lg:p-7">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <Icon name={path.icon} class="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.18em] text-muted dark:text-slate-400">{path.code}</p>
+              <h3 class="text-lg font-bold text-default dark:text-white">{path.title}</h3>
+            </div>
+          </div>
+          <p class="mt-4 text-muted dark:text-slate-300">{path.description}</p>
+          <p class="mt-4 flex items-start gap-2 border-t border-slate-200 pt-4 text-sm font-medium text-default dark:border-slate-700 dark:text-slate-200">
+            <Icon name="tabler:paperclip" class="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            {path.detail}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</WidgetWrapper>
+
+<PrecisionCta
+  id="category-precision-cta"
+  eyebrow="Custom Geometry & Grade"
+  title={`<span class="block text-white">Not the size you need?</span><span class="mt-1 block bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 50%, #fbbf24 100%);">We build it to your drawing.</span>`}
+  subtitle={`Every ${engineering.label.toLowerCase()} on this page is also available in custom geometry, hardness and tolerance — matched to your machine, your substrate and your line speed. Send a drawing, an OEM part number or a worn sample and engineering answers within one business day.`}
+  primaryAction={{ text: 'Request a Quote', href: '/contact' }}
+  secondaryAction={{ text: 'Custom Engineering', href: '/custom/', isMailto: false }}
+  trustItems={[
+    'CMM report + EN 10204 3.1 MTC per batch',
+    '± 0.01 mm tolerance available',
+    'Engineering responds in 1 business day',
+  ]}
+  cardEyebrow="Job #CT-2026"
+  cardCaption="drawing or sample → custom geometry + grade → quote"
+/>

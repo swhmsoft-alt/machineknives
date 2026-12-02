@@ -1,0 +1,130 @@
+---
+// CategorySpecMatrix.astro — segment 3 of the /products/<category>/ landing
+// page.
+//
+// Two real HTML tables (not cards): engineering buyers scan geometry options
+// and dimensional control targets far faster than prose. The treatment
+// mirrors the material matrix already used on /products/.
+//
+// All content comes from ~/data/_category-engineering.ts — this file only
+// arranges it (data → view separation).
+import { Icon } from 'astro-icon/components';
+
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+import type { CategoryEngineering } from '~/data/_category-engineering';
+
+interface Props {
+  /** The engineering record for this category. */
+  engineering: CategoryEngineering;
+  id?: string;
+}
+
+const { engineering, id = 'category-spec-matrix' } = Astro.props;
+---
+
+<WidgetWrapper id={id} containerClass="max-w-7xl mx-auto category-spec-matrix">
+  <div class="mb-8 md:mb-12 text-center">
+    <p class="text-sm font-semibold uppercase tracking-wide text-primary">Technical specification</p>
+    <h2 class="mt-2 font-heading text-3xl font-bold leading-tighter tracking-tighter text-default md:text-4xl">
+      Specification &amp; Capability Matrix
+    </h2>
+    <p class="mx-auto mt-4 max-w-3xl text-xl text-muted">
+      Two tables that decide the purchase: which edge geometry fits your substrate, and how tightly we hold the
+      dimensions that decide whether the cut is clean. Values are typical capability — the quotation confirms the final
+      specification against your drawing.
+    </p>
+  </div>
+
+  <!-- ── Geometry profiles ──────────────────────────────────────────────── -->
+  <div class="mb-12">
+    <h3 class="mb-4 flex items-center gap-2 text-lg font-bold text-default">
+      <Icon name="tabler:ruler-measure" class="h-5 w-5 text-primary" />
+      Edge &amp; Bevel Profiles
+    </h3>
+    <div class="overflow-x-auto rounded-lg border border-slate-200 shadow-sm dark:border-slate-700">
+      <table class="w-full text-left text-sm md:text-base">
+        <caption class="sr-only">
+          Edge and bevel geometry options for {engineering.label}, with the angle configuration, the substrates each
+          profile suits and the selection note.
+        </caption>
+        <thead class="bg-slate-50 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-semibold">Geometry</th>
+            <th scope="col" class="px-4 py-3 font-semibold">Configuration</th>
+            <th scope="col" class="px-4 py-3 font-semibold">Typical Substrates</th>
+            <th scope="col" class="px-4 py-3 font-semibold">Selection Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            engineering.geometryProfiles.map((row) => (
+              <tr class="border-t border-slate-200 align-top dark:border-slate-700">
+                <th scope="row" class="px-4 py-4 font-semibold text-slate-900 dark:text-white">
+                  {row.profile}
+                </th>
+                <td class="px-4 py-4 font-mono text-[0.8125rem] text-slate-900 dark:text-slate-100">{row.geometry}</td>
+                <td class="px-4 py-4 text-muted dark:text-slate-300">{row.substrates}</td>
+                <td class="px-4 py-4 text-muted dark:text-slate-300">{row.note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Precision targets ──────────────────────────────────────────────── -->
+  <div>
+    <h3 class="mb-4 flex items-center gap-2 text-lg font-bold text-default">
+      <Icon name="tabler:arrows-vertical" class="h-5 w-5 text-primary" />
+      Dimensional Control
+    </h3>
+    <div class="overflow-x-auto rounded-lg border border-slate-200 shadow-sm dark:border-slate-700">
+      <table class="w-full text-left text-sm md:text-base">
+        <caption class="sr-only">
+          Dimensional control targets for {engineering.label}: the controlled metric, the value held, and the process
+          that holds it.
+        </caption>
+        <thead class="bg-slate-50 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-semibold">Controlled Metric</th>
+            <th scope="col" class="px-4 py-3 font-semibold">Value Held</th>
+            <th scope="col" class="px-4 py-3 font-semibold">How It Is Held</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            engineering.precisionTargets.map((row) => (
+              <tr class="border-t border-slate-200 align-top dark:border-slate-700">
+                <th scope="row" class="px-4 py-4 font-semibold text-slate-900 dark:text-white">
+                  {row.metric}
+                </th>
+                <td class="px-4 py-4 font-mono text-[0.8125rem] text-slate-900 dark:text-slate-100">{row.value}</td>
+                <td class="px-4 py-4 text-muted dark:text-slate-300">{row.method}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</WidgetWrapper>
+
+<style>
+  /* === CategorySpecMatrix: engineering parameter tables ===
+   * Hairline rows, muted secondary text, monospace value column so the
+   * numbers align down the page. */
+  .category-spec-matrix tbody tr:nth-child(even) {
+    background-color: var(--aw-color-surface-alt);
+  }
+
+  .category-spec-matrix td,
+  .category-spec-matrix th {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .category-spec-matrix tbody th {
+    min-width: 12rem;
+  }
+</style>

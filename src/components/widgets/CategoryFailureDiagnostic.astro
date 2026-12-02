@@ -1,0 +1,127 @@
+---
+// CategoryFailureDiagnostic.astro — segment 4 of the /products/<category>/
+// landing page.
+//
+// The category-level downscale of the /custom/ failure matrix: the two
+// failure modes this blade family actually causes, each with the root cause
+// we confirm, the countermeasure we build in, and a link to the blog tool
+// that answers it in depth.
+//
+// The component owns the *presentation* only. The rows come from
+// ~/data/_category-engineering.ts, so adding a category means adding data,
+// not markup.
+import { Icon } from 'astro-icon/components';
+
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+import type { CategoryEngineering } from '~/data/_category-engineering';
+
+interface Props {
+  /** The engineering record for this category. */
+  engineering: CategoryEngineering;
+  id?: string;
+}
+
+const { engineering, id = 'category-diagnosis' } = Astro.props;
+---
+
+<WidgetWrapper id={id} containerClass="max-w-7xl mx-auto category-diagnosis">
+  <div class="mb-8 md:mb-12 text-center">
+    <p class="text-sm font-semibold uppercase tracking-wide text-primary">Diagnosis</p>
+    <h2 class="mt-2 font-heading text-3xl font-bold leading-tighter tracking-tighter text-default md:text-4xl">
+      What Goes Wrong on {engineering.label} — and What We Change
+    </h2>
+    <p class="mx-auto mt-4 max-w-3xl text-xl text-muted">
+      Every enquiry starts with the same question: what is actually failing? These are the two failure modes this family
+      produces most often, with the countermeasure we build in and the reference that answers it in depth.
+    </p>
+  </div>
+
+  <div class="overflow-x-auto rounded-lg border border-slate-200 shadow-sm dark:border-slate-700">
+    <table class="w-full text-left text-sm md:text-base">
+      <caption class="sr-only">
+        The two most common failure modes for {engineering.label}, their engineering root cause, the countermeasure we
+        build in, the resulting parameter target and the reference tools.
+      </caption>
+      <thead class="bg-slate-50 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+        <tr>
+          <th scope="col" class="px-4 py-3 font-semibold">Failure Mode</th>
+          <th scope="col" class="px-4 py-3 font-semibold">Engineering Root Cause</th>
+          <th scope="col" class="px-4 py-3 font-semibold">Countermeasure</th>
+          <th scope="col" class="px-4 py-3 font-semibold">Parameter Target</th>
+          <th scope="col" class="px-4 py-3 font-semibold">Reference</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          engineering.diagnoses.map((row) => (
+            <tr class="border-t border-slate-200 align-top dark:border-slate-700">
+              <th scope="row" class="px-4 py-4 font-semibold text-slate-900 dark:text-white">
+                {row.failure}
+              </th>
+              <td class="px-4 py-4 text-muted dark:text-slate-300">{row.rootCause}</td>
+              <td class="px-4 py-4 text-muted dark:text-slate-300">{row.solution}</td>
+              <td class="px-4 py-4 font-mono text-[0.8125rem] text-slate-900 dark:text-slate-100">{row.specs}</td>
+              <td class="px-4 py-4">
+                <ul class="flex flex-col gap-1">
+                  {row.links.map((link) => (
+                    <li>
+                      <a href={link.href} class="inline-flex items-center gap-1 text-primary hover:underline">
+                        <Icon name="tabler:arrow-narrow-right" class="h-4 w-4" aria-hidden="true" />
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- OEM machine families this family replaces — a search-driven reassurance
+       signal for procurement teams who arrive with a machine model in mind. -->
+  {
+    engineering.oemMachineLines.length > 0 && (
+      <div class="mt-8 rounded-lg border border-slate-200 p-5 shadow-sm dark:border-slate-700">
+        <p class="text-sm font-semibold uppercase tracking-wide text-muted dark:text-slate-400">Machine families</p>
+        <p class="mt-1 text-sm text-muted dark:text-slate-300">
+          Geometry and tolerances are configured against the machine, not against a catalogue. We regularly replace
+          blades on the lines below:
+        </p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {engineering.oemMachineLines.map((line) => (
+            <li class="inline-flex items-center rounded-full border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700 dark:border-slate-600 dark:text-slate-200">
+              <Icon name="tabler:tool" class="mr-1.5 h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              {line}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</WidgetWrapper>
+
+<style>
+  /* === CategoryFailureDiagnostic: engineering parameter table ===
+   * Same hairline treatment as the /custom/ failure matrix, so the two
+   * pages read as one system. */
+  .category-diagnosis tbody tr:nth-child(even) {
+    background-color: var(--aw-color-surface-alt);
+  }
+
+  .category-diagnosis td,
+  .category-diagnosis th {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .category-diagnosis tbody th {
+    min-width: 12rem;
+  }
+
+  .category-diagnosis tbody td:nth-child(4) {
+    min-width: 10rem;
+  }
+</style>

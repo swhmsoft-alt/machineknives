@@ -108,6 +108,18 @@ const productCollection = defineCollection({
      */
     coating: z.string().optional(),
     applications: z.array(z.string()).optional(),
+    /**
+     * OEM 机型 / 原厂料号平替引用。用于分类页 SKU 卡片的
+     * "OEM Ref" 一行，例如 "Kampf / Atlas slitter-rewinder"。
+     * 只登记机型系列名，不臆造原厂 Part Number。
+     */
+    oemRef: z.string().optional(),
+    /** 主应用一句话，卡片上以 "Application" 一行展示。 */
+    applicationNote: z.string().optional(),
+    /** 供货状态，用于卡片现货标签。 */
+    availability: z.enum(['In Stock', '2-3 Weeks', '4-6 Weeks', 'Made to Order']).optional(),
+    /** 交期补充说明（自由文本），缺省时由 availability 推导。 */
+    leadTime: z.string().optional(),
 
     image: z.string().nullable().optional(),
     draft: z.boolean().optional(),
