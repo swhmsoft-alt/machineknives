@@ -5,6 +5,10 @@ category: straight
 subcategories: []
 bladeMaterial: 'D2'
 hardness: 'HRC 60'
+oemRef: 'Bedford / Tidland / Maxwell tissue lines'
+applicationNote: 'Tissue and high-speed web converting bed knives'
+availability: '2-3 Weeks'
+leadTime: '2–3 weeks from PO'
 applications:
   - tissue converting
   - paper & tissue

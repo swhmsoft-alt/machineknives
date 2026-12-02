@@ -1,9 +1,13 @@
 ---
-title: 'Shear Blade —Guillotine 300 × 60 mm'
+title: 'Shear Blade — Guillotine 300 × 60 mm'
 excerpt: 'Industrial shear blade for guillotine and swing-beam cutting of mild and stainless plate up to 12 mm.'
 category: shear
 bladeMaterial: 'D2 (1.2379) —alt: SKD11, 6CrW2Si, H13'
 hardness: 'HRC 55–60'
+oemRef: 'Thalgo / Faccin / Durma guillotine and swing-beam lines'
+applicationNote: 'Mild steel, stainless and aluminium plate shearing'
+availability: '2-3 Weeks'
+leadTime: '2–3 weeks from PO'
 applications:
   - 'Plate guillotine cutting'
   - 'Swing-beam shearing'
@@ -23,7 +27,7 @@ Industrial shear blade for guillotine and swing-beam cutting of mild steel, stai
 | Width           | 60 mm (range 30–100 mm)     |
 | Thickness       | 25 / 30 / 40 mm             |
 | Bevel angle     | 1.5° / 2° / 3°              |
-| Cutting capacity| ≥?12 mm mild / ≥?8 mm SS    |
+| Cutting capacity| up to 12 mm mild / up to 8 mm SS |
 | Flatness        | ±0.02 mm                   |
 | Hardness        | HRC 55–60                   |
 
@@ -37,4 +41,4 @@ Industrial shear blade for guillotine and swing-beam cutting of mild steel, stai
 
 Single-bevel or four-edge reversible designs available. Reversible blades double the service life per blade.
 
-> TODO —send plate thickness, grade (mild / SS / aluminium) and cutting length for a quotation.
+> Send the plate thickness, grade (mild / SS / aluminium) and cutting length for a quotation.

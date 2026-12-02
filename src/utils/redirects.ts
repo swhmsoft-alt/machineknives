@@ -73,7 +73,7 @@ const readPostEntries = (): PostEntry[] => {
     if (!category) {
       throw new Error(
         `[redirects] Post "${filename}" is missing a \`category:\` field in its frontmatter. ` +
-          `Every blog post must declare exactly one category.`,
+          `Every blog post must declare exactly one category.`
       );
     }
     entries.push({ slug, category });
@@ -131,6 +131,13 @@ export const buildRedirectMap = (): Record<string, string> => {
   //    The product detail page /products/custom/custom-blade-reverse-engineered/
   //    is a deeper path and is NOT affected by this entry.
   redirects['/products/custom/'] = '/custom/';
+
+  // 5) Duplicate level-1 circular SKU removed during the category-page
+  //    rebuild: `circular-blade-slitting-250mm.md` duplicated the retained
+  //    `slitter-blade.md` (both Ø250 mm circular slitters). The surviving
+  //    URL keeps the same diameter, material and application, so the
+  //    redirect is a like-for-like swap with no lost specification.
+  redirects['/products/circular/circular-blade-slitting-250mm/'] = '/products/circular/slitter-blade/';
 
   return redirects;
 };

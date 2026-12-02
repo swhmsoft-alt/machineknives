@@ -4,6 +4,10 @@ excerpt: 'Rotor knife for plastics granulators, M2 HSS, hardened to HRC 60±4, b
 category: granulator
 bladeMaterial: 'M2 HSS (1.3343) —alt: D2, tungsten carbide tipped'
 hardness: 'HRC 60±4'
+oemRef: 'Rapid / Cumberland / Herbold granulators'
+applicationNote: 'Plastics granulator rotor knives with four reversible edges'
+availability: '2-3 Weeks'
+leadTime: '2–3 weeks from PO'
 applications:
   - 'Plastics granulators'
   - 'Shredder rotor / stator'
@@ -19,9 +23,9 @@ A standard rotor knife for plastics granulators and shredders. Manufactured from
 
 | Parameter       | Value                       |
 | --------------- | --------------------------- |
-| Length          | 200 mm (range 50—[MISSING SPEC: length max in mm] mm)    |
-| Width           | 40 mm (range 25—[MISSING SPEC: width max in mm] mm)      |
-| Thickness       | 20 mm (range 12—[MISSING SPEC: thickness max in mm] mm)      |
+| Length          | 200 mm (standard sizes from 50 mm; maximum per drawing) |
+| Width           | 40 mm (standard sizes from 25 mm; maximum per drawing) |
+| Thickness       | 20 mm (standard sizes from 12 mm; maximum per drawing) |
 | Bevel angle     | 30° / 35° / 40° (× 4 edges) |
 | Hardness        | HRC 60±4                   |
 | Surface finish  | Ra ≤0.4 µm                 |
@@ -31,10 +35,10 @@ A standard rotor knife for plastics granulators and shredders. Manufactured from
 
 - **M2 HSS (1.3343)** —first choice for granulators cutting filled, glass-fibre reinforced or abrasive plastics.
 - **D2 (1.2379)** —slightly tougher, used where contamination is heavy (recycled feedstock).
-- **Tungsten carbide tipped** —for the most abrasive feedstocks, typically 8—[MISSING SPEC: multiplier ratio] × the life of HSS but with a higher unit cost.
+- **Tungsten carbide tipped** —for the most abrasive feedstocks, typically several times the edge life of HSS but with a higher unit cost.
 
 ## Stator / Bed Knife
 
 The rotor knife works in shear against a stator (bed knife). We supply matched sets; rotor-to-bed clearance target is 0.1–0.3 mm depending on material.
 
-> TODO —for a quote, send machine model, rotor / stator dimensions, target material and current blade life.
+> For a quote, send the machine model, rotor / stator dimensions, target material and current blade life.

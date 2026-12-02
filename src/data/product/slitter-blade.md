@@ -6,6 +6,10 @@ subcategories: []
 bladeMaterial: 'D2 (1.2379) —alt: SKD11, M2 HSS'
 hardness: 'HRC 58±2'
 coating: 'TiN (standard) —TiCN / CrN / DLC on request'
+oemRef: 'Kampf / Atlas / Tidland / Dienes slitter-rewinder'
+applicationNote: 'Paper, BOPP / PET film and aluminium foil slitting'
+availability: '2-3 Weeks'
+leadTime: '2–3 weeks from PO'
 applications:
   - Paper slitting (40–300 gsm)
   - BOPP / PET film slitting (12–100 µm)

@@ -1,9 +1,13 @@
 ---
-title: 'Straight Converting Blade —300 × 80 mm'
+title: 'Straight Converting Blade — 300 × 80 mm'
 excerpt: 'Top blade for pouch-making and label stock converting, hardened tool steel, sharpened to specification.'
 category: straight
 bladeMaterial: 'D2 (1.2379) —alt: SKD11, M2 HSS'
 hardness: 'HRC 58±2'
+oemRef: 'Windmöller / BCE / Dornier pouch and label lines'
+applicationNote: 'Pouch-making, label stock and film top knives'
+availability: '2-3 Weeks'
+leadTime: '2–3 weeks from PO'
 applications:
   - 'Pouch-making lines'
   - 'Label stock slitting'
