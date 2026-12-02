@@ -11,7 +11,12 @@
   - Serrated Blades: https://custommachineknives.com/products/serrated/
   - Shear Blades: https://custommachineknives.com/products/shear/
   - Granulator Blades: https://custommachineknives.com/products/granulator/
-  - Custom Blades: https://custommachineknives.com/products/custom/
+- Custom Engineering: https://custommachineknives.com/custom/
+  - Reverse Engineering from Worn Samples: https://custommachineknives.com/custom/reverse-engineering/
+  - Print-to-Part and DFM Engineering: https://custommachineknives.com/custom/print-to-part/
+  - Material Selection and Special Heat Treatment: https://custommachineknives.com/custom/materials-metallurgy/
+  - Precision Grinding, Tolerance and Coatings: https://custommachineknives.com/custom/precision-coatings/
+  - Non-Standard Geometry and Structural Design: https://custommachineknives.com/custom/blade-geometries/
 - Solutions: https://custommachineknives.com/solutions/
 - Services: https://custommachineknives.com/services/
 - Industries:

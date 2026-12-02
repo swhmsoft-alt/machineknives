@@ -124,6 +124,14 @@ export const buildRedirectMap = (): Record<string, string> => {
 
   redirects['/blog/topics/'] = '/blog/';
 
+  // 4) Legacy custom category landing → the standalone /custom/ service page.
+  //    /products/custom/ used to be a level-1 catalogue category page. The
+  //    custom capability now lives on its own route (/custom/), which carries
+  //    the two engagement paths, the failure matrix and the RFQ workbench.
+  //    The product detail page /products/custom/custom-blade-reverse-engineered/
+  //    is a deeper path and is NOT affected by this entry.
+  redirects['/products/custom/'] = '/custom/';
+
   return redirects;
 };
 

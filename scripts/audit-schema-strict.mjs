@@ -12,6 +12,9 @@ const SCHEMA_PERMISSIONS = {
   '/products/':   ['Product', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
   '/services/':   ['Service', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
   '/industries/': ['Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'WebPage', 'ItemList'],
+  // /custom/ — the custom blade engineering silo. Content-only: no Product /
+  // Offer / Service entities are allowed on these routes.
+  '/custom/':     ['Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'WebPage', 'ItemList'],
 };
 
 // 未知路径的兜底白名单（绝对禁止 Product / Offer / Service 等高危商业实体）

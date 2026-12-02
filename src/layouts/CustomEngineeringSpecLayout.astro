@@ -1,0 +1,187 @@
+---
+// CustomEngineeringSpecLayout.astro — /custom/<subtopic>/<leaf>/
+//
+// The long-tail engineering specification pages. Structure is fixed:
+//   Direct Answer Box → comparison tables → mechanism → related pages → FAQ
+// Every value comes from one CustomLeaf record in ~/data/_custom-cluster.ts.
+import PageLayout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
+
+import CustomEngineeringTable from '~/components/widgets/CustomEngineeringTable.astro';
+import CustomRfqWorkbench from '~/components/widgets/CustomRfqWorkbench.astro';
+
+import { CUSTOM_SUBTOPICS, type CustomLeaf } from '~/data/_custom-cluster';
+import { CUSTOM_PAGE_LAST_REVIEWED, CUSTOM_PAGE_PUBLISHED } from '~/data/_custom-page';
+
+import { generatePageSchema, buildArticle, buildFaqPage } from '~/lib/schema';
+
+interface Props {
+  leaf: CustomLeaf;
+}
+
+const { leaf } = Astro.props;
+
+const subtopic = CUSTOM_SUBTOPICS.find((topic) => topic.slug === leaf.subtopic);
+
+const SITE_URL = 'https://custommachineknives.com';
+const PAGE_URL = `${SITE_URL}/custom/${leaf.subtopic}/${leaf.slug}/`;
+
+/** Spec-page JSON-LD — WebPage + Article + FAQPage. No commercial entities. */
+const graph = generatePageSchema('webpage', '/custom/', () => [
+  {
+    '@type': 'WebPage',
+    '@id': `${PAGE_URL}#webpage`,
+    url: PAGE_URL,
+    name: leaf.metaTitle,
+    description: leaf.metaDescription,
+    dateModified: CUSTOM_PAGE_LAST_REVIEWED,
+    datePublished: CUSTOM_PAGE_PUBLISHED,
+    isPartOf: { '@id': `${SITE_URL}#website` },
+  },
+  buildArticle({
+    headline: leaf.title,
+    description: leaf.metaDescription,
+    dateModified: CUSTOM_PAGE_LAST_REVIEWED,
+    datePublished: CUSTOM_PAGE_PUBLISHED,
+    author: { name: 'Custom Machine Knives Engineering', url: `${SITE_URL}/about/` },
+    publisher: { name: 'Custom Machine Knives' },
+    url: PAGE_URL,
+    image: `${SITE_URL}/images/products/custom-blades.webp`,
+  }),
+  buildFaqPage(leaf.faqs.map((faq) => ({ q: faq.title, a: faq.description }))),
+]);
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+
+const metadata = {
+  title: leaf.metaTitle,
+  description: leaf.metaDescription,
+  dateModified: CUSTOM_PAGE_LAST_REVIEWED,
+  datePublished: CUSTOM_PAGE_PUBLISHED,
+  openGraph: {
+    images: [{ url: '/images/products/custom-blades.webp' }],
+  },
+};
+
+const breadcrumb = [
+  { text: 'Home', href: '/' },
+  { text: 'Custom Blades', href: '/custom/' },
+  ...(subtopic ? [{ text: subtopic.title, href: `/custom/${subtopic.slug}/` }] : []),
+  { text: leaf.title },
+];
+---
+
+<PageLayout metadata={metadata} breadcrumb={breadcrumb}>
+  <script type="application/ld+json" set:html={jsonLd} />
+
+  <!-- 1. HERO ─────────────────────────────────────────────────────────── -->
+  <Hero
+    tagline={leaf.eyebrow}
+    title={leaf.title}
+    subtitle={leaf.lead}
+    actions={[
+      { variant: 'primary', text: 'Submit Drawing or Sample', href: '#rfq-workbench', icon: 'tabler:clipboard-text' },
+      ...(subtopic
+        ? [{ text: subtopic.title, href: `/custom/${subtopic.slug}/` }]
+        : [{ text: 'All Custom Topics', href: '/custom/' }]),
+    ]}
+    specs={leaf.specs.map((spec) => ({ ...spec }))}
+    image={{
+      src: '/images/products/custom-blades.webp',
+      alt: `${leaf.title} — custom industrial blade specification`,
+    }}
+  />
+
+  <!-- 2. DIRECT ANSWER BOX ────────────────────────────────────────────── -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+    <div class="rounded-lg border border-slate-200 p-6 shadow-sm md:p-8 dark:border-slate-700">
+      <p class="text-sm font-semibold uppercase tracking-wide text-primary">Direct answer</p>
+      <h2 class="mt-2 font-heading text-2xl font-bold leading-tight tracking-tighter text-default md:text-3xl">
+        {leaf.answer.headline}
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-muted">{leaf.answer.body}</p>
+    </div>
+  </section>
+
+  <!-- 3. COMPARISON TABLES ─────────────────────────────────────────────── -->
+  {leaf.tables.map((table, index) => <CustomEngineeringTable id={`spec-table-${index + 1}`} table={table} />)}
+
+  <!-- 4. MECHANISM SECTIONS ────────────────────────────────────────────── -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      {
+        leaf.sections.map((section) => (
+          <div class="lg:col-span-6">
+            <h2 class="font-heading text-xl font-bold tracking-tight text-default md:text-2xl">
+              {section.title}
+            </h2>
+            <p class="mt-3 leading-relaxed text-muted">{section.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 5. RELATED SPECIFICATION PAGES ──────────────────────────────────── -->
+  {
+    leaf.related.length > 0 && (
+      <section class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 md:pb-16">
+        <div class="mb-6">
+          <p class="text-sm font-semibold uppercase tracking-wide text-primary">Continue reading</p>
+          <h2 class="mt-2 font-heading text-2xl font-bold leading-tight tracking-tighter text-default md:text-3xl">
+            Related engineering specifications
+          </h2>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2">
+          {leaf.related.map((link) => (
+            <a
+              href={link.href}
+              class="group flex flex-col rounded-lg border border-slate-200 p-6 shadow-sm transition-colors hover:border-primary dark:border-slate-700"
+            >
+              <h3 class="text-lg font-bold text-default transition-colors group-hover:text-primary">
+                {link.text}
+              </h3>
+              <p class="mt-2 text-sm text-muted">{link.description}</p>
+              <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                Read the specification
+                <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 6. FAQ ───────────────────────────────────────────────────────────── -->
+  <FAQs
+    id="faq"
+    tagline="Questions on this specification"
+    title={`${leaf.title} — What Buyers Ask`}
+    subtitle="If your question is not here, put it in the RFQ below and an engineer will answer it directly."
+    items={leaf.faqs.map((faq) => ({ ...faq }))}
+  />
+
+  <!-- 7. RFQ WORKBENCH ────────────────────────────────────────────────── -->
+  <CustomRfqWorkbench interest={leaf.interest} />
+
+  <!-- 8. CTA CLOSER ──────────────────────────────────────────────────── -->
+  <PrecisionCta
+    id="custom-spec-cta"
+    eyebrow="Custom Engineering"
+    title={`<span class="block text-white">Send the drawing</span><span class="mt-1 block bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 50%, #fbbf24 100%);">or the failed blade</span>`}
+    subtitle="An engineer reads it, tells you what the blade is actually failing on, and quotes the material, hardness, tolerance and lead time within one business day."
+    primaryAction={{ text: 'Start an Enquiry', href: '#rfq-workbench' }}
+    secondaryAction={{ text: 'All Custom Topics', href: '/custom/', isMailto: false }}
+    trustItems={[
+      'No MOQ on custom parts',
+      'Mutual NDA before drawing review',
+      'CMM report + EN 10204 3.1 MTC per batch',
+    ]}
+    cardEyebrow="Job #CUS-2026"
+    cardCaption="drawing or sample → engineering review → signed drawing → dispatched batch"
+  />
+</PageLayout>

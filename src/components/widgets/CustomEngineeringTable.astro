@@ -1,0 +1,79 @@
+---
+// CustomEngineeringTable.astro — dense comparison table for the /custom/ silo.
+//
+// Engineering buyers scan tables faster than prose, so every spec page in the
+// cluster renders its comparison data as a real <table> with a visible
+// caption. Data comes from the ClusterTable records in ~/data/_custom-cluster.ts.
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+import type { ClusterTable } from '~/data/_custom-cluster';
+
+interface Props {
+  table: ClusterTable;
+  id?: string;
+}
+
+const { table, id } = Astro.props;
+---
+
+<WidgetWrapper id={id} containerClass="max-w-7xl mx-auto spec-table-section">
+  <div class="mb-4">
+    <p class="text-sm font-semibold uppercase tracking-wide text-primary">Engineering reference</p>
+    <h2 class="mt-2 font-heading text-2xl font-bold leading-tight tracking-tighter text-default md:text-3xl">
+      {table.caption}
+    </h2>
+  </div>
+
+  <div class="overflow-x-auto rounded-lg border border-slate-200 shadow-sm dark:border-slate-700">
+    <table class="w-full text-left text-sm md:text-base">
+      <caption class="sr-only">{table.caption}</caption>
+      <thead class="bg-slate-50 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+        <tr>
+          {
+            table.headers.map((header) => (
+              <th scope="col" class="px-4 py-3 font-semibold">
+                {header}
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          table.rows.map((row) => (
+            <tr class="border-t border-slate-200 align-top dark:border-slate-700">
+              {row.map((cell, index) =>
+                index === 0 ? (
+                  <th scope="row" class="px-4 py-4 font-semibold text-slate-900 dark:text-white">
+                    {cell}
+                  </th>
+                ) : (
+                  <td class="px-4 py-4 text-muted dark:text-slate-300">{cell}</td>
+                )
+              )}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</WidgetWrapper>
+
+<style>
+  /* === CustomEngineeringTable: parameter table ===
+   * Hairline rows, tabular numerals so the numbers align down the column —
+   * the same treatment as the failure matrix on /custom/. */
+
+  .spec-table-section tbody tr:nth-child(even) {
+    background-color: var(--aw-color-surface-alt);
+  }
+
+  .spec-table-section td,
+  .spec-table-section th {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .spec-table-section tbody th {
+    min-width: 11rem;
+  }
+</style>

@@ -118,12 +118,19 @@ export async function getStaticPaths() {
 
   // 1. Level-1 category pages — derived from products. A category is only
   //    exposed when at least one non-draft product exists for it.
+  //
+  //    'custom' is deliberately excluded: the custom capability now lives on
+  //    its own route (/custom/) and /products/custom/ is a permanent redirect
+  //    (see src/utils/redirects.ts). Emitting a page here would collide with
+  //    that redirect. Deeper paths under /products/custom/ (the product detail
+  //    page) are unaffected.
   const level1Set = new Set<Level1Category>();
   for (const product of products) {
     if (product.data.draft) continue;
     level1Set.add(product.data.category as Level1Category);
   }
   for (const level1 of level1Set) {
+    if (level1 === 'custom') continue;
     const slug = slugForCategory(level1, []);
     if (seenCategoryPaths.has(slug)) continue;
     seenCategoryPaths.add(slug);

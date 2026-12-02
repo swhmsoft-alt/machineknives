@@ -1,0 +1,195 @@
+---
+// CustomHubLayout.astro — the /custom/ hub.
+//
+// The hub is the commercial entry point of the custom engineering cluster:
+// it diagnoses the failure (matrix), routes the reader into one of the five
+// sub-topics, and closes with the RFQ workbench.
+//
+// Data → view separation: every string comes from ~/data/_custom-page.ts and
+// ~/data/_custom-cluster.ts. This file only arranges them.
+import PageLayout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Features from '~/components/widgets/Features.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
+
+import CustomPathways from '~/components/widgets/CustomPathways.astro';
+import FailureMatrix from '~/components/widgets/FailureMatrix.astro';
+import CustomClusterCards from '~/components/widgets/CustomClusterCards.astro';
+import CustomRfqWorkbench from '~/components/widgets/CustomRfqWorkbench.astro';
+
+import {
+  APPLICATION_CASES,
+  CUSTOM_FAQS,
+  CUSTOM_PAGE_LAST_REVIEWED,
+  CUSTOM_PAGE_PUBLISHED,
+  DELIVERY_STEPS,
+  HERO_ACTIONS,
+  HERO_IMAGE,
+  HERO_SPECS,
+  HERO_SUBTITLE,
+  HERO_TAGLINE,
+  HERO_TITLE,
+  QUALITY_GATES,
+} from '~/data/_custom-page';
+
+import { CUSTOM_HUB } from '~/data/_custom-cluster';
+
+import { generatePageSchema, buildArticle } from '~/lib/schema';
+
+const SITE_URL = 'https://custommachineknives.com';
+const PAGE_URL = `${SITE_URL}/custom/`;
+
+/** Hub JSON-LD — WebPage + Article only (no commercial entities on /custom/). */
+const graph = generatePageSchema('webpage', '/custom/', () => [
+  {
+    '@type': 'WebPage',
+    '@id': `${PAGE_URL}#webpage`,
+    url: PAGE_URL,
+    name: CUSTOM_HUB.metaTitle,
+    description: CUSTOM_HUB.metaDescription,
+    dateModified: CUSTOM_PAGE_LAST_REVIEWED,
+    datePublished: CUSTOM_PAGE_PUBLISHED,
+    isPartOf: { '@id': `${SITE_URL}#website` },
+  },
+  buildArticle({
+    headline:
+      'Custom Industrial Blades & Machine Knives — Made to Drawing or Reverse-Engineered from Your Sample',
+    description: CUSTOM_HUB.metaDescription,
+    dateModified: CUSTOM_PAGE_LAST_REVIEWED,
+    datePublished: CUSTOM_PAGE_PUBLISHED,
+    author: { name: 'Custom Machine Knives Engineering', url: `${SITE_URL}/about/` },
+    publisher: { name: 'Custom Machine Knives' },
+    url: PAGE_URL,
+    image: `${SITE_URL}/images/products/custom-blades.webp`,
+  }),
+]);
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+
+const metadata = {
+  title: CUSTOM_HUB.metaTitle,
+  description: CUSTOM_HUB.metaDescription,
+  dateModified: CUSTOM_PAGE_LAST_REVIEWED,
+  datePublished: CUSTOM_PAGE_PUBLISHED,
+  openGraph: {
+    images: [{ url: '/images/products/custom-blades.webp' }],
+  },
+};
+
+/** Headline engineering numbers — the fastest credibility signal for a buyer. */
+const headlineStats = [
+  { title: 'Quote turnaround', amount: '1 day', icon: 'tabler:clock' },
+  { title: 'Dimensional tolerance', amount: '± 0.01 mm', icon: 'tabler:ruler-measure' },
+  { title: 'Flatness / runout', amount: '≤ 0.005 mm', icon: 'tabler:arrows-vertical' },
+  { title: 'Dispatch lead time', amount: '5 weeks', icon: 'tabler:truck' },
+];
+
+/** Module 4 — application proof rendered as an outcome-led feature grid. */
+const applicationItems = APPLICATION_CASES.map((item) => ({
+  title: item.industry,
+  description:
+    `<strong>Problem:</strong> ${item.pain} <strong>Countermeasure:</strong> ${item.solution} <strong>Result:</strong> ${item.result}`,
+  icon: 'tabler:flask',
+  callToAction: {
+    text: `View ${item.industry}`,
+    href: item.href,
+    variant: 'link' as const,
+  },
+}));
+
+/** Module 5b — the documentation that ships with every custom batch. */
+const qualityGateItems = QUALITY_GATES.map((gate) => ({
+  title: gate.title,
+  description: gate.description,
+  icon: 'tabler:file-certificate',
+}));
+---
+
+<PageLayout metadata={metadata} breadcrumb={[{ text: 'Home', href: '/' }, { text: 'Custom Blades' }]}>
+  <script type="application/ld+json" set:html={jsonLd} />
+
+  <!-- 1. HERO ─────────────────────────────────────────────────────────── -->
+  <Hero
+    tagline={HERO_TAGLINE}
+    title={HERO_TITLE}
+    subtitle={HERO_SUBTITLE}
+    actions={HERO_ACTIONS.map((action) => ({ ...action }))}
+    specs={HERO_SPECS.map((spec) => ({ ...spec }))}
+    image={HERO_IMAGE}
+  />
+
+  <!-- 2. HEADLINE NUMBERS ─────────────────────────────────────────────── -->
+  <Stats id="custom-numbers" title="What You Can Hold Us To" stats={headlineStats} />
+
+  <!-- 3. TWO ENGAGEMENT PATHS ─────────────────────────────────────────── -->
+  <CustomPathways />
+
+  <!-- 4. FAILURE → SOLUTION MATRIX ─────────────────────────────────────── -->
+  <FailureMatrix />
+
+  <!-- 5. ENGINEERING CLUSTER (five sub-topics, eleven spec pages) ──────── -->
+  <CustomClusterCards />
+
+  <!-- 6. APPLICATION PROOF ─────────────────────────────────────────────── -->
+  <Features
+    id="application-cases"
+    tagline="Application proof"
+    title="Three Lines We Fixed by Re-Specifying the Blade"
+    subtitle="Each case below started as a failed blade and a downtime number. The countermeasure — not the price — is what moved the result."
+    items={applicationItems}
+    columns={3}
+  />
+
+  <!-- 7. DELIVERY CHAIN ────────────────────────────────────────────────── -->
+  <Steps
+    id="delivery-chain"
+    tagline="Delivery"
+    title="From Enquiry to Dispatch in Five Weeks"
+    subtitle="No steel is ordered and no furnace time is booked before your engineer signs the approval drawing. Every stage below has a named owner."
+    items={DELIVERY_STEPS.map((step) => ({ ...step }))}
+    defaultIcon="tabler:check"
+  />
+
+  <!-- 8. QUALITY GATE — WHAT SHIPS WITH THE BLADE ─────────────────────── -->
+  <Features
+    id="quality-gate"
+    tagline="Quality gate"
+    title="What Ships in the Box With Every Custom Blade"
+    subtitle="The documentation is the product. A blade without a CMM report and a mill certificate is an untraceable part, and we do not ship untraceable parts."
+    items={qualityGateItems}
+    columns={3}
+  />
+
+  <!-- 9. FAQ ───────────────────────────────────────────────────────────── -->
+  <FAQs
+    id="faq"
+    tagline="Procurement and engineering"
+    title="Custom Blade Questions We Answer Every Week"
+    subtitle="If your question is not here, put it in the RFQ below and an engineer will answer it directly."
+    items={CUSTOM_FAQS.map((faq) => ({ ...faq }))}
+  />
+
+  <!-- 10. RFQ WORKBENCH ────────────────────────────────────────────────── -->
+  <CustomRfqWorkbench />
+
+  <!-- 11. CTA CLOSER ──────────────────────────────────────────────────── -->
+  <PrecisionCta
+    id="custom-cta"
+    eyebrow="Custom Engineering"
+    title={`<span class="block text-white">Have the drawing</span><span class="mt-1 block bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 50%, #fbbf24 100%);">or the broken sample?</span>`}
+    subtitle="Either way we start the same way: an engineer reads it, tells you what the blade is actually failing on, and quotes the material, hardness, tolerance and lead time within one business day."
+    primaryAction={{ text: 'Start an Enquiry', href: '#rfq-workbench' }}
+    secondaryAction={{ text: 'Browse the Catalogue', href: '/products/', isMailto: false }}
+    trustItems={[
+      'No MOQ on custom parts',
+      'Mutual NDA before drawing review',
+      'CMM report + EN 10204 3.1 MTC per batch',
+    ]}
+    cardEyebrow="Job #CUS-2026"
+    cardCaption="drawing or sample → engineering review → signed drawing → dispatched batch"
+  />
+</PageLayout>

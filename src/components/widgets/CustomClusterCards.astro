@@ -1,0 +1,194 @@
+---
+// CustomClusterCards.astro — cluster navigation for the /custom/ silo.
+//
+// Renders the five sub-topic "battle rooms" of the custom engineering cluster,
+// each with the engineering spec pages (leaves) that live underneath it.
+// Purely presentational: every string comes from ~/data/_custom-cluster.ts.
+import { Icon } from 'astro-icon/components';
+
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+
+import { CUSTOM_LEAVES, CUSTOM_SUBTOPICS } from '~/data/_custom-cluster';
+
+interface Props {
+  id?: string;
+  title?: string;
+  subtitle?: string;
+  tagline?: string;
+}
+
+const {
+  id = 'custom-cluster',
+  title = 'Five Engineering Sub-Topics, Eleven Specification Pages',
+  subtitle =
+    'Each sub-topic is a decision an engineer actually has to make. Open the one that matches your failure mode — the specification pages underneath it carry the numbers.',
+  tagline = 'Engineering cluster',
+} = Astro.props;
+
+const leavesBySubtopic = (slug: string) =>
+  CUSTOM_LEAVES.filter((leaf) => leaf.subtopic === slug);
+---
+
+<WidgetWrapper id={id} containerClass="max-w-7xl mx-auto cluster-section">
+  <Headline title={title} subtitle={subtitle} tagline={tagline} />
+
+  <div class="grid gap-6 lg:grid-cols-2">
+    {
+      CUSTOM_SUBTOPICS.map((subtopic) => (
+        <article class="cluster-card">
+          <header class="cluster-card-header">
+            <span class="cluster-code">{subtopic.eyebrow}</span>
+          </header>
+
+          <h3 class="cluster-title">{subtopic.title}</h3>
+          <p class="cluster-lead">{subtopic.lead}</p>
+
+          <dl class="cluster-specs">
+            {subtopic.specs.map((spec) => (
+              <div class="cluster-spec">
+                <dt>{spec.label}</dt>
+                <dd>{spec.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <p class="cluster-leaf-label">Specification pages</p>
+          <ul class="cluster-leaves">
+            {leavesBySubtopic(subtopic.slug).map((leaf) => (
+              <li>
+                <a href={`/custom/${subtopic.slug}/${leaf.slug}/`} class="cluster-leaf-link">
+                  <span class="cluster-leaf-text">{leaf.title}</span>
+                  <Icon name="tabler:arrow-narrow-right" class="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <a href={`/custom/${subtopic.slug}/`} class="cluster-cta">
+            Open {subtopic.title}
+            <Icon name="tabler:arrow-right" class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</WidgetWrapper>
+
+<style>
+  /* === CustomClusterCards: engineering cluster panels ===
+   * Bordered spec-sheet cards on the page background — no section colour of
+   * its own, so the cluster sits inside the same bg-page surface. */
+
+  .cluster-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem;
+    border: 1px solid var(--aw-color-border);
+    border-radius: var(--aw-radius-card);
+    background-color: var(--aw-color-surface);
+    box-shadow: var(--aw-shadow-card);
+  }
+
+  .cluster-card-header {
+    margin-bottom: 0.9rem;
+  }
+
+  .cluster-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--aw-color-accent);
+  }
+
+  .cluster-title {
+    font-family: var(--aw-font-heading, inherit);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--aw-color-graphite);
+  }
+
+  .cluster-lead {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--aw-color-graphite-700);
+  }
+
+  .cluster-specs {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .cluster-spec {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--aw-color-rule);
+  }
+
+  .cluster-spec dt {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--aw-color-graphite-700);
+  }
+
+  .cluster-spec dd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--aw-color-graphite);
+  }
+
+  .cluster-leaf-label {
+    margin-top: 1.25rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--aw-color-graphite-700);
+  }
+
+  .cluster-leaves {
+    margin-top: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .cluster-leaf-link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--aw-color-primary, #2563eb);
+  }
+
+  .cluster-leaf-link:hover .cluster-leaf-text {
+    text-decoration: underline;
+  }
+
+  .cluster-cta {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--aw-color-primary, #2563eb);
+  }
+
+  .cluster-cta:hover {
+    text-decoration: underline;
+  }
+</style>

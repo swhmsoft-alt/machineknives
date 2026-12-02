@@ -1,0 +1,21 @@
+---
+// /custom/<subtopic>/<leaf>/ — the eleven engineering specification pages.
+//
+// Generated from the CUSTOM_LEAVES records in ~/data/_custom-cluster.ts. The
+// route file is a thin binding shell; everything visible lives in
+// CustomEngineeringSpecLayout.astro.
+import type { GetStaticPaths } from 'astro';
+
+import CustomEngineeringSpecLayout from '~/layouts/CustomEngineeringSpecLayout.astro';
+import { CUSTOM_LEAVES } from '~/data/_custom-cluster';
+
+export const getStaticPaths = (() =>
+  CUSTOM_LEAVES.map((leaf) => ({
+    params: { subtopic: leaf.subtopic, leaf: leaf.slug },
+    props: { leaf },
+  }))) satisfies GetStaticPaths;
+
+const { leaf } = Astro.props;
+---
+
+<CustomEngineeringSpecLayout leaf={leaf} />

@@ -87,8 +87,16 @@ export function getCategoriesWithProducts(products: ReadonlyArray<CollectionEntr
   return set;
 }
 
-/** Build a category page URL: /products/{level1}[/{sub1}[/{sub2}[/{sub3}]]]/ */
+/**
+ * Build a category page URL: /products/{level1}[/{sub1}[/{sub2}[/{sub3}]]]/.
+ *
+ * 'custom' is the one exception: the custom capability has its own top-level
+ * route (/custom/), and /products/custom/ is a permanent redirect to it. Every
+ * catalogue link that used to point at the custom category now points straight
+ * at the canonical page — no redirect hop for the user or the crawler.
+ */
 export function buildCategoryHref(level1: string, subcategories: readonly string[] = []): string {
+  if (level1 === 'custom' && subcategories.length === 0) return '/custom/';
   return ['/products', level1, ...subcategories].join('/') + '/';
 }
 

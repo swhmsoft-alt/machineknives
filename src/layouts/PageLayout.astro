@@ -12,6 +12,7 @@ import { getCategoriesWithProducts } from '~/utils/products';
 import { buildBreadcrumbItems, type BreadcrumbItem } from '~/utils/breadcrumb';
 
 import type { MetaData } from '~/types';
+import type { MegaMenuData } from '~/data/_custom-mega-menu';
 
 export interface Props {
   metadata?: MetaData;
@@ -42,6 +43,8 @@ interface NavLink {
 
 interface HeaderMenuLink extends NavLink {
   links?: Array<HeaderMenuLink>;
+  /** Wide desktop mega panel payload (see src/data/_custom-mega-menu.ts). */
+  mega?: MegaMenuData;
 }
 
 interface FooterLinksGroup {

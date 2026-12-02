@@ -1,0 +1,194 @@
+---
+// CustomPathways.astro — Module 2 of /custom/.
+//
+// Renders the two engineering entry points side by side: print-to-part from a
+// drawing, and reverse-engineering from a worn sample. Pure presentational —
+// every string comes from ~/data/_custom-page.ts.
+import { Icon } from 'astro-icon/components';
+
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import Button from '~/components/ui/Button.astro';
+
+import { PATHWAYS } from '~/data/_custom-page';
+
+interface Props {
+  id?: string;
+  title?: string;
+  subtitle?: string;
+  tagline?: string;
+  cta?: { text: string; href: string };
+}
+
+const {
+  id = 'custom-pathways',
+  title = 'Two Ways to Start a Custom Build',
+  subtitle = 'Both routes end in the same place: a signed 2D drawing, a quoted material grade and a batch produced under one quality system.',
+  tagline = 'Engagement models',
+  cta,
+} = Astro.props;
+---
+
+<WidgetWrapper id={id} containerClass="max-w-6xl mx-auto pathways-section">
+  <Headline title={title} subtitle={subtitle} tagline={tagline} />
+
+  <div class="grid gap-6 md:grid-cols-2">
+    {
+      PATHWAYS.map((pathway) => (
+        <article class="pathway-card">
+          <header class="pathway-header">
+            <span class="pathway-code">{pathway.code}</span>
+            <Icon name={pathway.icon} class="pathway-icon" aria-hidden="true" />
+          </header>
+
+          <h3 class="pathway-title">{pathway.title}</h3>
+          <p class="pathway-applies">{pathway.appliesTo}</p>
+
+          <div class="pathway-block">
+            <p class="pathway-block-label">What you send us</p>
+            <ul class="pathway-list">
+              {pathway.inputs.map((input) => (
+                <li>
+                  <Icon name="tabler:arrow-right" class="pathway-list-icon" aria-hidden="true" />
+                  <span>{input}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="pathway-block">
+            <p class="pathway-block-label">What we deliver</p>
+            <ul class="pathway-list">
+              {pathway.deliverables.map((deliverable) => (
+                <li>
+                  <Icon name="tabler:check" class="pathway-list-icon pathway-list-icon-ok" aria-hidden="true" />
+                  <span>
+                    <strong class="font-semibold">{deliverable.title}:</strong> {deliverable.description}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {pathway.cta && (
+            <div class="pathway-cta">
+              <Button variant="link" {...pathway.cta} />
+            </div>
+          )}
+        </article>
+      ))
+    }
+  </div>
+
+  {
+    cta && (
+      <div class="mt-8 text-center">
+        <Button variant="primary" {...cta} />
+      </div>
+    )
+  }
+</WidgetWrapper>
+
+<style>
+  /* === CustomPathways: two bordered engineering panels ===
+   * Each pathway is a card with a hairline border and a spec-sheet look.
+   * No section background of its own — the wrapper inherits bg-page. */
+
+  .pathway-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem;
+    border: 1px solid var(--aw-color-border);
+    border-radius: var(--aw-radius-card);
+    background-color: var(--aw-color-surface);
+    box-shadow: var(--aw-shadow-card);
+  }
+
+  .pathway-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .pathway-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--aw-color-accent);
+    border: 1px solid var(--aw-color-accent);
+    border-radius: var(--aw-radius-sm);
+    padding: 0.2rem 0.6rem;
+  }
+
+  .pathway-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--aw-color-graphite-700);
+  }
+
+  .pathway-title {
+    font-family: var(--aw-font-heading, inherit);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--aw-color-graphite);
+  }
+
+  .pathway-applies {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--aw-color-graphite-700);
+  }
+
+  .pathway-block {
+    margin-top: 1.5rem;
+  }
+
+  .pathway-block-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--aw-color-graphite-700);
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--aw-color-rule);
+    margin-bottom: 0.75rem;
+  }
+
+  .pathway-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--aw-color-graphite-700);
+  }
+
+  .pathway-list li {
+    display: flex;
+    gap: 0.55rem;
+    align-items: flex-start;
+  }
+
+  .pathway-list-icon {
+    flex-shrink: 0;
+    width: 1.05rem;
+    height: 1.05rem;
+    margin-top: 0.28rem;
+    color: var(--aw-color-graphite-700);
+  }
+
+  .pathway-list-icon-ok {
+    color: var(--aw-color-success);
+  }
+
+  .pathway-cta {
+    margin-top: auto;
+    padding-top: 1.25rem;
+  }
+</style>

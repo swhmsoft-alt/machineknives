@@ -56,6 +56,34 @@ const STATIC_PAGE_LABELS: Record<string, string> = {
   // Topics" rather than the URL-default "Home › Blog › Topics" (which
   // would still happen to read correctly, but only by coincidence).
   topics: 'Topics',
+  // /custom/ — the custom blade engineering silo. Kept identical to the
+  // navigation label ("Custom Engineering") so the visible breadcrumb, the
+  // JSON-LD BreadcrumbList and the menu entry never disagree.
+  custom: 'Custom Engineering',
+};
+
+/**
+ * Labels for the /custom/<subtopic>/<leaf>/ segments. The silo titles are
+ * long engineering headlines, so the breadcrumb uses the short label from the
+ * data file rather than a humanized slug (which would read "D2 Vs Dc53 Vs M2").
+ */
+const CUSTOM_CLUSTER_LABELS: Record<string, string> = {
+  'reverse-engineering': 'Reverse Engineering',
+  'print-to-part': 'Print to Part',
+  'materials-metallurgy': 'Materials & Metallurgy',
+  'precision-coatings': 'Precision & Coatings',
+  'blade-geometries': 'Geometry & Structure',
+  'worn-sample-measurement': 'Worn Sample Measurement',
+  'oem-replacement-knives': 'OEM Replacement Blades',
+  'dfm-tolerance-optimization': 'DFM & Tolerance Optimization',
+  'prototype-to-production': 'Prototype to Production',
+  'd2-vs-dc53-vs-m2': 'D2 vs DC53 vs M2',
+  'tungsten-carbide-blades': 'Tungsten Carbide Blades',
+  'cryogenic-heat-treatment': 'Cryogenic Heat Treatment',
+  'ptfe-non-stick-blades': 'PTFE & DLC Coatings',
+  'mirror-finish-burr-free': 'Mirror Finish, Zero Burr',
+  'serrated-toothed-knives': 'Serrated & Perforated Geometry',
+  'heavy-duty-granulator-rotors': 'Granulator Rotors',
 };
 
 const HOME_LABEL = 'Home';
@@ -73,6 +101,10 @@ function resolveSegmentLabel(segment: string, parentSegments: readonly string[])
   // Industry leaf — only when parent is /industries/.
   if (parentSegments[0] === 'industries' && parentSegments.length === 1) {
     return INDUSTRY_LABELS[segment];
+  }
+  // Custom cluster segment (/custom/<subtopic>/ or /custom/<subtopic>/<leaf>/).
+  if (parentSegments[0] === 'custom' && parentSegments.length >= 1 && parentSegments.length <= 2) {
+    return CUSTOM_CLUSTER_LABELS[segment];
   }
   // Static page label — only when at the top level (length 0 → length 1).
   if (parentSegments.length === 0) {

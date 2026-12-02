@@ -15,6 +15,11 @@ export const SCHEMA_PERMISSIONS = {
   '/products/':   ['Product', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
   '/services/':   ['Service', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
   '/industries/': ['Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'WebPage', 'ItemList'],
+  // /custom/ — the custom blade engineering silo (hub + 5 sub-topics + 11
+  // engineering specification pages). Content-only: it describes engineering
+  // capability, it does not sell catalogue SKUs, so Product / Offer / Service
+  // stay out of the whitelist here on purpose.
+  '/custom/':     ['Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'WebPage', 'ItemList'],
 } as const;
 
 // 未知路径的兜底白名单（绝对禁止 Product / Offer / Service 等高危商业实体）

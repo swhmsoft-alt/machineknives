@@ -1,0 +1,179 @@
+---
+// CustomSubtopicLayout.astro — /custom/<subtopic>/
+//
+// One level below the hub: the engineering "battle room" for a single
+// custom dimension. It states the decision that has to be made, then routes
+// to the specification pages where the numbers live.
+import PageLayout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
+
+import CustomRfqWorkbench from '~/components/widgets/CustomRfqWorkbench.astro';
+
+import { CUSTOM_LEAVES, type CustomSubtopic } from '~/data/_custom-cluster';
+import { CUSTOM_PAGE_LAST_REVIEWED, CUSTOM_PAGE_PUBLISHED } from '~/data/_custom-page';
+
+import { generatePageSchema, buildArticle, buildFaqPage } from '~/lib/schema';
+
+interface Props {
+  subtopic: CustomSubtopic;
+}
+
+const { subtopic } = Astro.props;
+
+const leaves = CUSTOM_LEAVES.filter((leaf) => leaf.subtopic === subtopic.slug);
+
+const SITE_URL = 'https://custommachineknives.com';
+const PAGE_URL = `${SITE_URL}/custom/${subtopic.slug}/`;
+
+/** Sub-topic JSON-LD — WebPage + Article + FAQPage. No commercial entities. */
+const graph = generatePageSchema('webpage', '/custom/', () => [
+  {
+    '@type': 'WebPage',
+    '@id': `${PAGE_URL}#webpage`,
+    url: PAGE_URL,
+    name: subtopic.metaTitle,
+    description: subtopic.metaDescription,
+    dateModified: CUSTOM_PAGE_LAST_REVIEWED,
+    datePublished: CUSTOM_PAGE_PUBLISHED,
+    isPartOf: { '@id': `${SITE_URL}#website` },
+  },
+  buildArticle({
+    headline: subtopic.title,
+    description: subtopic.metaDescription,
+    dateModified: CUSTOM_PAGE_LAST_REVIEWED,
+    datePublished: CUSTOM_PAGE_PUBLISHED,
+    author: { name: 'Custom Machine Knives Engineering', url: `${SITE_URL}/about/` },
+    publisher: { name: 'Custom Machine Knives' },
+    url: PAGE_URL,
+    image: `${SITE_URL}/images/products/custom-blades.webp`,
+  }),
+  buildFaqPage(subtopic.faqs.map((faq) => ({ q: faq.title, a: faq.description }))),
+]);
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+
+const metadata = {
+  title: subtopic.metaTitle,
+  description: subtopic.metaDescription,
+  dateModified: CUSTOM_PAGE_LAST_REVIEWED,
+  datePublished: CUSTOM_PAGE_PUBLISHED,
+  openGraph: {
+    images: [{ url: '/images/products/custom-blades.webp' }],
+  },
+};
+
+const breadcrumb = [
+  { text: 'Home', href: '/' },
+  { text: 'Custom Blades', href: '/custom/' },
+  { text: subtopic.title },
+];
+---
+
+<PageLayout metadata={metadata} breadcrumb={breadcrumb}>
+  <script type="application/ld+json" set:html={jsonLd} />
+
+  <!-- 1. HERO ─────────────────────────────────────────────────────────── -->
+  <Hero
+    tagline={subtopic.eyebrow}
+    title={subtopic.title}
+    subtitle={subtopic.lead}
+    actions={[
+      { variant: 'primary', text: 'Submit Drawing or Sample', href: '#rfq-workbench', icon: 'tabler:clipboard-text' },
+      { text: 'All Custom Topics', href: '/custom/' },
+    ]}
+    specs={subtopic.specs.map((spec) => ({ ...spec }))}
+    image={{
+      src: '/images/products/custom-blades.webp',
+      alt: `${subtopic.title} — custom industrial blade engineering`,
+    }}
+  />
+
+  <!-- 2. SPECIFICATION PAGES UNDER THIS TOPIC ─────────────────────────── -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+    <div class="mb-8">
+      <p class="text-sm font-semibold uppercase tracking-wide text-primary">Specification pages</p>
+      <h2 class="mt-2 font-heading text-2xl font-bold leading-tight tracking-tighter text-default md:text-3xl">
+        The engineering answers inside this topic
+      </h2>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        leaves.map((leaf) => (
+          <a
+            href={`/custom/${subtopic.slug}/${leaf.slug}/`}
+            class="group flex flex-col rounded-lg border border-slate-200 p-6 shadow-sm transition-colors hover:border-primary dark:border-slate-700"
+          >
+            <span class="text-xs font-semibold uppercase tracking-wide text-primary">
+              {leaf.eyebrow}
+            </span>
+            <h3 class="mt-2 text-lg font-bold text-default transition-colors group-hover:text-primary">
+              {leaf.title}
+            </h3>
+            <p class="mt-2 text-sm text-muted">{leaf.lead}</p>
+            <dl class="mt-4 flex flex-col gap-1.5">
+              {leaf.specs.map((spec) => (
+                <div class="flex flex-wrap items-baseline gap-x-2">
+                  <dt class="text-xs uppercase tracking-wide text-muted">{spec.label}</dt>
+                  <dd class="font-mono text-xs text-default">{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+              Read the specification
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 3. MECHANISM SECTIONS ────────────────────────────────────────────── -->
+  <section class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 md:pb-16">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      {
+        subtopic.sections.map((section) => (
+          <div class="lg:col-span-6">
+            <h2 class="font-heading text-xl font-bold tracking-tight text-default md:text-2xl">
+              {section.title}
+            </h2>
+            <p class="mt-3 leading-relaxed text-muted">{section.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 4. FAQ ───────────────────────────────────────────────────────────── -->
+  <FAQs
+    id="faq"
+    tagline="Questions on this topic"
+    title={`${subtopic.title} — What Buyers Ask`}
+    subtitle="If your question is not here, put it in the RFQ below and an engineer will answer it directly."
+    items={subtopic.faqs.map((faq) => ({ ...faq }))}
+  />
+
+  <!-- 5. RFQ WORKBENCH ────────────────────────────────────────────────── -->
+  <CustomRfqWorkbench interest={subtopic.interest} />
+
+  <!-- 6. CTA CLOSER ──────────────────────────────────────────────────── -->
+  <PrecisionCta
+    id="custom-subtopic-cta"
+    eyebrow="Custom Engineering"
+    title={`<span class="block text-white">Send the drawing</span><span class="mt-1 block bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 50%, #fbbf24 100%);">or the failed blade</span>`}
+    subtitle="An engineer reads it, tells you what the blade is actually failing on, and quotes the material, hardness, tolerance and lead time within one business day."
+    primaryAction={{ text: 'Start an Enquiry', href: '#rfq-workbench' }}
+    secondaryAction={{ text: 'All Custom Topics', href: '/custom/', isMailto: false }}
+    trustItems={[
+      'No MOQ on custom parts',
+      'Mutual NDA before drawing review',
+      'CMM report + EN 10204 3.1 MTC per batch',
+    ]}
+    cardEyebrow="Job #CUS-2026"
+    cardCaption="drawing or sample → engineering review → signed drawing → dispatched batch"
+  />
+</PageLayout>

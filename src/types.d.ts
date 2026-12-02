@@ -215,6 +215,11 @@ export interface Hero extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' |
   content?: string;
   actions?: string | CallToAction[];
   image?: string | unknown;
+  /**
+   * Optional engineering spec strip rendered below the main grid.
+   * Each entry: { label, value } — e.g. tolerance, lead time, certification.
+   */
+  specs?: Array<{ label: string; value: string }>;
 }
 
 export interface Team extends Omit<Headline, 'classes'>, Widget {

@@ -8,6 +8,7 @@ import Button from '~/components/ui/Button.astro';
 import { getHomePermalink } from '~/utils/permalinks';
 import { trimSlash, getAsset } from '~/utils/permalinks';
 import type { CallToAction } from '~/types';
+import type { MegaMenuData } from '~/data/_custom-mega-menu';
 
 interface Link {
   text?: string;
@@ -18,6 +19,12 @@ interface Link {
 
 interface MenuLink extends Link {
   links?: Array<MenuLink>;
+  /**
+   * Wide panel definition. When present, the desktop dropdown is replaced by
+   * a full-width mega panel (hub band + technical cards) and the mobile
+   * drawer keeps a compact plain list.
+   */
+  mega?: MegaMenuData;
 }
 
 export interface Props {
@@ -87,9 +94,14 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
           class="flex flex-col md:flex-row md:self-center w-full md:w-auto text-xl md:text-[0.9375rem] tracking-[0.01rem] font-medium md:justify-center"
         >
           {
-            links.map(({ text, href, links }) => (
-              <li class={links?.length ? 'dropdown' : ''}>
-                {links?.length ? (
+            links.map(({ text, href, links, mega }) => (
+              <li
+                class:list={[
+                  links?.length || mega ? 'dropdown' : '',
+                  mega ? 'mega-trigger' : '',
+                ]}
+              >
+                {links?.length || mega ? (
                   <>
                     {href ? (
                       <span class="flex items-center whitespace-nowrap">
@@ -105,8 +117,9 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
                         <button
                           type="button"
                           aria-haspopup="true"
+                          aria-expanded="false"
                           aria-label={`Open ${text} menu`}
-                          class="hover:text-link dark:hover:text-white px-2 py-3 flex items-center"
+                          class="mega-toggle hover:text-link dark:hover:text-white px-2 py-3 flex items-center"
                         >
                           <Icon
                             name="tabler:chevron-down"
@@ -126,21 +139,84 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
                         />
                       </button>
                     )}
-                    <ul class="dropdown-menu md:backdrop-blur-md dark:md:bg-dark rounded md:absolute pl-4 md:pl-0 md:hidden font-medium md:bg-white/90 md:min-w-[200px] drop-shadow-xl">
-                      {links.map(({ text: text2, href: href2 }) => (
-                        <li>
-                          <a
-                            class:list={[
-                              'first:rounded-t last:rounded-b md:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-no-wrap',
-                              { 'aw-link-active': href2 === currentPath },
-                            ]}
-                            href={href2}
-                          >
-                            {text2}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
+                    {mega ? (
+                      <>
+                        {/* Mobile drawer: compact list, no icons, no descriptions. */}
+                        <ul class="mega-mobile-list md:hidden pl-4 font-medium">
+                          <li>
+                            <a
+                              class="hover:text-link dark:hover:text-white py-2 px-5 block whitespace-no-wrap"
+                              href={mega.hub.href}
+                            >
+                              {mega.hub.text}
+                            </a>
+                          </li>
+                          {mega.items.map((item) => (
+                            <li>
+                              <a
+                                class="hover:text-link dark:hover:text-white py-2 px-5 block whitespace-no-wrap"
+                                href={item.href}
+                              >
+                                {item.text}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+
+                        {/* Desktop: wide mega panel (hub band + 5 technical cards). */}
+                        <div class="mega-menu" role="group" aria-label={`${text} panel`}>
+                          <div class="mega-hub">
+                            <Icon
+                              name={mega.hub.icon}
+                              class="mega-icon w-7 h-7 shrink-0 text-primary"
+                            />
+                            <div>
+                              <a
+                                class="text-base font-semibold hover:text-link"
+                                href={mega.hub.href}
+                              >
+                                {mega.hub.text}
+                              </a>
+                              <p class="mt-1 text-sm text-muted max-w-prose">
+                                {mega.hub.description}
+                              </p>
+                            </div>
+                          </div>
+                          <ul class="mega-grid">
+                            {mega.items.map((item) => (
+                              <li>
+                                <a href={item.href} class="mega-card">
+                                  <Icon
+                                    name={item.icon}
+                                    class="mega-icon w-6 h-6 text-primary"
+                                  />
+                                  <span class="mega-card-title">{item.text}</span>
+                                  <span class="mega-card-desc">
+                                    {item.description}
+                                  </span>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </>
+                    ) : (
+                      <ul class="dropdown-menu md:backdrop-blur-md dark:md:bg-dark rounded md:absolute pl-4 md:pl-0 md:hidden font-medium md:bg-white/90 md:min-w-[200px] drop-shadow-xl">
+                        {(links ?? []).map(({ text: text2, href: href2 }) => (
+                          <li>
+                            <a
+                              class:list={[
+                                'first:rounded-t last:rounded-b md:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-no-wrap',
+                                { 'aw-link-active': href2 === currentPath },
+                              ]}
+                              href={href2}
+                            >
+                              {text2}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </>
                 ) : (
                   <a
@@ -239,6 +315,104 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
     color: white !important;
   }
 
+  /* === Wide "Custom Engineering" mega panel ==============================
+   *
+   * The panel is anchored to the header bar, not to the nav item, so it can
+   * span the full width of the viewport. It opens on hover / focus-within of
+   * the `.dropdown` list item (same trigger as the classic dropdown) and is
+   * hidden below the `md` breakpoint, where the compact mobile list is used.
+   *
+   * Background discipline: the panel inherits the page surface (`bg-page`)
+   * and is delimited by a hairline rule plus a deep shadow — no custom
+   * background colours are introduced here.
+   */
+  :global(.header-inner) :global(.mega-menu) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    display: none;
+    z-index: 45;
+    background-color: var(--aw-color-bg-page);
+    border-top: 1px solid var(--aw-color-rule);
+    border-bottom: 1px solid var(--aw-color-rule);
+    box-shadow: var(--aw-shadow-deep);
+  }
+
+  /* The panel is opened by the `mega-open` class (set by the header script on
+   * pointer hover / focus), because a pure `:hover` chain breaks as soon as
+   * the pointer crosses the header's bottom padding on its way down. */
+  :global(.header-inner) :global(.mega-trigger.mega-open) :global(.mega-menu),
+  :global(.header-inner) :global(.mega-trigger:focus-within) :global(.mega-menu) {
+    display: block;
+  }
+
+  @media (max-width: 767px) {
+    :global(.header-inner) :global(.mega-menu) {
+      display: none !important;
+    }
+  }
+
+  /* Hub band: overview entry above the card grid. */
+  :global(.mega-hub) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--aw-color-rule);
+  }
+
+  /* Five technical cards in a single row on desktop. */
+  :global(.mega-grid) {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 1.5rem;
+    gap: 1rem;
+  }
+
+  :global(.mega-card) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid var(--aw-color-rule);
+    border-radius: var(--aw-radius-card);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  :global(.mega-card:hover) {
+    border-color: var(--aw-color-border-strong);
+    box-shadow: var(--aw-shadow-card-hover);
+  }
+
+  :global(.mega-card-title) {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--aw-color-text-default);
+  }
+
+  :global(.mega-card:hover) :global(.mega-card-title) {
+    color: var(--aw-color-accent);
+  }
+
+  :global(.mega-card-desc) {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--aw-color-text-muted);
+  }
+
+  /* Thin single-colour line icons (stroke-width 1.5) as specified by the
+   * mega-menu data model. */
+  :global(.mega-icon) {
+    stroke-width: 1.5;
+  }
+
   /* Logo (`text-gray-900` baked into Logo.astro) and theme-toggle / RSS
    * icons (`text-muted` baked into ToggleTheme.astro + the RSS <a>) all
    * default to dark text. Now that the header always sits on a solid
@@ -302,9 +476,62 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
       // link on click so it closes right away (the `astro:page-load` handler is
       // the safety net if focus is restored during the swap).
       nav?.addEventListener('click', (e) => {
-        const link = (e.target as HTMLElement)?.closest<HTMLElement>('.dropdown-menu a');
+        const link = (e.target as HTMLElement)?.closest<HTMLElement>(
+          '.dropdown-menu a, .mega-menu a'
+        );
         if (link) link.blur();
       });
+
+      // ---- Mega menu (wide desktop panel) -------------------------------
+      // The panel is opened from JS instead of a pure `:hover` chain: the
+      // panel is anchored to the header bar, so the pointer has to cross the
+      // header's bottom padding on its way down. A short close delay bridges
+      // that gap without trapping the pointer.
+      const megaTriggers = Array.from(
+        this.querySelectorAll<HTMLElement>('.mega-trigger')
+      );
+
+      for (const trigger of megaTriggers) {
+        const toggle = trigger.querySelector<HTMLElement>('.mega-toggle');
+        let closeTimer: number | undefined;
+
+        const open = () => {
+          window.clearTimeout(closeTimer);
+          trigger.classList.add('mega-open');
+          toggle?.setAttribute('aria-expanded', 'true');
+        };
+
+        const close = (delay = 0) => {
+          window.clearTimeout(closeTimer);
+          closeTimer = window.setTimeout(() => {
+            trigger.classList.remove('mega-open');
+            toggle?.setAttribute('aria-expanded', 'false');
+          }, delay);
+        };
+
+        trigger.addEventListener('mouseenter', open);
+        trigger.addEventListener('mouseleave', () => close(180));
+        // Keyboard: focusing the trigger or any link inside the panel opens it.
+        trigger.addEventListener('focusin', open);
+        trigger.addEventListener('focusout', (e) => {
+          const next = (e as FocusEvent).relatedTarget as Node | null;
+          if (!next || !trigger.contains(next)) close();
+        });
+
+        toggle?.addEventListener('click', (e) => {
+          e.preventDefault();
+          const isOpen = trigger.classList.contains('mega-open');
+          if (isOpen) close();
+          else open();
+        });
+
+        trigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            close();
+            (toggle as HTMLElement | undefined)?.focus();
+          }
+        });
+      }
 
       // Close it when leaving the mobile breakpoint.
       this.mql = window.matchMedia('(max-width: 767px)');

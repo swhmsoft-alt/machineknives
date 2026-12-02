@@ -1,6 +1,8 @@
 import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
 import { buildCategoryHref } from './utils/products';
 import { TOPICS, topicHrefFor, topicsIndexHref } from './data/topics';
+import { CUSTOM_SUBTOPICS } from './data/_custom-cluster';
+import { CUSTOM_MEGA_MENU } from './data/_custom-mega-menu';
 
 export const headerData = {
   links: [
@@ -13,16 +15,24 @@ export const headerData = {
         { text: 'Serrated Blades', href: buildCategoryHref('serrated') },
         { text: 'Shear Blades', href: buildCategoryHref('shear') },
         { text: 'Granulator Blades', href: buildCategoryHref('granulator') },
-        { text: 'Custom Blades', href: buildCategoryHref('custom') },
+        // NOTE: the catalogue "custom" category redirects to /custom/ (see
+        // src/utils/redirects.ts), so it is not repeated here — the Custom
+        // Engineering menu below owns that destination.
       ],
     },
     {
-      text: 'Solutions',
-      href: getPermalink('/solutions'),
-    },
-    {
-      text: 'Services',
-      href: getPermalink('/services'),
+      // /custom/ — the custom blade engineering silo (hub + 5 sub-topics +
+      // 11 engineering specification pages). Independent from the catalogue.
+      // The `mega` payload turns this entry into the wide desktop panel
+      // (hub band + 5 technical cards); `links` stays as the plain sub-topic
+      // list used by the footer / other consumers.
+      text: 'Custom Engineering',
+      href: getPermalink('/custom'),
+      mega: CUSTOM_MEGA_MENU,
+      links: CUSTOM_SUBTOPICS.map((topic) => ({
+        text: topic.title,
+        href: getPermalink(`/custom/${topic.slug}`),
+      })),
     },
     {
       text: 'Industries',
@@ -67,7 +77,8 @@ export const footerData = {
         { text: 'Serrated Blades', href: buildCategoryHref('serrated') },
         { text: 'Shear Blades', href: buildCategoryHref('shear') },
         { text: 'Granulator Blades', href: buildCategoryHref('granulator') },
-        { text: 'Custom Blades', href: buildCategoryHref('custom') },
+        // See the header note: the custom category lives at /custom/, which is
+        // listed under "Custom Engineering" below.
       ],
     },
     {
@@ -79,6 +90,17 @@ export const footerData = {
         { text: 'Plastics Recycling', href: getPermalink('/solutions#plastics-recycling') },
         { text: 'Converting', href: getPermalink('/solutions#converting') },
         { text: 'Metalworking', href: getPermalink('/solutions#metalworking') },
+      ],
+    },
+    {
+      // Custom engineering silo — engineering intent, not catalogue SKUs.
+      title: 'Custom Engineering',
+      links: [
+        { text: 'Custom Blade Engineering Hub', href: getPermalink('/custom') },
+        ...CUSTOM_SUBTOPICS.map((topic) => ({
+          text: topic.title,
+          href: getPermalink(`/custom/${topic.slug}`),
+        })),
       ],
     },
     {

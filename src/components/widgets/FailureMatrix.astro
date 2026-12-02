@@ -1,0 +1,105 @@
+---
+// FailureMatrix.astro — Module 3 of /custom/.
+//
+// A real HTML table (not a card grid): engineering buyers scan a failure →
+// root cause → countermeasure → parameter matrix far faster than prose.
+// All cell content comes from ~/data/_custom-page.ts.
+import { Icon } from 'astro-icon/components';
+
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+import { FAILURE_MATRIX, type FailureLink } from '~/data/_custom-page';
+
+interface Props {
+  id?: string;
+  title?: string;
+  subtitle?: string;
+  tagline?: string;
+}
+
+const {
+  id = 'failure-matrix',
+  title = 'Failure-to-Solution Matrix',
+  subtitle = 'Every custom enquiry starts with the same question: what is actually failing, and why? These are the four failure modes we are asked to solve most often — with the root cause we confirm and the countermeasure we build in.',
+  tagline = 'Diagnosis',
+} = Astro.props;
+---
+
+<WidgetWrapper id={id} containerClass="max-w-7xl mx-auto failure-matrix-section">
+  <div class="mb-8 md:mb-12 text-center">
+    <p class="text-sm font-semibold uppercase tracking-wide text-primary">{tagline}</p>
+    <h2 class="mt-2 font-heading text-3xl font-bold leading-tighter tracking-tighter text-default md:text-4xl">
+      {title}
+    </h2>
+    <p class="mx-auto mt-4 max-w-3xl text-xl text-muted">{subtitle}</p>
+  </div>
+
+  <div class="overflow-x-auto rounded-lg border border-slate-200 shadow-sm dark:border-slate-700">
+    <table class="w-full text-left text-sm md:text-base">
+      <caption class="sr-only">
+        Common blade failure modes, their engineering root cause, the countermeasure we build in, and the resulting
+        parameter targets.
+      </caption>
+      <thead class="bg-slate-50 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+        <tr>
+          <th scope="col" class="px-4 py-3 font-semibold">Failure Mode</th>
+          <th scope="col" class="px-4 py-3 font-semibold">Engineering Root Cause</th>
+          <th scope="col" class="px-4 py-3 font-semibold">Countermeasure</th>
+          <th scope="col" class="px-4 py-3 font-semibold">Parameter Target</th>
+          <th scope="col" class="px-4 py-3 font-semibold">Reference</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          FAILURE_MATRIX.map((row) => (
+            <tr class="border-t border-slate-200 align-top dark:border-slate-700">
+              <th scope="row" class="px-4 py-4 font-semibold text-slate-900 dark:text-white">
+                {row.failure}
+              </th>
+              <td class="px-4 py-4 text-muted dark:text-slate-300">{row.rootCause}</td>
+              <td class="px-4 py-4 text-muted dark:text-slate-300">{row.solution}</td>
+              <td class="px-4 py-4 font-mono text-[0.8125rem] text-slate-900 dark:text-slate-100">{row.specs}</td>
+              <td class="px-4 py-4">
+                <ul class="flex flex-col gap-1">
+                  {row.links.map((link: FailureLink) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        class="inline-flex items-center gap-1 text-primary hover:underline"
+                      >
+                        <Icon name="tabler:arrow-narrow-right" class="h-4 w-4" aria-hidden="true" />
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</WidgetWrapper>
+
+<style>
+  /* === FailureMatrix: engineering parameter table ===
+   * Mirrors the table treatment used on /products/ — hairline rows, muted
+   * secondary text, monospace parameter column so the numbers align. */
+  .failure-matrix-section tbody tr:nth-child(even) {
+    background-color: var(--aw-color-surface-alt);
+  }
+
+  .failure-matrix-section td,
+  .failure-matrix-section th {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .failure-matrix-section tbody th {
+    min-width: 12rem;
+  }
+
+  .failure-matrix-section tbody td:nth-child(4) {
+    min-width: 10rem;
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+// /custom/<subtopic>/ — one level below the hub.
+//
+// Every sub-topic page is generated from the CUSTOM_SUBTOPICS records in
+// ~/data/_custom-cluster.ts, so adding a topic there is enough to publish it.
+import type { GetStaticPaths } from 'astro';
+
+import CustomSubtopicLayout from '~/layouts/CustomSubtopicLayout.astro';
+import { CUSTOM_SUBTOPICS } from '~/data/_custom-cluster';
+
+export const getStaticPaths = (() =>
+  CUSTOM_SUBTOPICS.map((subtopic) => ({
+    params: { subtopic: subtopic.slug },
+    props: { subtopic },
+  }))) satisfies GetStaticPaths;
+
+const { subtopic } = Astro.props;
+---
+
+<CustomSubtopicLayout subtopic={subtopic} />

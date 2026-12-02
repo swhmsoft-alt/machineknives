@@ -1,0 +1,364 @@
+---
+// CustomRfqWorkbench.astro — Module 6 of /custom/.
+//
+// The RFQ form posts to the SAME /api/inquiry endpoint as /contact/, so the
+// D1 `inquiries` schema and the Worker contract stay untouched. The `name`
+// attributes below are the contract with worker/index.ts:
+//   fullName, company, email, phone, productType, quantity, materialSpec,
+//   requirements, disclaimer
+// Do not rename a field without changing worker/index.ts in the same commit.
+import { Icon } from 'astro-icon/components';
+
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Button from '~/components/ui/Button.astro';
+
+import {
+  RFQ_ATTACHMENT_EMAIL,
+  RFQ_ATTACHMENT_NOTE,
+  RFQ_MATERIAL_PLACEHOLDER,
+  RFQ_NEXT_STEPS,
+  RFQ_PRODUCT_TYPES,
+  RFQ_QUANTITY_PLACEHOLDER,
+  RFQ_REQUIREMENTS_PLACEHOLDER,
+} from '~/data/_custom-page';
+
+interface Props {
+  id?: string;
+  title?: string;
+  subtitle?: string;
+  tagline?: string;
+  /**
+   * Context tag for the page the form sits on (e.g. "Material Upgrade —
+   * Cryogenic Heat Treatment"). It is shown to the buyer and pre-written into
+   * the free-text `requirements` field so the sales engineer sees what the
+   * enquiry is about. No new form field is introduced — the D1 column set and
+   * the Worker contract stay exactly as they are.
+   */
+  interest?: string;
+}
+
+const {
+  id = 'rfq-workbench',
+  title = 'Submit Your Drawing or Sample',
+  subtitle = 'An engineer reads every enquiry and replies within one business day with material grade, hardness, tolerance and lead time. Required fields are marked.',
+  tagline = 'Request for quotation',
+  interest,
+} = Astro.props;
+
+const requirementsPrefill = interest
+  ? `Enquiry context: ${interest}\n\nWhat are you cutting? What is failing on the current blade?`
+  : undefined;
+---
+
+<WidgetWrapper id={id} containerClass="max-w-6xl mx-auto rfq-workbench">
+  <div class="mb-8 md:mb-12 text-center">
+    <p class="text-sm font-semibold uppercase tracking-wide text-primary">{tagline}</p>
+    <h2 class="mt-2 font-heading text-3xl font-bold leading-tighter tracking-tighter text-default md:text-4xl">
+      {title}
+    </h2>
+    <p class="mx-auto mt-4 max-w-3xl text-xl text-muted">{subtitle}</p>
+    {
+      interest && (
+        <p class="mt-4 inline-flex items-center gap-2 rounded-full border border-primary px-4 py-1.5 text-sm font-medium text-primary">
+          <Icon name="tabler:tag" class="h-4 w-4" aria-hidden="true" />
+          Enquiry context: {interest}
+        </p>
+      )
+    }
+  </div>
+
+  <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+    <!-- ── Left: the form ─────────────────────────────────────────────── -->
+    <div class="lg:col-span-7">
+      <div id="custom-rfq-status" class="hidden mb-6 text-sm font-medium" role="status" aria-live="polite"></div>
+
+      <form
+        id="custom-rfq-form"
+        method="post"
+        action="/api/inquiry"
+        novalidate
+        class="rounded-lg border border-slate-200 p-5 shadow-sm dark:border-slate-700 sm:p-7"
+      >
+        <div class="grid gap-x-5 sm:grid-cols-2">
+          <div class="mb-5">
+            <label for="crfq-fullName" class="block text-sm font-medium">
+              Full Name <span class="text-accent" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              name="fullName"
+              id="crfq-fullName"
+              autocomplete="name"
+              placeholder="Jane Smith"
+              required
+              class="mt-1.5 block w-full rounded-lg border border-gray-200 bg-white py-3 px-4 text-md dark:border-gray-700 dark:bg-slate-900"
+            />
+          </div>
+
+          <div class="mb-5">
+            <label for="crfq-company" class="block text-sm font-medium">
+              Company <span class="text-accent" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              name="company"
+              id="crfq-company"
+              autocomplete="organization"
+              placeholder="Acme Converting Co."
+              required
+              class="mt-1.5 block w-full rounded-lg border border-gray-200 bg-white py-3 px-4 text-md dark:border-gray-700 dark:bg-slate-900"
+            />
+          </div>
+
+          <div class="mb-5">
+            <label for="crfq-email" class="block text-sm font-medium">
+              Email <span class="text-accent" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="email"
+              name="email"
+              id="crfq-email"
+              autocomplete="email"
+              placeholder="jane@acme-converting.com"
+              required
+              class="mt-1.5 block w-full rounded-lg border border-gray-200 bg-white py-3 px-4 text-md dark:border-gray-700 dark:bg-slate-900"
+            />
+          </div>
+
+          <div class="mb-5">
+            <label for="crfq-phone" class="block text-sm font-medium">Phone (optional)</label>
+            <input
+              type="tel"
+              name="phone"
+              id="crfq-phone"
+              autocomplete="tel"
+              placeholder="+1 555 123 4567"
+              class="mt-1.5 block w-full rounded-lg border border-gray-200 bg-white py-3 px-4 text-md dark:border-gray-700 dark:bg-slate-900"
+            />
+          </div>
+        </div>
+
+        <!-- productType: radio pair — one value reaches the D1 product_type column. -->
+        <fieldset class="mb-5">
+          <legend class="block text-sm font-medium">
+            Build Route <span class="text-accent" aria-hidden="true">*</span>
+          </legend>
+          <div class="mt-2 flex flex-col gap-2">
+            {
+              RFQ_PRODUCT_TYPES.map((option, index) => (
+                <label class="rfq-radio flex cursor-pointer items-start gap-3 rounded-lg border border-gray-200 p-3 dark:border-gray-700">
+                  <input
+                    type="radio"
+                    name="productType"
+                    id={`crfq-productType-${index}`}
+                    value={option.value}
+                    checked={index === 0}
+                    required
+                    class="mt-1 h-4 w-4 shrink-0"
+                  />
+                  <span>
+                    <span class="block text-sm font-medium">{option.label}</span>
+                    <span class="mt-0.5 block text-xs text-muted dark:text-slate-400">{option.hint}</span>
+                  </span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <div class="mb-5">
+          <label for="crfq-quantity" class="block text-sm font-medium">Quantity (optional)</label>
+          <input
+            type="text"
+            name="quantity"
+            id="crfq-quantity"
+            placeholder={RFQ_QUANTITY_PLACEHOLDER}
+            class="mt-1.5 block w-full rounded-lg border border-gray-200 bg-white py-3 px-4 text-md dark:border-gray-700 dark:bg-slate-900"
+          />
+        </div>
+
+        <div class="mb-5">
+          <label for="crfq-materialSpec" class="block text-sm font-medium">Material / Specification (optional)</label>
+          <input
+            type="text"
+            name="materialSpec"
+            id="crfq-materialSpec"
+            placeholder={RFQ_MATERIAL_PLACEHOLDER}
+            class="mt-1.5 block w-full rounded-lg border border-gray-200 bg-white py-3 px-4 text-md dark:border-gray-700 dark:bg-slate-900"
+          />
+        </div>
+
+        <div class="mb-5">
+          <label for="crfq-requirements" class="block text-sm font-medium">
+            Requirements <span class="text-accent" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            name="requirements"
+            id="crfq-requirements"
+            rows="6"
+            placeholder={RFQ_REQUIREMENTS_PLACEHOLDER}
+            required
+            class="mt-1.5 block w-full rounded-lg border border-gray-200 bg-white py-3 px-4 text-md dark:border-gray-700 dark:bg-slate-900"
+          >{requirementsPrefill}</textarea>
+        </div>
+
+        <div class="mt-3 flex items-start">
+          <input
+            id="crfq-disclaimer"
+            name="disclaimer"
+            type="checkbox"
+            class="mt-1 block h-5 w-5 shrink-0 cursor-pointer"
+          />
+          <label for="crfq-disclaimer" class="ml-3 cursor-pointer select-none text-sm text-gray-600 dark:text-gray-400">
+            I agree to be contacted by Custom Machine Knives regarding this enquiry. My details will not be shared with
+            third parties.
+          </label>
+        </div>
+
+        <div class="mt-8 grid">
+          <Button variant="primary" type="submit">Send Quote Request</Button>
+        </div>
+        <p class="mt-3 text-center text-sm text-gray-600 dark:text-gray-400">
+          Engineering typically responds within one business day (Mon–Fri, GMT+8).
+        </p>
+      </form>
+
+      <!-- Attachment channel — files never travel through the form. -->
+      <div class="mt-5 rounded-lg border border-slate-200 p-4 text-sm dark:border-slate-700">
+        <p class="flex items-start gap-2 text-muted dark:text-slate-300">
+          <Icon name="tabler:paperclip" class="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>
+            {RFQ_ATTACHMENT_NOTE}{' '}
+            <a class="font-medium text-primary hover:underline break-all" href={`mailto:${RFQ_ATTACHMENT_EMAIL}`}>
+              {RFQ_ATTACHMENT_EMAIL}
+            </a>
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <!-- ── Right: what happens after you press send ───────────────────── -->
+    <aside class="lg:col-span-5">
+      <h3 class="text-lg font-bold">What happens after you press send</h3>
+      <ol class="mt-4 flex flex-col gap-4">
+        {
+          RFQ_NEXT_STEPS.map((step, index) => (
+            <li class="rfq-step flex gap-3">
+              <span class="rfq-step-index">{String(index + 1).padStart(2, '0')}</span>
+              <span>
+                <span class="block text-sm font-semibold">{step.title}</span>
+                <span class="mt-1 block text-sm text-muted dark:text-slate-300">{step.description}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </aside>
+  </div>
+</WidgetWrapper>
+
+<style>
+  /* === CustomRfqWorkbench: form + expectation panel ===
+   * The form sits on the card surface so the inputs are readable against the
+   * paper page background. Radio cards highlight on selection. */
+
+  .rfq-radio {
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .rfq-radio:hover {
+    border-color: var(--aw-color-primary);
+  }
+
+  .rfq-radio:has(input:checked) {
+    border-color: var(--aw-color-primary);
+    box-shadow: inset 0 0 0 1px var(--aw-color-primary);
+  }
+
+  .rfq-step-index {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--aw-radius-sm);
+    background-color: var(--aw-color-surface-dark);
+    color: var(--aw-color-text-on-dark);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  // Submit the custom RFQ to the shared /api/inquiry endpoint. Progressive
+  // enhancement: the form keeps a real action/method so a blocked script still
+  // posts. Field names are the Worker contract — see worker/index.ts.
+  (() => {
+    const form = document.getElementById('custom-rfq-form') as HTMLFormElement | null;
+    const status = document.getElementById('custom-rfq-status');
+    if (!form || !status) return;
+
+    const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+    const setStatus = (message: string, kind: 'success' | 'error') => {
+      status.textContent = message;
+      status.classList.remove('hidden', 'text-primary', 'text-red-700', 'dark:text-red-400');
+      if (kind === 'success') {
+        status.classList.add('text-primary');
+        status.setAttribute('role', 'status');
+      } else {
+        status.classList.add('text-red-700', 'dark:text-red-400');
+        status.setAttribute('role', 'alert');
+      }
+      status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    const clearStatus = () => {
+      status.textContent = '';
+      status.classList.add('hidden');
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearStatus();
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.setAttribute('aria-busy', 'true');
+      }
+
+      try {
+        const response = await fetch('/api/inquiry', {
+          method: 'POST',
+          body: new FormData(form),
+        });
+
+        let payload: { success?: boolean; message?: string } = {};
+        try {
+          payload = (await response.json()) as { success?: boolean; message?: string };
+        } catch {
+          // Non-JSON response (unexpected proxy error) — fall through to
+          // status-code-based messaging below.
+        }
+
+        if (response.ok && payload.success) {
+          form.reset();
+          setStatus(payload.message ?? 'Inquiry submitted successfully.', 'success');
+        } else if (response.status === 400) {
+          setStatus(payload.message ?? 'Please complete the required fields.', 'error');
+        } else {
+          setStatus('Submission failed. Please try again later.', 'error');
+        }
+      } catch {
+        setStatus('Submission failed. Please try again later.', 'error');
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.removeAttribute('aria-busy');
+        }
+      }
+    });
+  })();
+</script>
