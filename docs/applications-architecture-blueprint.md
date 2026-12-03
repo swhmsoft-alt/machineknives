@@ -245,15 +245,25 @@ these digits to an encoding fault; confirm with engineering]
 
 ## 9. 验证清单
 
-| 检查               | 命令                                                                                              | 期望                                  |
-| ------------------ | ------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| Unicode            | `node scripts/check-unicode.mjs`                                                                  | `✓ Unicode check passed`              |
-| 构建               | `npm run build`                                                                                   | 成功；含 `audit-schema-strict` 零错误 |
-| 类型 + Lint + 格式 | `npm run check`                                                                                   | 通过                                  |
-| 路由产物           | `dist/applications/index.html`                                                                    | 存在                                  |
-| 产线路由           | `dist/applications/plastics-granulating-and-shredding/index.html`                                 | 存在                                  |
-| 金丝雀路由         | `dist/applications/plastics-granulating-and-shredding/glass-filled-nylon-rotor-knives/index.html` | 存在                                  |
-| Sitemap            | `dist/sitemap-0.xml`                                                                              | 含 3 条 `/applications/` URL          |
+| 检查               | 命令                                                                                                | 期望                                  |
+| ------------------ | --------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Unicode            | `node scripts/check-unicode.mjs`                                                                    | `✓ Unicode check passed`              |
+| 构建               | `npm run build`                                                                                     | 成功；含 `audit-schema-strict` 零错误 |
+| 类型 + Lint + 格式 | `npm run check`                                                                                     | 通过                                  |
+| 路由产物           | `dist/applications/index.html`                                                                      | 存在                                  |
+| 产线路由           | `dist/applications/plastics-granulating-and-shredding/index.html`                                   | 存在                                  |
+| 金丝雀路由         | `dist/applications/plastics-granulating-and-shredding/glass-filled-nylon-rotor-knives/index.html`   | 存在                                  |
+| 第二产线路由       | `dist/applications/printing-and-packaging-converting/index.html`                                    | 存在                                  |
+| 第二产线规格路由   | `dist/applications/printing-and-packaging-converting/film-and-foil-slitter-knives/index.html`       | 存在                                  |
+| 第三产线路由       | `dist/applications/paper-and-tissue-converting/index.html`                                          | 存在                                  |
+| 第三产线规格路由   | `dist/applications/paper-and-tissue-converting/tissue-bed-knife-micro-hone/index.html`              | 存在                                  |
+| 第四产线路由       | `dist/applications/food-processing-and-hygienic/index.html`                                         | 存在                                  |
+| 第四产线规格路由   | `dist/applications/food-processing-and-hygienic/stainless-serrated-blades-wet-duty/index.html`      | 存在                                  |
+| 第五产线路由       | `dist/applications/metalworking-plate-shearing/index.html`                                          | 存在                                  |
+| 第五产线规格路由   | `dist/applications/metalworking-plate-shearing/plate-shear-blades-guillotine-swing-beam/index.html` | 存在                                  |
+| 第六产线路由       | `dist/applications/converting-trim-and-score/index.html`                                            | 存在                                  |
+| 第六产线规格路由   | `dist/applications/converting-trim-and-score/trim-and-score-blades-pouch-lines/index.html`          | 存在                                  |
+| Sitemap            | `dist/sitemap-0.xml`                                                                                | 含 13 条 `/applications/` URL         |
 
 ---
 
@@ -263,7 +273,7 @@ these digits to an encoding fault; confirm with engineering]
 
 候选产线（按搜索价值排序）：
 
-1. 印刷与包装（分切 / 模切）
+1. 印刷与包装（分切 / 模切） —— ✅ 已实施（见 §10.1）
 2. 造纸与生活用纸（压切 / 刮刀）
 3. 食品加工（切片 / 剔骨）
 4. 金属加工（剪板 / 飞剪）
@@ -271,9 +281,57 @@ these digits to an encoding fault; confirm with engineering]
 
 每个新产线必须先有可引用的**已发布工程数据**才建页，禁止为了凑数量而写无来源的规格。
 
+### 10.1 已实施产线索引
+
+| 产线                             | slug                                 | 三维规格页                                 | 状态   |
+| -------------------------------- | ------------------------------------ | ------------------------------------------ | ------ |
+| Plastics Granulating & Shredding | `plastics-granulating-and-shredding` | `glass-filled-nylon-rotor-knives`          | 已上线 |
+| Printing & Packaging Converting  | `printing-and-packaging-converting`  | `film-and-foil-slitter-knives`             | 已上线 |
+| Paper & Tissue Converting        | `paper-and-tissue-converting`        | `tissue-bed-knife-micro-hone`              | 已上线 |
+| Food Processing & Hygienic       | `food-processing-and-hygienic`       | `stainless-serrated-blades-wet-duty`       | 已上线 |
+| Metalworking Plate Shearing      | `metalworking-plate-shearing`        | `plate-shear-blades-guillotine-swing-beam` | 已上线 |
+| Converting Trim & Score          | `converting-trim-and-score`          | `trim-and-score-blades-pouch-lines`        | 已上线 |
+
+### 10.1.1 第二轮扩展的数据来源
+
+新增的四条产线同样只引用仓库内已发布内容，无一处新造：
+
+| 数据                                                             | 来源                                                                                           |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 15 µm micro-hone、18° clearance、11 → 34 天（1,200 m/min 4-ply） | `src/data/product/bed-knife-tissue.md`                                                         |
+| 1,000 mm 床刀、平面度/平行度 ≤ 0.005 mm、HRC 60                  | `src/data/product/straight-blade-bed-knife-1000mm.md`                                          |
+| 600–2,400 m/min、20°–24° 剪切角、13–30 gsm、8–14 / 14–22 周      | `src/pages/industries/paper-tissue.astro`                                                      |
+| 420 / 440C HRC 52±2、TPI ± 0.05 mm、根部 hone 0.05–0.10 mm       | `src/data/product/serrated-blade-stainless-420-6tpi.md`                                        |
+| 1.4116 / 1.4034、CIP 2–3 次/班、Ra ≤ 0.4 µm、ISO 9001:2015 §8.5  | `src/pages/industries/food-processing.astro`                                                   |
+| Scallop gullet 0.8–1.5 mm、quad-cutter 12 TPI 行对齐 ± 0.1 mm    | `src/data/product/serrated-blade-scallop-6tpi.md`、`serrated-blade-quad-cutter-12tpi.md`       |
+| 板厚 12 mm 低碳钢、间隙 5–10 %、斜角 1°–3° / 1°–2°、4 次重磨     | `src/pages/industries/metalworking.astro`                                                      |
+| H13 HRC 55–57、2° 斜角、可逆四刃、平整度 ≤ 0.02 mm               | `src/data/product/shear-blade-600x120-swing-beam.md`、`shear-blade-1000x200-reversible.md`     |
+| D2 HRC 56–58、1.5° honed bevel、Ra ≤ 0.2 µm                      | `src/data/product/shear-blade-stainless-420x80-fine.md`                                        |
+| 压线深度 0.05–0.50 mm ± 0.01 mm、角度 30°–60°、TIR ≤ 0.01 mm     | `src/pages/industries/converting.astro`                                                        |
+| 底刀座面 Ra ≤ 0.2 µm、匹配组、Ø 250 mm 标准坯                    | `src/data/product/circular-blade-bottom-anvil-kampf.md`、`straight-blade-converting-300x80.md` |
+
+**仍然回避的数值**：`src/pages/industries/printing-packaging.astro` 与 `converting.astro` 中的「micro-hone 25–15 µm」下限大于上限，本轮所有页面均未引用该数值；造纸与转换页只引用有明确来源的 15 µm（`bed-knife-tissue.md`）与 5–15 µm（`slitter-blade.md`）。
+
+### 10.2 图片归属规则（第二轮扩展时补齐的架构缺口）
+
+首版实现中，`ApplicationsLineLayout.astro` 与 `ApplicationsSolutionLayout.astro` 把 hero 图与 JSON-LD `image` **硬编码**为 plastics-recycling 的图。扩展到第二条产线后这会造成"印刷分切页配造粒机图"的废图。
+
+第二轮已修正：数据模型新增
+
+```ts
+export interface ApplicationImage {
+  src: string;
+  alt: string;
+}
+```
+
+`ApplicationLine` 与 `ApplicationSolution` 各持有一个 `image` 字段，两个布局改为从数据读取 hero 图、OpenGraph 图与 JSON-LD `image`。**后续新增产线必须为该产线指定自己的图片路径**，否则会退回硬编码行为。图片一律复用 `/public/images/industries/<sector>/` 下已发布的资产，不新增图片文件。
+
 ---
 
 ## 11. 需人工确认
 
 1. **转子/定子后角数值缺失**：源文件编码故障导致数字丢失，当前以 `[MISSING SPEC]` 标记上线。需工程侧确认实际角度区间后回填。
 2. **后续产线排期**：§10 的 5 条候选产线需产品侧确认优先级与可提供的工程数据来源。
+3. **源文件 micro-hone 区间数值自相矛盾**：`src/pages/industries/printing-packaging.astro` 与 `src/pages/industries/converting.astro` 中「micro-hone 25–15 µm」的下限大于上限，疑为历史编码/笔误。本轮**未引用**该数值，印刷与包装产线页只引用 `src/data/product/slitter-blade.md` 的「micro-hone 5–15 µm specified per application」。需工程侧确认原始区间后回填源文件。
+4. **`APPLICATIONS_LAST_REVIEWED`**：当前仍为 `2026-12-03`（首版日期）。本轮新增了产线与规格页但未刷新该常量，以免影响金丝雀页的 `dateModified`。是否刷新为发布日请确认。

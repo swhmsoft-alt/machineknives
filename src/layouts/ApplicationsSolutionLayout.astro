@@ -48,7 +48,7 @@ const graph = generatePageSchema('webpage', '/applications/', () => [
     author: { name: 'Custom Machine Knives Engineering', url: `${SITE_URL}/about/` },
     publisher: { name: 'Custom Machine Knives' },
     url: PAGE_URL,
-    image: `${SITE_URL}/images/industries/plastics-recycling/granulator-rotor-knife.webp`,
+    image: `${SITE_URL}${solution.image.src}`,
   }),
   buildFaqPage(solution.faqs.map((faq) => ({ q: faq.title, a: faq.description }))),
 ]);
@@ -60,7 +60,7 @@ const metadata = {
   description: solution.metaDescription,
   dateModified: APPLICATIONS_LAST_REVIEWED,
   openGraph: {
-    images: [{ url: '/images/industries/plastics-recycling/granulator-rotor-knife.webp' }],
+    images: [{ url: solution.image.src }],
   },
 };
 
@@ -88,8 +88,8 @@ const breadcrumb = [
     ]}
     specs={solution.specs.map((spec) => ({ ...spec }))}
     image={{
-      src: '/images/industries/plastics-recycling/granulator-rotor-knife.webp',
-      alt: `${solution.title} — granulator rotor knife`,
+      src: solution.image.src,
+      alt: solution.image.alt,
     }}
   />
 

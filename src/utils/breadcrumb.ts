@@ -94,6 +94,16 @@ const CUSTOM_CLUSTER_LABELS: Record<string, string> = {
 const APPLICATION_LABELS: Record<string, string> = {
   'plastics-granulating-and-shredding': 'Plastics Granulating & Shredding',
   'glass-filled-nylon-rotor-knives': 'Glass-Filled Nylon Rotor Knives',
+  'printing-and-packaging-converting': 'Printing & Packaging Converting',
+  'film-and-foil-slitter-knives': 'Film & Foil Slitter Knives',
+  'paper-and-tissue-converting': 'Paper & Tissue Converting',
+  'tissue-bed-knife-micro-hone': 'Tissue Bed Knives',
+  'food-processing-and-hygienic': 'Food Processing & Hygienic',
+  'stainless-serrated-blades-wet-duty': 'Stainless Serrated Blades',
+  'metalworking-plate-shearing': 'Metalworking Plate Shearing',
+  'plate-shear-blades-guillotine-swing-beam': 'Plate Shear Blades',
+  'converting-trim-and-score': 'Converting Trim & Score',
+  'trim-and-score-blades-pouch-lines': 'Trim & Score Blades',
 };
 
 const HOME_LABEL = 'Home';

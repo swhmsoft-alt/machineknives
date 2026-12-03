@@ -43,7 +43,7 @@ const graph = generatePageSchema('webpage', '/applications/', () => [
     author: { name: 'Custom Machine Knives Engineering', url: `${SITE_URL}/about/` },
     publisher: { name: 'Custom Machine Knives' },
     url: PAGE_URL,
-    image: `${SITE_URL}/images/industries/plastics-recycling/shear-principle-diagram.webp`,
+    image: `${SITE_URL}${line.image.src}`,
   }),
   {
     '@type': 'ItemList',
@@ -65,7 +65,7 @@ const metadata = {
   description: line.metaDescription,
   dateModified: APPLICATIONS_LAST_REVIEWED,
   openGraph: {
-    images: [{ url: '/images/industries/plastics-recycling/shear-principle-diagram.webp' }],
+    images: [{ url: line.image.src }],
   },
 };
 
@@ -89,8 +89,8 @@ const breadcrumb = [
     ]}
     specs={line.specs.map((spec) => ({ ...spec }))}
     image={{
-      src: '/images/industries/plastics-recycling/shear-principle-diagram.webp',
-      alt: `${line.title} — rotor and stator cutting principle`,
+      src: line.image.src,
+      alt: line.image.alt,
     }}
   />
 
