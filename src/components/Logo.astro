@@ -1,25 +1,27 @@
 ---
 import { SITE } from 'astrowind:config';
+import { LOGO } from '~/config/brand';
 ---
 
-<span class="flex items-center gap-2 self-center ml-2 rtl:ml-0 rtl:mr-2 whitespace-nowrap">
-  <svg
-    viewBox="0 0 28 8"
-    class="h-1.5 w-9 shrink-0 text-default"
-    aria-hidden="true"
-    role="presentation"
-  >
-    <rect x="0" y="3" width="22" height="2" fill="currentColor" />
-    <polygon points="22,2 28,4 22,6" class="logo-tip" />
-  </svg>
-  <span class="font-bold tracking-[-0.02em] text-lg md:text-base text-default" set:html={SITE?.name} />
+{/*
+  The brand block is ONE graphic: the approved artwork already contains the
+  saw-blade mark AND the three-line wordmark, so the header renders it as a
+  single image instead of an icon plus a separate text node.
+
+  The artwork is used verbatim — `scripts/prepare-logo.mjs` only trims the
+  screenshot frame off the supplied file; nothing is redrawn or re-typeset.
+  It is served as a static WebP from /logo/cmk-logo.webp.
+*/}
+<span class="flex items-center self-center ml-2 rtl:ml-0 rtl:mr-2">
+  <img
+    src={LOGO.src}
+    alt={SITE?.name ?? LOGO.alt}
+    width={LOGO.width}
+    height={LOGO.height}
+    loading="eager"
+    decoding="async"
+    fetchpriority="high"
+    class="cmk-logo h-11 md:h-[3.25rem] w-auto max-w-[min(46vw,16rem)] object-contain object-left"
+  />
 </span>
 
-<style>
-  /* The blade tip picks up the new oxide-red token rather than
-   * inheriting from the SVG's currentColor (which is graphite).
-   * Using the CSS variable keeps dark mode auto-adaptive. */
-  .logo-tip {
-    fill: var(--aw-color-accent);
-  }
-</style>
