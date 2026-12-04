@@ -4,22 +4,18 @@ import { TOPICS, topicHrefFor, topicsIndexHref } from './data/topics';
 import { CUSTOM_SUBTOPICS } from './data/_custom-cluster';
 import { CUSTOM_MEGA_MENU } from './data/_custom-mega-menu';
 import { APPLICATION_LINES } from './data/_applications-cluster';
+import { PRODUCT_NAV_GROUPS } from './data/_product-nav';
 
 export const headerData = {
   links: [
     {
+      // Two-dimension product taxonomy: "Blades By Shape" and "Blades By
+      // Industry". Text-only entries have no route yet — they are rendered
+      // as plain, non-clickable labels. The five catalogue categories that
+      // already exist keep their existing URLs (see src/data/_product-nav.ts).
       text: 'Products',
       href: getPermalink('/products'),
-      links: [
-        { text: 'Circular Blades', href: buildCategoryHref('circular') },
-        { text: 'Straight Blades', href: buildCategoryHref('straight') },
-        { text: 'Serrated Blades', href: buildCategoryHref('serrated') },
-        { text: 'Shear Blades', href: buildCategoryHref('shear') },
-        { text: 'Granulator Blades', href: buildCategoryHref('granulator') },
-        // NOTE: the catalogue "custom" category redirects to /custom/ (see
-        // src/utils/redirects.ts), so it is not repeated here — the Custom
-        // Engineering menu below owns that destination.
-      ],
+      groups: PRODUCT_NAV_GROUPS,
     },
     {
       // /custom/ — the custom blade engineering silo (hub + 5 sub-topics +
