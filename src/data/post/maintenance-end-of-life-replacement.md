@@ -119,4 +119,4 @@ For a written retirement protocol for your line, send the knife inventory, curre
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, in operation since 1998. ISO 9001:2015 certified.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, producing through an audited manufacturing network in Maanshan, China.*

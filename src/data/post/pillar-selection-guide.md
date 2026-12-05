@@ -22,7 +22,7 @@ image: '/images/og/pillar-selection-guide.webp'
 # Industrial Blade Selection Framework
 
 
-The 5-Factor Blade Selection Framework is a structured method to match a cutting blade specification to a production line — substrate, geometry, hardness target, edge preparation, and operating speed. Developed over 25+ years of specifying industrial machine knives, the framework converts the noise of competing material options, hardness numbers, and edge geometry into a single, defensible specification.
+The 5-Factor Blade Selection Framework is a structured method to match a cutting blade specification to a production line — substrate, geometry, hardness target, edge preparation, and operating speed. Developed over years of specifying industrial machine knives, the framework converts the noise of competing material options, hardness numbers, and edge geometry into a single, defensible specification.
 
 The framework is not a material selection guide. Material selection (cold-work steel, martensitic stainless, HSS, hot-work steel, tungsten carbide) is downstream of the framework — once the 5 factors are specified, the material and grade follow naturally.
 

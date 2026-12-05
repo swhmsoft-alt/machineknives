@@ -16,7 +16,7 @@ tags:
   - process engineering
 author: 'Custom Machine Knives Engineering'
 metadata:
-  description: 'The Custom Machine Knives 5-Factor Blade Selection Framework: a 30-minute method for specifying industrial machine knives — substrate, geometry, hardness, edge prep, operating speed. Backed by 25+ years of converting, recycling and metalworking line experience.'
+  description: 'The Custom Machine Knives 5-Factor Blade Selection Framework: a 30-minute method for specifying industrial machine knives — substrate, geometry, hardness, edge prep, operating speed. Backed by years of converting, recycling and metalworking line experience.'
   canonical: 'https://custommachineknives.com/blog/engineering/5-factor-blade-selection-framework/'
 image: '/images/og/5-factor-blade-selection-framework.webp'
 ---
@@ -131,7 +131,7 @@ We quoted the same D2, same HRC 60, but specified a **15 μm micro-hone** and a 
 
 ## Common failure modes the framework catches
 
-We have applied this framework to roughly 4,500 part numbers since 2001. The recurring failure modes are:
+We have applied this framework to thousands of part numbers across converting, recycling and metalworking. The recurring failure modes are:
 
 1. **"The steel is wrong"** — almost always the edge prep or the clearance angle.
 2. **"It wears too fast"** — substrate mismatch (e.g., abrasive composite on a D2 that was specified for paper).
@@ -163,5 +163,5 @@ For the broader material selection guide, see our industry solutions overview. F
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, a precision machine knife manufacturer in operation since 1998. The team holds ISO 9001:2015 certification and ships to converters, recyclers and OEMs across four continents.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, an engineering-led supply chain for precision industrial machine knives, producing through an audited manufacturing network. Quality management is audited across every plant in the network, and the team ships to converters, recyclers and machine builders worldwide.*
 Geometry interacts with substrate through **chip flow and clearance angle**. A 30° clearance that works for paper will chip on recycled polymer; a 12° clearance that survives recycled polymer will smear on paper. This is the second conversation, not the first.

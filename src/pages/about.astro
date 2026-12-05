@@ -10,7 +10,7 @@ import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
 const metadata = {
   title: 'About Custom Machine Knives',
   description:
-    'Company profile. ISO 9001:2015 certified manufacturer since 1998. 25+ years, 40+ countries served, 600+ standard SKUs, 120K parts annual capacity.',
+    'Engineering-led supply chain for precision industrial machine knives. We specify, source and quality-control every blade we supply, working with a vetted network of specialised blade manufacturers in Maanshan, China.',
   ignoreTitleTemplate: true,
 };
 
@@ -21,7 +21,7 @@ const heroImage = { src: "/images/about/manufacturing-facility-overview.webp", a
   <Hero
     tagline="About Custom Machine Knives"
     title="About Custom Machine Knives"
-    subtitle="A focused manufacturer of industrial machine knives, exporting to converters, recyclers and OEMs across four continents. Privately held, ISO 9001 certified, and engineering-led."
+    subtitle="An engineering-led supply chain for industrial machine knives, supplying converters, recyclers and machine builders worldwide. We hold the drawings, the process decisions and the quality control —production runs through our vetted network of specialised blade plants."
     actions={[
       { variant: 'primary', text: 'Request a Quote', href: '/contact', icon: 'tabler:mail' },
       { text: 'View Products', href: '/products' },
@@ -32,10 +32,10 @@ const heroImage = { src: "/images/about/manufacturing-facility-overview.webp", a
   <Stats
     title="By the numbers"
     stats={[
-      { title: 'Years manufacturing', amount: '25+' },
-      { title: 'Countries served', amount: '40+' },
-      { title: 'Standard SKUs', amount: '600+' },
-      { title: 'Annual capacity (parts)', amount: '120K' },
+      { title: 'Engineering response', amount: '1 day' },
+      { title: 'Production network', amount: 'Maanshan' },
+      { title: 'Quality gates', amount: '5' },
+      { title: 'Documentation', amount: 'Per batch' },
     ]}
   />
 
@@ -65,7 +65,7 @@ const heroImage = { src: "/images/about/manufacturing-facility-overview.webp", a
       {
         title: 'Long-Term Engineering',
         description:
-          'Most of our customers have been buying from us for over a decade. We invest in relationships, not transactions.',
+          'Most of our customers have been buying from us for years. We invest in relationships, not transactions.',
         icon: 'tabler:users',
       },
     ]}
@@ -76,7 +76,7 @@ const heroImage = { src: "/images/about/manufacturing-facility-overview.webp", a
     isReversed
     tagline="Manufacturing"
     title="What is Behind the Quote"
-    subtitle="A short tour of what lives inside our plant, and why each step matters for your blade."
+    subtitle="A tour of the capabilities behind our quotes — our own engineering office, and the specialised production network we direct into, and why each step matters for your blade."
     items={[
       {
         title: 'Design office',
@@ -86,27 +86,27 @@ const heroImage = { src: "/images/about/manufacturing-facility-overview.webp", a
       {
         title: 'Tool-room',
         description:
-          'CNC milling, turning and wire EDM. Fixtures built in-house to hold tight tolerances without grinding vibration.',
+          'CNC milling, turning and wire EDM. Fixtures built in our engineering workshop to hold tight tolerances without grinding vibration.',
       },
       {
         title: 'Heat treatment',
         description:
-          'Two vacuum furnaces (12 and 30 bar quench) plus a cryogenic treatment cell. Hardness calibrated daily against a certified test block.',
+          'Vacuum hardening and tempering (12 and 30 bar quench) plus cryogenic treatment, performed at qualified partner plants. Hardness verified per batch against a certified test block.',
       },
       {
-        title: 'Grinding hall',
+        title: 'Precision grinding',
         description:
-          'Five-axis CNC profile grinders, surface grinders and cylindrical grinders. Coolant filtration keeps thermal growth under control.',
+          'Five-axis CNC profile grinding, surface grinding and cylindrical grinding, specified and verified by our own engineering team against the approved drawing.',
       },
       {
         title: 'PVD coating',
         description:
-          'Two PVD chambers (TiN / TiCN / CrN / DLC). Coating thickness measured on a Calotest rig and recorded in the batch file.',
+          'PVD coating (TiN / TiCN / CrN / DLC) at qualified partner plants. Coating thickness measured on a Calotest rig and recorded in the batch file.',
       },
       {
         title: 'Quality lab',
         description:
-          'CMM, optical comparator, surface roughness tester, micro-hardness tester. Reports archived for ten years per ISO 9001.',
+          'CMM, optical comparator, surface roughness tester, micro-hardness tester. Inspection reports archived per batch with the mill certificate and hardness survey.',
       },
     ]}
   />
@@ -122,7 +122,7 @@ const heroImage = { src: "/images/about/manufacturing-facility-overview.webp", a
     trustItems={[
       'Direct line to engineering',
       'Written quote within 1 business day',
-      'ISO 9001:2015 since 2001',
+      'Quality management audited across our manufacturing network',
     ]}
     cardEyebrow="Job #RFQ-2026"
     cardCaption="drawing or sample → quote → lead time → dispatch"

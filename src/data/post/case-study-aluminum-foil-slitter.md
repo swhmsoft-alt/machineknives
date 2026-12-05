@@ -106,4 +106,4 @@ For a written field audit on an aluminium foil slitter, send the substrate thick
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, in operation since 1998. ISO 9001:2015 certified. In-house PVD coating line for TiN, TiCN, CrN, AlCrN, TiAlN, DLC and ta-C.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, producing through an audited manufacturing network in Maanshan, China. PVD coating for TiN, TiCN, CrN, AlCrN, TiAlN, DLC and ta-C, applied at qualified partner plants.*

@@ -434,7 +434,7 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     lead: 'When the OEM part is discontinued, the lead time is three months and the price only goes up, the part still has to fit the machine.',
     specs: [
       { label: 'Fit', value: '1:1 interchangeability, mounting geometry matched' },
-      { label: 'Lead Time', value: 'Quotation in 1 business day, dispatch in week 5' },
+      { label: 'Lead Time', value: 'Quotation in 1 business day · dispatch date confirmed in the quotation' },
       { label: 'Documentation', value: 'CMM report + EN 10204 3.1 MTC per batch' },
     ],
     answer: {
@@ -447,7 +447,7 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
         headers: ['Situation', 'What We Do', 'What You Get'],
         rows: [
           ['Discontinued part, no supplier', 'Reverse-engineer from your remaining stock or a worn sample', 'A drop-in part with a documented drawing'],
-          ['Available but long lead time', 'Manufacture from your sample while the OEM lead time runs', 'A parallel supply route with a 5-week dispatch'],
+          ['Available but long lead time', 'Manufacture from your sample while the OEM lead time runs', 'A parallel supply route with a committed dispatch date'],
           ['Available but expensive', 'Reverse-engineer and quote against the same geometry', 'A second source you can switch to at will'],
           ['Available and cheap, but failing early', 'Reverse-engineer and re-specify material and treatment', 'The same geometry with a corrected metallurgy'],
         ],
@@ -591,9 +591,9 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     eyebrow: 'Print to Part — Spec Page',
     lead: 'A prototype that is made on a different route from production is not a prototype. It is a different part with the same drawing.',
     specs: [
-      { label: 'Minimum Order', value: 'No MOQ — 1 piece accepted' },
-      { label: 'Sample Lead Time', value: '2–4 weeks on the production route' },
-      { label: 'Batch Lead Time', value: '2–4 weeks manufacturing, dispatch in week 5' },
+      { label: 'Minimum Order', value: '1 piece accepted' },
+      { label: 'Sample Lead Time', value: 'Quoted per drawing and sample' },
+      { label: 'Batch Lead Time', value: 'Manufacturing plus dispatch, confirmed in the quotation' },
     ],
     answer: {
       headline: 'The prototype and the production batch run on the same route.',

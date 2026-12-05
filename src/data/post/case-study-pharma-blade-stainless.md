@@ -119,4 +119,4 @@ For a written field audit on a pharma or medical-device cutting line, send the s
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, in operation since 1998. ISO 9001:2015 certified. Mill certificates, FDA declarations and EU 1935/2004 compliance are standard.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, producing through an audited manufacturing network in Maanshan, China. Mill certificates, FDA declarations and EU 1935/2004 compliance are standard.*

@@ -106,4 +106,4 @@ For a written corrugated slitter specification, send the flute type, line speed,
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, in operation since 1998. ISO 9001:2015 certified. Ships to converters, packaging manufacturers and OEMs across four continents, with a dedicated corrugated and heavy-paper cell for slitter and slitter-scorer applications.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, producing through an audited manufacturing network in Maanshan, China. Ships to converters, packaging manufacturers and OEMs across four continents, with a dedicated application focus on slitter and slitter-scorer work.*

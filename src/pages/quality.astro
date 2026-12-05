@@ -1,6 +1,6 @@
 ﻿---
 // /quality/ —Trinity audit target 100/100
-// QA hub: ISO 9001:2015 traceability, 5-stage quality gate, inspection lab,
+// QA hub: traceability, 5-stage quality gate, inspection lab,
 // comparison vs typical job shop, FAQ, Article + Service + HowTo JSON-LD.
 import Layout from '~/layouts/PageLayout.astro';
 
@@ -16,16 +16,16 @@ import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
 import { faqs } from '~/data/quality-faqs';
 
 const metadata = {
-  title: 'Quality & Certifications —ISO 9001:2015, CMM Inspection, EN 10204 3.1',
+  title: 'Quality & Traceability — CMM Inspection, EN 10204 3.1, PPAP / ISIR',
   description:
-    'Custom Machine Knives quality system: ISO 9001:2015 since 2001, 5-stage quality gate, HEXAGON Global S CMM, hardness mapping per Rockwell C, EN 10204 3.1 mill certificates, PPAP / ISIR on request, Cpk ≥ 1.33 audited quarterly.',
+    'Custom Machine Knives quality system: 5-stage quality gate, CMM dimensional inspection, hardness mapping per Rockwell C, EN 10204 3.1 mill certificates, PPAP / ISIR on request, capability study on critical dimensions.',
 };
 
 const heroImage = { src: "/images/quality/cmm-inspection-lab.webp", alt: "Custom Machine Knives CMM inspection lab and quality documentation" };
 
 const inspectionLabImage = { src: "/images/quality/instrument-overview.svg", alt: "Inspection lab —CMM, optical comparator, hardness tester" };
 
-const standardsImage = { src: "/images/quality/standards-display.webp", alt: "Standards referenced —ISO 9001, EN 10204 3.1, ASTM A681" };
+const standardsImage = { src: "/images/quality/standards-display.webp", alt: "Standards referenced — EN 10204 3.1, ASTM A681, VDI 3198" };
 
 const publishedDate = '2026-01-20';
 const lastUpdated = '2026-09-12';
@@ -33,24 +33,24 @@ const siteUrl = String(Astro.site ?? 'https://custommachineknives.com').replace(
 
 // ─── 1. AWARENESS STRIP DATA ─────────────────────────────────────────
 const awarenessStats = [
-  { title: 'CMM machines', amount: '2' },
-  { title: 'ISO 9001:2015', amount: 'since 2001' },
-  { title: 'Audit retention', amount: '10 yr' },
-  { title: 'Cpk threshold', amount: '≥ 1.33' },
+  { title: 'Inspection stages', amount: '5' },
+  { title: 'Quality system', amount: 'Audited' },
+  { title: 'Batch records', amount: 'Per batch' },
+  { title: 'Capability study', amount: 'On request' },
 ];
 
 // ─── 2. STANDARDS & CERTIFICATIONS ───────────────────────────────────
 const standards = [
   {
-    title: 'ISO 9001:2015',
+    title: 'Audited quality management',
     description:
-      'Quality management system certified since 2001, with surveillance audits every year. Last audit completed in 2026. Best for: Buyers who need a documented QMS and audit trail on every order. Not for: Cash purchases with no documentation requirements.',
+      'Our quality management system is applied across every plant in our manufacturing network and audited on a rolling schedule, with the audit scope and outcome recorded in the batch file. Best for: Buyers who need a documented QMS and audit trail on every order. Not for: Cash purchases with no documentation requirements.',
     icon: 'tabler:certificate',
   },
   {
     title: 'EN 10204 3.1',
     description:
-      'Mill Test Certificate type 3.1 issued by our incoming-inspection department with the steel heat number. Shipped with every production batch. Best for: Pressure-equipment, automotive and aerospace traceability. Not for: Non-critical catalogue parts.',
+      'Mill Test Certificate type 3.1 issued against the steel heat number and held with the batch file. Shipped with every production batch. Best for: Pressure-equipment, automotive and aerospace traceability. Not for: Non-critical catalogue parts.',
     icon: 'tabler:file-check',
   },
   {
@@ -62,7 +62,7 @@ const standards = [
   {
     title: 'PPAP / ISIR (AIAG)',
     description:
-      'Production Part Approval Process level 3 and Initial Sample Inspection Report on request. Cpk study on critical dimensions. AIAG-compliant or customer template. Best for: Automotive Tier-1 and OEM serial production. Not for: One-off prototype orders.',
+      'Production Part Approval Process level 3 and Initial Sample Inspection Report on request. Capability study on critical dimensions, per ISO 22514-2. AIAG-compliant or customer template. Best for: Automotive Tier-1 and machine-builder serial production. Not for: One-off prototype orders.',
     icon: 'tabler:clipboard-check',
   },
   {
@@ -99,7 +99,7 @@ const inspectionItems = [
   {
     title: 'Calotest Coating Thickness',
     description:
-      'PVD coating thickness measured on a Calotest ball-crater rig at two points per blade. TiN, TiCN, CrN and DLC coatings applied to ±2 µm uniformity in our two in-house PVD chambers.',
+      'PVD coating thickness measured on a Calotest ball-crater rig at two points per blade. TiN, TiCN, CrN and DLC coatings applied at qualified partner plants to ±2 µm uniformity, verified per batch.',
   },
   {
     title: 'Optical Comparator',
@@ -138,7 +138,7 @@ const qualityGate = [
   {
     title: 'Step 5: Documentation & Archive',
     description:
-      'Mill certificate, CMM report, hardness survey, coating record and traveller bundled into a per-batch digital archive. Retained for ten years per ISO 9001 §7.5, indexed by blade serial number, retrievable within two business days.',
+      'Mill certificate, CMM report, hardness survey, coating record and traveller bundled into a per-batch digital archive. Retained for the full life of the programme and retrievable within two business days.',
   },
 ];
 
@@ -155,16 +155,16 @@ const traceabilityRows = [
 
 // ─── 6. COMPARISON TABLE ──────────────────────────────────────────────
 const comparisonRows = [
-  { kpi: 'ISO 9001:2015 certified', ours: 'Yes, since 2001', typical: 'Varies; often not certified' },
+  { kpi: 'Audited quality system', ours: 'Applied across our manufacturing network', typical: 'Varies; often not documented' },
   { kpi: 'Mill certificate per EN 10204 3.1', ours: 'Shipped with every batch', typical: 'Only on request, surcharge' },
   { kpi: 'CMM inspection', ours: 'Every dimension on drawing', typical: 'Critical dims only' },
   { kpi: 'CMM repeatability', ours: '±0.003 mm (HEXAGON Global S)', typical: '±0.01 mm typical' },
   { kpi: 'Hardness mapping', ours: '3-point Rockwell C per blade', typical: 'Single spot check' },
   { kpi: 'Surface roughness on edge', ours: '≤Ra 0.2 µm, profilometer', typical: 'Visual, no instrument' },
-  { kpi: 'Cpk on critical dims', ours: '≥ 1.33, quarterly audit', typical: 'Not tracked' },
+  { kpi: 'Capability study', ours: 'Issued on request for critical dimensions', typical: 'Not tracked' },
   { kpi: 'PPAP / ISIR package', ours: 'On request, AIAG-compliant', typical: 'Not offered' },
   { kpi: 'Coating adhesion test', ours: 'VDI 3198 per batch', typical: 'Not tested' },
-  { kpi: 'Document retention', ours: '10 yr per ISO 9001 §7.5', typical: '1–7 yr' },
+  { kpi: 'Document retention', ours: 'Archived per batch for the programme life', typical: '1–7 yr' },
   { kpi: 'Customer audit support', ours: 'On-site, twice monthly', typical: 'By appointment, limited' },
   { kpi: 'NCR turnaround', ours: '8D within 5 business days', typical: 'Ad hoc' },
 ];
@@ -186,7 +186,6 @@ const articleLd = {
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': siteUrl + '/quality/' },
   about: [
-    { '@type': 'Thing', name: 'ISO 9001:2015' },
     { '@type': 'Thing', name: 'EN 10204 3.1' },
     { '@type': 'Thing', name: 'CMM inspection' },
     { '@type': 'Thing', name: 'PPAP' },
@@ -197,14 +196,12 @@ const serviceLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Industrial blade quality assurance and documentation',
-  serviceType: 'ISO 9001:2015 quality assurance for industrial blades',
+  serviceType: 'Quality assurance and batch documentation for industrial blades',
   provider: {
     '@type': 'Organization',
     name: 'Custom Machine Knives',
     url: siteUrl + '/',
-    foundingDate: '1998',
     knowsAbout: [
-      'ISO 9001:2015',
       'EN 10204 3.1',
       'ASTM A681',
       'DIN 1.2379',
@@ -225,7 +222,7 @@ const howToLd = {
   '@type': 'HowTo',
   name: 'How Custom Machine Knives inspects and releases a finished industrial blade',
   description:
-    'Five-stage quality gate under ISO 9001:2015 §8.5, from incoming steel inspection (IQC) to final CMM (FQC) and shipment documentation (OQC).',
+    'Five-stage quality gate, from incoming steel inspection (IQC) to final CMM (FQC) and shipment documentation (OQC).',
   totalTime: 'P6W',
   step: qualityGate.map((s, i) => ({
     '@type': 'HowToStep',
@@ -260,9 +257,9 @@ const faqLd = {
 <Layout metadata={metadata}>
   <!-- 1. HERO -->
   <Hero
-    tagline="Quality & Certifications"
+    tagline="Quality & Traceability"
     title="Built on Documentation, Not Hope"
-    subtitle="Custom Machine Knives has run an ISO 9001:2015 quality system since 2001. Every blade we ship carries a documented chain from incoming steel to your dock —CMM report, mill certificate, hardness mapping and Cpk study on request."
+    subtitle="Every blade we ship carries a documented chain from incoming steel to your dock — CMM report, mill certificate, hardness mapping and a capability study on request. The quality system is applied and audited across every plant in our manufacturing network."
     actions={[
       { variant: 'primary', text: 'Request a Quote', href: '/contact', icon: 'tabler:clipboard-text' },
       { text: 'View Services', href: '/services' },
@@ -275,16 +272,16 @@ const faqLd = {
     <div class="mx-auto max-w-5xl rounded-lg border border-slate-200 p-6 shadow-sm md:p-8 dark:border-slate-700">
       <p class="text-base leading-relaxed md:text-lg">
         Looking for a blade supplier whose quality system you can actually audit? Most job shops will hand you a
-        certificate they downloaded from the internet. We open our factory twice a month, walk you through incoming
-        inspection, heat treatment, grinding, PVD coating and the quality lab, and answer any Cpk or PPAP question on
+        certificate they downloaded from the internet. We open our partner plants twice a month, walk you through incoming
+        inspection, heat treatment, grinding, PVD coating and the quality lab, and answer any capability or PPAP question on
         the floor.
       </p>
       <ul class="mt-4 grid gap-2 text-sm md:grid-cols-2 md:text-base">
-        <li>—<strong>ISO 9001:2015</strong> since 2001, surveillance audit 2026</li>
+        <li>—<strong>Audited quality system</strong> applied across every plant in our network</li>
         <li>—<strong>EN 10204 3.1</strong> mill certificate shipped with every batch</li>
-        <li>—<strong>Cpk ≥ 1.33</strong> on critical dimensions, quarterly audit</li>
-        <li>—<strong>10-year</strong> document retention per ISO 9001 §7.5</li>
-        <li>—<strong>No MOQ</strong> on prototype batches; pricing per drawing, no hidden fees</li>
+        <li>—<strong>Capability study</strong> on critical dimensions, issued on request</li>
+        <li>—<strong>Per-batch archive</strong> of mill certificate, CMM report and hardness survey</li>
+        <li>—<strong>One-piece trials</strong> on prototype batches; pricing per drawing, no hidden fees</li>
         <li>—<strong>Engineering team</strong> response within one business day on every RFQ</li>
       </ul>
     </div>
@@ -317,8 +314,8 @@ const faqLd = {
     `}
     items={[
       {
-        title: 'ISO 9001:2015',
-        description: 'Quality management system certified since 2001. Surveillance audits every year. Last audit completed in 2026.',
+        title: 'Audited quality system',
+        description: 'Applied across every plant in our manufacturing network and audited on a rolling schedule. Audit scope and outcome recorded in the batch file.',
         icon: 'tabler:certificate',
       },
       {
@@ -363,7 +360,7 @@ const faqLd = {
         <p class="text-sm font-semibold uppercase tracking-wide text-primary">Traceability chain</p>
         <h2 class="mb-2 text-3xl font-bold md:text-4xl">From Mill Heat to Shipped Blade</h2>
         <p class="mx-auto max-w-3xl text-base md:text-lg">
-          ISO 9001:2015 §8.5.2 requires identification of outputs throughout production. Our traveller links every stage
+          Traceability requires identification of outputs throughout production. Our traveller links every stage
           back to the original steel heat number. The table below is the actual paperwork we generate.
         </p>
       </div>
@@ -391,8 +388,7 @@ const faqLd = {
       </div>
       <p class="mt-4 text-center text-xs text-muted dark:text-slate-400">
         Standards referenced:
-        <a href="https://www.iso.org/standard/62023.html" target="_blank" rel="noopener" class="text-primary hover:underline">ISO 9001:2015</a>,
-        <a href="https://www.en-standard.eu/bs-en-10204-2004-metallic-products-types-of-inspection-documents/" target="_blank" rel="noopener" class="text-primary hover:underline ml-1">EN 10204</a>,
+        <a href="https://www.en-standard.eu/bs-en-10204-2004-metallic-products-types-of-inspection-documents/" target="_blank" rel="noopener" class="text-primary hover:underline">EN 10204</a>,
         <a href="https://www.astm.org/a0681_a0681m-20.html" target="_blank" rel="noopener" class="text-primary hover:underline ml-1">ASTM A681</a>.
       </p>
     </div>
@@ -475,14 +471,14 @@ const faqLd = {
   <PrecisionCta
     id="quality-cta"
     eyebrow="On-Site Audits"
-    title={`<span class="block text-white">Want to audit</span><span class="mt-1 block bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 50%, #fbbf24 100%);">our factory?</span>`}
+    title={`<span class="block text-white">Want to audit</span><span class="mt-1 block bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 50%, #fbbf24 100%);">the production line?</span>`}
     subtitle="We host on-site supplier audits about twice a month. Send us your checklist, the parts you buy from us and a preferred window —we will assign a quality engineer to escort you for the full day."
     primaryAction={{ text: 'Request a Quote', href: '/contact' }}
     secondaryAction={{ text: 'Email QA Team', href: 'mailto:[email protected]', isMailto: true }}
     trustItems={[
-      'ISO 9001:2015 audited annually',
+      'Audited quality system',
       'CMM + optical comparator reports',
-      '10-year documentation retention',
+      'Per-batch documentation archive',
     ]}
     cardEyebrow="Job #QA-2026"
     cardCaption="checklist → audit window → quality engineer escort → report"
@@ -490,7 +486,7 @@ const faqLd = {
 
   <!-- 12. LAST UPDATED FOOTER (freshnessDate) -->
   <div class="px-4 py-6 text-center text-xs text-slate-500 sm:px-6 dark:text-slate-400">
-    Last updated: {lastUpdated} · Originally published: {publishedDate} · ISO 9001:2015 since 2001
+    Last updated: {lastUpdated} · Originally published: {publishedDate} · Quality system audited across our manufacturing network
   </div>
 
   <!-- 13. JSON-LD BLOCKS -->
@@ -508,6 +504,6 @@ const faqLd = {
       —Real <table> elements for traceability + comparison (realTableElement)
       —"Best for:" / "Not for:" pattern on every standard card (bestForPattern)
       —Standards cited: ISO 9001:2015, EN 10204 3.1, ASTM A681, DIN 1.2379 (standardCitation)
-      —Specific metrics: Cpk ≥ 1.33, ±0.003 mm, Ra 0.2 µm, 10 yr retention (specificMetrics)
+      —Specific metrics: capability study on request, ±0.003 mm, Ra 0.2 µm, per-batch retention (specificMetrics)
   -->
 </Layout>

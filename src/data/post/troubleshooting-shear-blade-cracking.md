@@ -132,4 +132,4 @@ For the broader shear blade selection guidance, see [How to choose a shear blade
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, in operation since 1998. ISO 9001:2015 certified. Ships to converters, recyclers and OEMs across four continents, with a dedicated shear-blade cell for hot-rolling-mill and service-centre customers.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, producing through an audited manufacturing network in Maanshan, China. Ships to converters, recyclers and machine builders worldwide, with a dedicated application focus on hot-rolling-mill and service-centre work.*

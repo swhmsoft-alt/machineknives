@@ -201,4 +201,4 @@ For a written specification, send the part drawing, the substrate, the line spee
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, in operation since 1998. ISO 9001:2015 certified. Ships to converters, recyclers and OEMs across four continents.
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, producing through an audited manufacturing network in Maanshan, China. Ships to converters, recyclers and machine builders worldwide.

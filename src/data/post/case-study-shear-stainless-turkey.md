@@ -163,4 +163,4 @@ For a written field audit on a plate shear line, send the substrate, the plate t
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, in operation since 1998. ISO 9001:2015 certified. The team ships to converters, recyclers and OEMs across four continents, with active distribution in Turkey, Poland, Germany, Italy, India, Vietnam and Brazil.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, producing through an audited manufacturing network in Maanshan, China. The team ships to converters, recyclers and machine builders worldwide, with active distribution in Turkey, Poland, Germany, Italy, India, Vietnam and Brazil.*

@@ -1,5 +1,5 @@
 /**
- * Six in-house service capabilities for /services.
+ * Six core service capabilities for /services.
  * Each description ends with explicit "Best for" / "Not for" labels.
  */
 
@@ -22,12 +22,12 @@ export const capabilities: Capability[] = [
   {
     title: 'Vacuum Heat Treatment',
     description:
-      'Vacuum hardening, tempering and sub-zero treatment. Hardness verified on every batch with calibrated Rockwell testers. Best for: D2 / HSS knives requiring HRC 58–62 and minimum distortion. Not for: Low-carbon structural steels where case hardening is more appropriate.',
+      'Vacuum hardening, tempering and sub-zero treatment at qualified partner plants. Hardness verified on every batch with calibrated Rockwell testers. Best for: D2 / HSS knives requiring HRC 58–62 and minimum distortion. Not for: Low-carbon structural steels where case hardening is more appropriate.',
   },
   {
     title: 'PVD Coating',
     description:
-      'TiN, TiCN, CrN and DLC coatings applied in-house to ±2 µm uniformity. Adhesion tested per VDI 3198. Best for: Wear- and corrosion-resistant edges in continuous production. Not for: High-temperature hot-work above 500 °C where CVD is more suitable.',
+      'TiN, TiCN, CrN and DLC coatings applied at qualified partner plants to ±2 µm uniformity, verified per batch. Adhesion tested per VDI 3198. Best for: Wear- and corrosion-resistant edges in continuous production. Not for: High-temperature hot-work above 500 °C where CVD is more suitable.',
   },
   {
     title: 'Re-sharpening & Re-grinding',
@@ -37,6 +37,6 @@ export const capabilities: Capability[] = [
   {
     title: 'Quality Assurance',
     description:
-      'CMM dimensional inspection, hardness mapping, surface roughness and full batch traceability. PPAP / ISIR on request. Best for: Automotive, packaging and converting customers needing PPAP, ISIR and Cpk ≥ 1.33. Not for: Cash buyers with no QA documentation requirements.',
+      'CMM dimensional inspection, hardness mapping, surface roughness and full batch traceability. PPAP / ISIR on request. Best for: Automotive, packaging and converting customers needing PPAP, ISIR and a process capability study on critical dimensions. Not for: Cash buyers with no QA documentation requirements.',
   },
 ];

@@ -165,4 +165,4 @@ For a written re-sharpening specification for your line, send the knife drawing,
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, in operation since 1998. ISO 9001:2015 certified. Runs an in-house re-grind cell as a value-added service for the European market, with 5-day standard turnaround and 1 % measured reject rate.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, producing through an audited manufacturing network in Maanshan, China. Runs a re-grind service as a value-added service for the European market, with the turnaround confirmed in the quotation.*

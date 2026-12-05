@@ -25,14 +25,24 @@ interface Props {
 
 const {
   products,
-  title = 'Standard SKUs in this category',
-  subtitle = 'Stocked sizes with the machine families they replace. Every one of them is also available in custom geometry, grade and tolerance.',
+  title = 'Catalog geometries in this category',
+  subtitle = 'Standard geometries matched to the machine families they replace. Every one of them is also available in custom geometry, grade and tolerance.',
   id = 'category-skus',
 } = Astro.props;
 
-/** Stock label tone — "In Stock" is the only label that gets the accent. */
-const availabilityTone = (availability?: string) =>
-  availability === 'In Stock' ? 'text-primary' : 'text-slate-600 dark:text-slate-300';
+/**
+ * Lead-time band label. We build to order, so the card never implies a
+ * stock position — the band is a planning hint and the committed date is
+ * confirmed in the quotation.
+ */
+const availabilityLabel = (availability?: string) => {
+  switch (availability) {
+    case 'Made to Order':
+      return 'Made to order';
+    default:
+      return 'Lead time confirmed in quotation';
+  }
+};
 ---
 
 <section id={id} class="mx-auto max-w-7xl px-4 sm:px-6 py-12 md:py-16 scroll-mt-[72px]">
@@ -104,9 +114,9 @@ const availabilityTone = (availability?: string) =>
               <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-slate-200 pt-3 text-xs dark:border-slate-700">
                 <span class="inline-flex items-center gap-1.5">
                   <Icon name="tabler:box" class="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                  <span class={`font-semibold ${availabilityTone(p.data.availability)}`}>{p.data.availability}</span>
+                  <span class="font-semibold text-slate-600 dark:text-slate-300">{availabilityLabel(p.data.availability)}</span>
                 </span>
-                {p.data.leadTime && (
+              {p.data.leadTime && (
                   <span class="inline-flex items-center gap-1.5 text-muted dark:text-slate-400">
                     <Icon name="tabler:clock" class="h-3.5 w-3.5" aria-hidden="true" />
                     {p.data.leadTime}

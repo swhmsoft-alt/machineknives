@@ -180,4 +180,4 @@ For the broader granulator selection guidance, see [How to choose a granulator k
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, in operation since 1998. ISO 9001:2015 certified. The team ships to converters, recyclers and OEMs across four continents, with active distribution in Germany, Poland, Italy, Turkey, India, Vietnam and Brazil, and a dedicated recycling-industry cell for ASR, WEEE and heavy-contamination applications.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, producing through an audited manufacturing network in Maanshan, China. The team ships to converters, recyclers and machine builders worldwide, with active distribution in Germany, Poland, Italy, Turkey, India, Vietnam and Brazil, and a dedicated recycling-industry cell for ASR, WEEE and heavy-contamination applications.*

@@ -12,18 +12,18 @@ export interface FaqItem {
 
 export const faqs: FaqItem[] = [
   {
-    q: 'Is Custom Machine Knives ISO 9001 certified, and how long has the certificate been valid?',
-    a: 'Yes. Custom Machine Knives has held ISO 9001:2015 certification continuously since 2001, with the most recent surveillance audit completed in 2026. The certificate, quality manual and a sample CMM inspection report are available on request under NDA.',
+    q: 'How is quality assurance handled across your manufacturing network?',
+    a: 'Our quality management system is applied at every plant in our manufacturing network and audited on a rolling schedule. The audit scope and outcome are recorded in the batch file, and a sample quality manual and CMM inspection report are available on request under NDA. We are a supply chain and engineering partner — we are not a single certified factory, and we say so plainly.',
     bullets: [
-      'ISO 9001:2015 certified since 2001',
-      'Surveillance audit: 2026',
+      'Audited quality system applied across the network',
+      'Rolling supplier audits, scope recorded per batch',
       'AS9100 readiness in progress for aerospace customers',
       'Quality manual and sample CMM report available on request',
     ],
   },
   {
     q: 'What traceability chain links a finished blade back to its raw material?',
-    a: 'Every finished blade carries a heat number that traces all the way back to the mill heat. ISO 9001:2015 §8.5.2 requires identification of outputs throughout production, and our system enforces it on every batch.',
+    a: 'Every finished blade carries a heat number that traces all the way back to the mill heat. Identification of outputs is enforced throughout production, and our system applies it on every batch.',
     bullets: [
       'Incoming steel: mill certificate per EN 10204 3.1 with heat number',
       'Heat-treatment batch record with furnace run ID',
@@ -37,18 +37,18 @@ export const faqs: FaqItem[] = [
     bullets: [
       'PPAP level 3 with full dimensional layout',
       'ISIR with material cert and mechanical test results',
-      'Cpk study on critical dimensions when serial production is planned',
+      'Capability study on critical dimensions when serial production is planned',
       'AIAG-compliant format or customer template',
     ],
   },
   {
-    q: 'How is Cpk ≥ 1.33 calculated and audited?',
-    a: 'Cpk is computed against the customer drawing tolerance on a minimum of 25 consecutive parts. Our internal audit re-runs the calculation every quarter on running production. A Cpk below 1.33 triggers a containment action and a process review.',
+    q: 'How is process capability measured on critical dimensions?',
+    a: 'Capability is computed against the customer drawing tolerance on a minimum of 25 consecutive parts, per ISO 22514-2. The study is issued on request and re-run whenever a process or material change is made. A result below the agreed threshold triggers a containment action and a process review.',
     bullets: [
       'Sample size: 25 consecutive parts minimum',
       'Tolerance: customer drawing callout',
-      'Audit cadence: quarterly per dimension',
-      'Trigger: containment + 8D if Cpk falls below 1.33',
+      'Method: ISO 22514-2',
+      'Trigger: containment + 8D if the result falls below the agreed threshold',
     ],
   },
   {
@@ -63,9 +63,9 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'How long are quality records retained?',
-    a: 'Quality records are retained for ten years per ISO 9001 §7.5. Mill certificates, CMM reports, hardness surveys and PVD batch records are archived digitally and indexed by blade serial number for the full retention period.',
+    a: 'Quality records are retained per batch for the life of the programme. Mill certificates, CMM reports, hardness surveys and PVD batch records are archived digitally and indexed by blade serial number.',
     bullets: [
-      'Retention: 10 years per ISO 9001 §7.5',
+      'Retention: per batch, for the programme life',
       'Index: blade serial number',
       'Format: digitally signed PDF + raw CMM data',
       'Retrieval: typically within 2 business days',
@@ -73,7 +73,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'Do you accept third-party inspection?',
-    a: 'Yes. We regularly host SGS, Bureau Veritas and customer-side inspection teams at our factory. Inspection windows are pre-arranged, the production batch is held, and the inspector is given full access to CMM reports, raw data and test certificates.',
+    a: 'Yes. We regularly host SGS, Bureau Veritas and customer-side inspection teams at the plant producing your batch. Inspection windows are pre-arranged, the production batch is held, and the inspector is given full access to CMM reports, raw data and test certificates.',
     bullets: [
       'Pre-arranged inspection window with production hold',
       'Full access to CMM data, certificates and travellers',
@@ -83,7 +83,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'Can a customer audit the factory?',
-    a: 'Yes. We host supplier audits on-site twice a month on average. A typical audit covers incoming inspection, heat treatment, grinding, PVD coating and the quality lab. We share the audit checklist in advance and assign a quality engineer to escort the auditor for the full day.',
+    a: 'Yes. We host supplier audits on-site twice a month on average at the plant producing your batch. A typical audit covers incoming inspection, heat treatment, grinding, PVD coating and the quality lab. We share the audit checklist in advance and assign a quality engineer to escort the auditor for the full day.',
     bullets: [
       'Frequency: ~2 on-site audits per month',
       'Coverage: incoming → heat treatment → grinding → PVD → QA lab',

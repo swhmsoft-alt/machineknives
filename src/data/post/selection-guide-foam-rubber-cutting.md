@@ -103,4 +103,4 @@ For a written foam or rubber cutting specification, send the substrate family, d
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, in operation since 1998. ISO 9001:2015 certified. Ships to foam, rubber and gasket manufacturers across four continents, with a dedicated elastomer cell for slitter and shear applications.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, producing through an audited manufacturing network in Maanshan, China. Ships to foam, rubber and gasket manufacturers across four continents, with a dedicated application focus on elastomer slitting and shearing.*

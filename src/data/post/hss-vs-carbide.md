@@ -131,5 +131,5 @@ If you want help choosing between HSS and carbide for a specific line, send the 
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, a precision machine knife manufacturer in operation since 1998. ISO 9001:2015 certified. The team ships to converters, recyclers and OEMs across four continents.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, an engineering-led supply chain for precision industrial machine knives, producing through an audited manufacturing network. The team ships to converters, recyclers and machine builders worldwide.*
 

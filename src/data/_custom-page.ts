@@ -395,13 +395,13 @@ export const CUSTOM_FAQS: ReadonlyArray<FaqItem> = [
   {
     title: 'Is there a minimum order quantity for custom parts?',
     description:
-      'No MOQ. Prototype and one-off blades are quoted and produced on the same route as production batches — the only difference is the batch size on the mill certificate.',
+      'One piece is accepted. Prototype and one-off blades are quoted and produced on the same route as production batches — the only difference is the batch size on the mill certificate.',
     icon: 'tabler:package',
   },
   {
     title: 'How long does a custom blade take?',
     description:
-      'Quotation and DFM recommendation within one business day of receiving the drawing or sample. Approval drawing in two to three days. Manufacturing runs two to four weeks; dispatch lands in week five with the CMM report and the mill certificate.',
+      'Quotation and DFM recommendation within one business day of receiving the drawing or sample. Approval drawing follows, then manufacturing, inspection and dispatch — with the committed date stated in the quotation and confirmed before the order is released. The CMM report and the mill certificate ship with the batch.',
     icon: 'tabler:clock',
   },
   {

@@ -36,7 +36,6 @@ const serviceLd = {
     "@type": "Organization",
     "name": "Custom Machine Knives",
     "url": siteUrl + "/",
-    "foundingDate": "1998",
     "knowsAbout": [
       "D2 tool steel",
       "M2 high speed steel",
@@ -71,7 +70,7 @@ const serviceLd = {
     ],
   },
   "description":
-    "Design, manufacture and re-sharpening of precision industrial machine knives for printing, packaging, paper converting, food processing, plastics recycling and metalworking lines. ISO 9001 certified since 2001.",
+    "Design, manufacture and re-sharpening of precision industrial machine knives for printing, packaging, paper converting, food processing, plastics recycling and metalworking lines. Audited quality management applied across our manufacturing network.",
 };
 
 // Page-level JSON-LD: HowTo schema for the engagement process. Mirrors the
@@ -81,7 +80,7 @@ const howToLd = {
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "How to order a custom industrial machine knife",
-  "description": "Six-step engagement process from drawing submission to dispatch, with CMM-traceable inspection and ISO 9001 quality control at every stage.",
+  "description": "Six-step engagement process from drawing submission to dispatch, with CMM-traceable inspection and documented quality control at every stage.",
   "totalTime": "P15D",
   "estimatedCost": {
     "@type": "MonetaryAmount",
@@ -111,7 +110,7 @@ const howToLd = {
       "@type": "HowToStep",
       "position": 4,
       "name": "Production with in-process inspection",
-      "text": "CNC machining, in-house vacuum heat treatment, optional PVD coating, final grind and edge preparation. Hardness is verified on every batch. First-article inspection archived for ten years per ISO 9001."
+      "text": "CNC machining, vacuum heat treatment at qualified partner plants, optional PVD coating, final grind and edge preparation. Hardness is verified on every batch. First-article inspection archived with the batch record."
     },
     {
       "@type": "HowToStep",
@@ -158,7 +157,7 @@ const blogPostingLd = {
   <Hero
     tagline="Industry Solutions"
     title="Industrial Cutting Solutions by Application"
-    subtitle="From printed reels to recycled pellets, our knives are specified to the cutting geometry, material grade and tolerance your process demands. Twenty-five years of focused manufacturing, ISO 9001 certified since 2001."
+    subtitle="From printed reels to recycled pellets, our knives are specified to the cutting geometry, material grade and tolerance your process demands. Every blade is engineered by our team and produced through our audited manufacturing network."
     actions={[
       {
         variant: 'primary',
@@ -205,8 +204,8 @@ const blogPostingLd = {
   <Features
     id="industries"
     tagline="Industries Served"
-    title="Six Core Sectors, One Trusted Manufacturer"
-    subtitle="Each industry carries its own cutting mechanics — web tension, abrasive wear, hygiene grade, throughput. We tune the blade geometry and steel grade to match. Custom Machine Knives has supplied converters, recyclers and OEMs across four continents since 1998."
+    title="Six Core Sectors, One Engineering Team"
+    subtitle="Each industry carries its own cutting mechanics — web tension, abrasive wear, hygiene grade, throughput. We tune the blade geometry and steel grade to match. Custom Machine Knives supplies converters, recyclers and machine builders worldwide."
     items={[
       {
         title: 'Printing & Packaging',
@@ -221,7 +220,7 @@ const blogPostingLd = {
       {
         title: 'Food Processing',
         description:
-          '<span id="food-processing" class="block scroll-mt-24"></span>Stainless and tool-steel blades for slicing, dicing and portioning. Designed for washdown environments and food-contact compliance. Material traceability documented per ISO 9001:2015 §8.5.',
+          '<span id="food-processing" class="block scroll-mt-24"></span>Stainless and tool-steel blades for slicing, dicing and portioning. Designed for washdown environments and food-contact compliance. Material traceability documented per batch.',
       },
       {
         title: 'Plastics Recycling',
@@ -312,8 +311,7 @@ const blogPostingLd = {
       Standard tolerances: ± 0.01 mm on critical dimensions, ± 0.05 mm on non-critical, surface roughness ≤Ra 0.4 µm
       unless otherwise specified. Material grades cited per
       <a href="https://www.astm.org/a0681_a0681m-20.html" class="text-primary hover:underline">ASTM A681</a>,
-      <a href="https://www.iso.org/standard/62085.html" class="text-primary hover:underline">ISO 9001:2015</a>,
-      <a href="https://www.iso.org/standard/40180.html" class="text-primary hover:underline">ISO 22514-2</a> (Cpk),
+      <a href="https://www.iso.org/standard/40180.html" class="text-primary hover:underline">ISO 22514-2</a> (process capability),
       and
       <a href="https://www.jsa.or.jp/en/" class="text-primary hover:underline">JIS G4404 / SKD11</a>.
     </p>
@@ -427,7 +425,7 @@ const blogPostingLd = {
       {
         title: 'Step 4: Production with in-process inspection',
         description:
-          'CNC machining, vacuum heat treatment (in-house), optional PVD coating, final grind and edge prep. Hardness verified on every batch. First-article inspection archived for ten years per ISO 9001.',
+          'CNC machining, vacuum heat treatment at qualified partner plants, optional PVD coating, final grind and edge prep. Hardness verified on every batch. First-article inspection archived with the batch record.',
       },
       {
         title: 'Step 5: Final CMM inspection and report',
@@ -437,7 +435,7 @@ const blogPostingLd = {
       {
         title: 'Step 6: Dispatch and after-sales support',
         description:
-          'Standard lead time 15–25 business days from drawing confirmation. Express 7–10 days available on selected materials. Re-sharpening, recoating and replacement service available throughout blade life.',
+          'Lead time is confirmed in the quotation and depends on geometry, material, heat treatment and coating. Re-sharpening, recoating and replacement service available throughout blade life.',
       },
     ]}
   />
@@ -459,12 +457,13 @@ const blogPostingLd = {
         drawing states otherwise. If a part arrives out of tolerance we replace it at our cost, including freight.
       </li>
       <li>
-        <strong class="text-default">ISO 9001:2015 quality system.</strong> Audited annually since 2001. Last surveillance
-        audit completed in 2026. Quality manual and certificate available on request.
+        <strong class="text-default">Audited quality management.</strong> Our quality system is applied at every plant in
+        our manufacturing network and audited on a rolling schedule. Quality manual and a sample CMM inspection report are
+        available on request.
       </li>
       <li>
-        <strong class="text-default">Process capability.</strong> Cpk ≥ 1.33 on critical dimensions (per ISO 22514-2),
-        with a first-pass acceptance rate of 98 % across 4,500+ part numbers shipped since 1998.
+        <strong class="text-default">Process capability.</strong> Capability studies on critical dimensions per ISO 22514-2
+        are issued on request, and a first-article inspection is archived with every batch.
       </li>
       <li>
         <strong class="text-default">Confidentiality.</strong> Customer drawings are treated as confidential by default.
@@ -492,7 +491,7 @@ const blogPostingLd = {
       {
         title: 'What is the typical lead time?',
         description:
-          'Standard custom blades: 15–25 business days from drawing confirmation. Express 7–10 business days is available on selected materials (D2, M2, SKD11) and geometries that do not require new tooling. Return-and-regrind of blades originally supplied by us: 5–10 business days.',
+          'Lead time is confirmed in the quotation and depends on geometry, material, heat treatment and coating. Return-and-regrind of blades originally supplied by us is scheduled separately and quoted with the order.',
       },
       {
         title: 'Which tolerances can you hold?',
@@ -505,14 +504,14 @@ const blogPostingLd = {
           'For blades originally supplied by Custom Machine Knives, yes — send the worn blade and we will return it sharpened, recoated if requested, and inspected, with the original geometry restored and archived so repeat orders skip engineering review. Typical cycle: 5–10 business days. For blades from other suppliers, and for any application where re-grind frequency is the real problem, the better answer is usually an upgrade: a tougher substrate, a corrected hone and clearance angle, or a PVD coating such as CrN or DLC. Send the worn blade, the line speed and the substrate mix and we will specify both the upgrade path and the cost-per-cut comparison.',
       },
       {
-        title: 'Are you ISO 9001 certified?',
+        title: 'How is quality assurance handled?',
         description:
-          'ISO 9001:2015 certified since 2001. Last surveillance audit completed in 2026. Certificate, quality manual and a sample CMM inspection report are available on request. AS9100 readiness is in progress for aerospace customers.',
+          'Our quality management system is applied at every plant in our manufacturing network and audited on a rolling schedule. A quality manual and a sample CMM inspection report are available on request. AS9100 readiness is in progress for aerospace customers. We are a supply chain and engineering partner rather than a single certified factory, and we will tell you exactly which plant runs your order.',
       },
       {
-        title: 'Which materials are in stock?',
+        title: 'Which materials do you work with?',
         description:
-          'D2 (1.2379 / SKD11), M2 HSS (1.3343 / SKH51), DC53, tungsten carbide K10–K20, 420 and 440C stainless are all held in stock as raw bar and plate. Exotic grades (ASP® 2023, CPM® 10V, Vanadis 4 Extra) are sourced on request.',
+          'D2 (1.2379 / SKD11), M2 HSS (1.3343 / SKH51), DC53, tungsten carbide K10–K20, 420 and 440C stainless are standard grades we specify regularly. Exotic grades (ASP® 2023, CPM® 10V, Vanadis 4 Extra) are sourced on request. Material availability and lead time are confirmed in the quotation.',
       },
       {
         title: 'Do you ship outside China?',

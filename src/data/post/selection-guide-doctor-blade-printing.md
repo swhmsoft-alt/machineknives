@@ -109,4 +109,4 @@ For a written doctor-blade specification, send the process, substrate, ink chemi
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, in operation since 1998. ISO 9001:2015 certified. Ships to printers, coaters and OEMs across four continents, with active distribution in Europe and Asia.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, producing through an audited manufacturing network in Maanshan, China. Ships to printers, coaters and OEMs across four continents, with active distribution in Europe and Asia.*

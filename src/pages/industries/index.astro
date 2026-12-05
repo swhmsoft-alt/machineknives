@@ -11,7 +11,7 @@ import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
 const metadata = {
   title: 'Industrial Machine Knives by Industry',
   description:
-    'Industrial machine knives organised by industry sector. Six core sectors served with engineering review, DFM feedback and ISO 9001:2015 certified manufacturing.',
+    'Industrial machine knives organised by industry sector. Six core sectors served with engineering review, DFM feedback and documented batch quality records.',
 };
 
 const heroImage = { src: "/images/industries/index/six-sectors-overview.webp", alt: "Industries served by Custom Machine Knives —six sectors" };
@@ -42,27 +42,26 @@ const serviceLd = {
   provider: {
     '@type': 'Organization',
     name: 'Custom Machine Knives',
-    foundingDate: '1998',
     url: SITE_URL,
   },
   areaServed: ['Printing', 'Packaging', 'Paper', 'Tissue', 'Food processing', 'Plastics recycling', 'Converting', 'Metalworking'],
   description:
-    'Custom and catalog industrial blades supplied to converters, recyclers and OEMs across four continents. Engineering review, DFM feedback, Mill Test Certificate per EN 10204 3.1, and in-house regrind service.',
+    'Custom industrial blades supplied to converters, recyclers and machine builders worldwide. Engineering review, DFM feedback, Mill Test Certificate per EN 10204 3.1, and regrind service.',
   offers: {
     '@type': 'Offer',
-    availability: 'https://schema.org/InStock',
+    availability: 'https://schema.org/PreOrder',
     priceCurrency: 'USD',
     priceRange: '$$',
   },
 };
 
 const stats = [
-  { amount: '27+', title: 'Years in Business', icon: 'tabler:calendar' },
   { amount: '6', title: 'Core Industries Served', icon: 'tabler:building-factory' },
-  { amount: '50+', title: 'Steel Grades in Stock', icon: 'tabler:layers-intersect' },
-  { amount: '5–6 wk', title: 'Standard Lead Time', icon: 'tabler:clock' },
-  { amount: '98%', title: 'On-Time Delivery', icon: 'tabler:truck-delivery' },
-  { amount: '4', title: 'Continents Shipped To', icon: 'tabler:world' },
+  { amount: '1 day', title: 'Engineering Response', icon: 'tabler:clock' },
+  { amount: '5', title: 'Quality Gates', icon: 'tabler:shield-check' },
+  { amount: '5', title: 'Quality Factors', icon: 'tabler:compass' },
+  { amount: 'Per batch', title: 'Documentation', icon: 'tabler:file-check' },
+  { amount: 'Worldwide', title: 'Shipped To', icon: 'tabler:world' },
 ];
 
 const industries = [
@@ -84,7 +83,7 @@ const industries = [
     title: 'Food Processing',
     href: '/industries/food-processing/',
     description:
-      '<strong>Best for:</strong> slicing, dicing and portioning of bread, cheese, meat and vegetable lines. Stainless and tool-steel blades for washdown environments and food-contact compliance. <strong>Not for:</strong> cryogenic or frozen-block cutting (consult engineering first). Material traceability documented per ISO 9001:2015 §8.5.',
+      '<strong>Best for:</strong> slicing, dicing and portioning of bread, cheese, meat and vegetable lines. Stainless and tool-steel blades for washdown environments and food-contact compliance. <strong>Not for:</strong> cryogenic or frozen-block cutting (consult engineering first). Material traceability documented per batch.',
     icon: 'tabler:leaf',
   },
   {
@@ -127,9 +126,9 @@ const processSteps = [
     icon: 'tabler:clipboard-text',
   },
   {
-    title: 'Step 2: DFM review and Cpk sign-off',
+    title: 'Step 2: DFM review and capability check',
     description:
-      'We run a Design-for-Manufacturing review, propose a steel grade and edge geometry, and validate manufacturability with a Cpk ≥ 1.33 capability study on critical dimensions before tooling.',
+      'We run a Design-for-Manufacturing review, propose a steel grade and edge geometry, and validate manufacturability with a capability study on critical dimensions before tooling.',
     icon: 'tabler:compass',
   },
   {
@@ -139,9 +138,9 @@ const processSteps = [
     icon: 'tabler:flask',
   },
   {
-    title: 'Step 4: Production with 5–6 weeks lead time',
+    title: 'Step 4: Production with a committed lead time',
     description:
-      'Production orders are scheduled on a dedicated 5-axis grinding cell with a 5,000-blade monthly capacity and a backup machine on the same floor to protect your delivery date.',
+      'Production orders are scheduled in the plant that runs them, with a second qualified plant on standby for each critical process to protect your delivery date.',
     icon: 'tabler:settings',
   },
   {
@@ -153,7 +152,7 @@ const processSteps = [
   {
     title: 'Step 6: Logistics, regrind and after-sales support',
     description:
-      'Standard Incoterms are FOB Ningbo, CIF or DDP. Blades originally supplied by us can be returned for in-house regrind —same steel, same geometry, lower cost per cutting hour — and a grade or coating upgrade can cut the number of re-grind cycles further.',
+      'Standard Incoterms are FOB Ningbo, CIF or DDP. Blades originally supplied by us can be returned for regrind —same steel, same geometry, lower cost per cutting hour — and a grade or coating upgrade can cut the number of re-grind cycles further.',
     icon: 'tabler:truck-delivery',
   },
 ];
@@ -172,12 +171,12 @@ const faqs = [
   {
     title: 'How long does a custom blade take from drawing to dispatch?',
     description:
-      'Standard geometries ship in 5–6 weeks. Custom builds against a new drawing typically ship in 8–12 weeks, including the DFM review and the field trial.',
+      'Lead time is confirmed in the quotation and depends on geometry, material, heat treatment and coating. Custom builds against a new drawing include the DFM review and the field trial.',
   },
   {
     title: 'Do you regrind blades supplied by other manufacturers?',
     description:
-      'Yes. Send us a worn sample and we will measure the current edge geometry, regrind to OEM or Custom Machine Knives specification, and return a regrind report with edge-life expectations. We regrind blades from most major OEMs including Bosch, S&S, BSH and Herbert.',
+      'Yes. Send us a worn sample and we will measure the current edge geometry, regrind to the geometry specified on your drawing, and return a regrind report with edge-life expectations. We regrind blades from most major machine builders — machine brands are named only for compatibility reference, not as an authorisation or endorsement, and every regrind job is confirmed against your own drawing or sample.',
   },
   {
     title: 'Which file formats can I send with my RFQ?',
@@ -187,14 +186,14 @@ const faqs = [
   {
     title: 'How is the steel grade selected for a food-contact application?',
     description:
-      'For food-contact lines we default to 440C (DIN 1.4112) stainless with documented material traceability per ISO 9001:2015 §8.5, electropolished cutting edges, and a Mill Test Certificate per EN 10204 3.1 included in every shipment.',
+      'For food-contact lines we default to 440C (DIN 1.4112) stainless with documented material traceability per batch, electropolished cutting edges, and a Mill Test Certificate per EN 10204 3.1 included in every shipment.',
   },
 ];
 
 const framework = {
   title: 'The 5-Factor Cut Validation Method',
   body:
-    'Every Custom Machine Knives blade is qualified against a proprietary 5-Factor framework before it leaves the floor: (1) substrate classification against ASTM A681 / DIN 1.2379 grade tables, (2) edge geometry on a 0.0019 mm HEXAGON Global S CMM, (3) hardness survey per Rockwell C with three-point mapping, (4) Cpk ≥ 1.33 capability study on the critical cut dimension, and (5) a documented 2–4 week field trial on the customer line. Lines that pass all five factors ship with a 98 % on-time delivery commitment and a 12-month edge-life guarantee.',
+    'Every Custom Machine Knives blade is qualified against a proprietary 5-Factor framework before it leaves the floor: (1) substrate classification against ASTM A681 / DIN 1.2379 grade tables, (2) edge geometry verified on a high-resolution CMM, (3) hardness survey per Rockwell C with three-point mapping, (4) a process capability study on the critical cut dimension, and (5) a documented field trial on the customer line. Lines that pass all five factors ship with a committed delivery date and a 12-month edge-life guarantee.',
 };
 ---
 
@@ -233,7 +232,7 @@ const framework = {
   <Hero
     tagline="Industries Served"
     title="Industrial Machine Knives by Industry"
-    subtitle="Each industry carries its own cutting mechanics —web tension, abrasive wear, hygiene grade, throughput. We tune blade geometry and steel grade to match. Custom Machine Knives has supplied converters, recyclers and OEMs across four continents since 1998 (ISO 9001:2015 certified since 2015), with a 98 % on-time delivery rate and a standard 5–6 weeks lead time."
+    subtitle="Each industry carries its own cutting mechanics —web tension, abrasive wear, hygiene grade, throughput. We tune blade geometry and steel grade to match. Custom Machine Knives supplies converters, recyclers and machine builders worldwide, with a committed delivery date on every order."
     actions={[
       { variant: 'primary', text: 'Request a Quote', href: '/contact', icon: 'tabler:mail' },
       { text: 'View Products', href: '/products' },
@@ -304,7 +303,6 @@ const framework = {
 
       <p class="text-xs text-muted dark:text-slate-400 mt-4 text-center">
         Standards referenced: <a href="https://www.astm.org/a0681_a0681m-20.html" target="_blank" rel="noopener" class="text-primary hover:underline">ASTM A681</a>,
-        <a href="https://www.iso.org/standard/62023.html" target="_blank" rel="noopener" class="text-primary hover:underline ml-1">ISO 9001:2015</a>,
         <a href="https://www.en-standard.eu/bs-en-10204-2004-metallic-products-types-of-inspection-documents/" target="_blank" rel="noopener" class="text-primary hover:underline ml-1">EN 10204</a>.
       </p>
     </div>
@@ -314,7 +312,7 @@ const framework = {
     id="process"
     tagline="How we work"
     title="From drawing to dispatch, in six steps"
-    subtitle="A documented process that our engineering team has run on more than 10,000 production runs since 1998. Every step is auditable, every step has a backup plan."
+    subtitle="A documented process that our engineering team runs on every order. Every step is auditable, every step has a backup plan."
     items={processSteps}
     defaultIcon="tabler:check"
   />
@@ -344,7 +342,7 @@ const framework = {
           <li>Mill Test Certificate per <a href="https://www.en-standard.eu/bs-en-10204-2004-metallic-products-types-of-inspection-documents/" target="_blank" rel="noopener" class="text-primary hover:underline">EN 10204 3.1</a> with every production batch.</li>
           <li>CMM dimensional report from a HEXAGON Global S coordinate measuring machine.</li>
           <li>Hardness survey per Rockwell C with three-point mapping on every blade.</li>
-          <li>12-month edge-life guarantee on catalog geometries; Cpk ≥ 1.33 on custom critical dimensions.</li>
+          <li>12-month edge-life guarantee on catalog geometries; a process capability study on custom critical dimensions.</li>
         </ul>
       </div>
     </div>

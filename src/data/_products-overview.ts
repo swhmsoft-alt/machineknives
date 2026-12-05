@@ -12,10 +12,10 @@ export const PAGE_LAST_REVIEWED = '2026-09-01';
 
 /** Quantitative headline metrics surfaced in the Stats block. */
 export const OVERVIEW_STATS: ReadonlyArray<{ title: string; amount: string }> = [
-  { title: 'Years manufacturing', amount: '25+' },
-  { title: 'Standard SKUs', amount: '600+' },
-  { title: 'Annual capacity (parts)', amount: '120K' },
-  { title: 'Countries served', amount: '40+' },
+  { title: 'Engineering response', amount: '1 day' },
+  { title: 'Production network', amount: 'Maanshan' },
+  { title: 'Quality gates', amount: '5' },
+  { title: 'Documentation', amount: 'Per batch' },
 ];
 
 /**
@@ -91,7 +91,7 @@ export const PAIN_POINTS: ReadonlyArray<{ title: string; description: string; ic
   {
     title: 'OEM lead time too long',
     description:
-      'Maintenance windows measured in hours, not weeks. We hold buffer stock on common OD sizes and ship non-stock items in 15–25 working days.',
+      'Maintenance windows measured in hours, not weeks. We quote a fast-turn path for common geometries and state a committed lead time before you approve the order.',
     icon: 'tabler:clock-hour-9',
   },
   {
@@ -237,7 +237,7 @@ export const OVERVIEW_FAQS: ReadonlyArray<{ title: string; description: string }
   {
     title: 'What is the typical lead time for a non-stock blade?',
     description:
-      'Stocked OD sizes ship in 10 working days. Custom non-stock items follow our 8-step process and ship in 20–25 working days from drawing approval. Reverse-engineered parts add 5–10 working days for the CMM measurement and drawing-approval stage. Lead times we quote are the lead times we deliver against — we tell you on the day we know if anything slips.',
+      'We build to order, so lead time is confirmed in the quotation and depends on geometry, material, heat treatment and any coating. Reverse-engineered parts add a measurement and drawing-approval stage. Lead times we quote are the lead times we deliver against — we tell you on the day we know if anything slips.',
   },
   {
     title: 'Do you offer reverse-engineering from a worn sample?',

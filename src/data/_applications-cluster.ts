@@ -181,7 +181,7 @@ export const APPLICATIONS_HUB = {
   lead: 'Pick the line that runs your process. Each line page narrows the choice by the material being cut and the machine the blade has to fit — then hands you the spec, the failure diagnosis and the price-per-cut logic.',
   specs: [
     { label: 'Selection Path', value: 'Production line → material → machine → spec' },
-    { label: 'Engineering Turnaround', value: 'Quote in 1 business day · dispatch in 2–3 weeks' },
+    { label: 'Engineering Turnaround', value: 'Quote in 1 business day · dispatch date confirmed in the quotation' },
     { label: 'Traceability', value: 'CMM report + EN 10204 3.1 MTC per batch' },
   ],
 } as const;
@@ -534,7 +534,7 @@ export const APPLICATION_SOLUTIONS: ReadonlyArray<ApplicationSolution> = [
         [
           'Standard rotor size',
           '200 × 40 × 20 mm (from 50 mm length / 25 mm width / 12 mm thickness)',
-          'Standard sizes held in stock; anything else is machined to your drawing.',
+          'Standard sizes are produced on the same route as custom parts; anything else is machined to your drawing.',
         ],
         [
           'Rotor-to-bed clearance',
@@ -933,7 +933,7 @@ export const APPLICATION_SOLUTIONS: ReadonlyArray<ApplicationSolution> = [
       {
         title: 'What lead time should we plan for?',
         description:
-          'Standard stocked Ø 250 mm blanks ship in 5–10 working days. Custom non-stock OD sizes follow the eight-step process and ship in 20–25 working days from drawing approval, and reverse-engineered parts add 5–10 working days on top of that. Final dimensions, tolerances and hardness are confirmed in the engineering quotation.',
+          'Lead time is confirmed in the engineering quotation and depends on geometry, material, heat treatment and coating. Reverse-engineered parts add a measurement and drawing-approval stage. Final dimensions, tolerances and hardness are confirmed in the same quotation.',
       },
     ],
     related: [

@@ -178,4 +178,4 @@ For a written PM schedule for your line, send the line layout, the current knife
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, in operation since 1998. ISO 9001:2015 certified. Provides PM schedule templates as a value-added service for customers who buy a 12-knife annual volume.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, producing through an audited manufacturing network in Maanshan, China. Provides PM schedule templates as a value-added service for customers who buy a 12-knife annual volume.*

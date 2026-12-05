@@ -106,4 +106,4 @@ For a written field audit on a non-woven slitter, send the substrate (gsm, polym
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, in operation since 1998. ISO 9001:2015 certified. Ships to non-woven, hygiene and medical-textile manufacturers across four continents.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, producing through an audited manufacturing network in Maanshan, China. Ships to non-woven, hygiene and medical-textile manufacturers across four continents.*

@@ -210,4 +210,4 @@ For a written cross-reference table for a specific RFQ, or a quotation against y
 
 **About the author**
 
-*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, in operation since 1998. ISO 9001:2015 certified. The team maintains a single-chemistry-stock for the cross-referenced families and ships parts stamped to the customer's national nomenclature from a single heat.*
+*Custom Machine Knives Engineering is the technical team at Custom Machine Knives, producing through an audited manufacturing network in Maanshan, China. The team cross-references equivalent grades in the customer's national nomenclature and can ship parts stamped to that nomenclature from a single heat.*

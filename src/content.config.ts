@@ -116,8 +116,11 @@ const productCollection = defineCollection({
     oemRef: z.string().optional(),
     /** 主应用一句话，卡片上以 "Application" 一行展示。 */
     applicationNote: z.string().optional(),
-    /** 供货状态，用于卡片现货标签。 */
-    availability: z.enum(['In Stock', '2-3 Weeks', '4-6 Weeks', 'Made to Order']).optional(),
+    /**
+     * 交期档位（计划区间），不表示现货库存。
+     * 展示层统一渲染为「交期以报价确认」，实际交期在报价单中确认。
+     */
+    availability: z.enum(['2-3 Weeks', '4-6 Weeks', 'Made to Order']).optional(),
     /** 交期补充说明（自由文本），缺省时由 availability 推导。 */
     leadTime: z.string().optional(),
 
