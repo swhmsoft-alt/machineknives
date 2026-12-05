@@ -44,7 +44,8 @@ const checks = {
   testimonialBlock: html.includes('lp-quote-text') && html.includes('lp-quote-attrib'),
 
   // ── 7. FORM (decision action) ─────────────────────────────────
-  formAction: html.includes('action="/api/inquiry"'),
+  formAction: html.includes('action="https://formsubmit.co/leo@custommachineknives.com"'),
+  formEnctype: html.includes('enctype="multipart/form-data"'),
   formId: html.includes('id="inquiry-form"'),
   inputFullName: html.includes('name="fullName"'),
   inputEmail: html.includes('type="email"') && html.includes('autocomplete="email"'),

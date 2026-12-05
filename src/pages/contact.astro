@@ -49,23 +49,26 @@ const intentField = { name: 'intent', id: 'intent', value: 'unknown' };
       {
         type: 'text',
         name: 'fullName',
-        label: 'Full Name',
+        label: 'Full Name *',
         placeholder: 'Jane Smith',
         autocomplete: 'name',
+        required: true,
       },
       {
         type: 'text',
         name: 'company',
-        label: 'Company',
+        label: 'Company *',
         placeholder: 'Acme Converting Co.',
         autocomplete: 'organization',
+        required: true,
       },
       {
         type: 'email',
         name: 'email',
-        label: 'Email',
+        label: 'Email *',
         placeholder: '[email protected]',
         autocomplete: 'email',
+        required: true,
       },
       {
         type: 'tel',
@@ -77,8 +80,9 @@ const intentField = { name: 'intent', id: 'intent', value: 'unknown' };
       {
         type: 'text',
         name: 'productType',
-        label: 'Product Type',
+        label: 'Product Type *',
         placeholder: 'Circular / Straight / Serrated / Shear / Granulator / Custom',
+        required: true,
       },
       {
         type: 'text',
@@ -100,6 +104,14 @@ const intentField = { name: 'intent', id: 'intent', value: 'unknown' };
       placeholder:
         'What are you cutting? What is the current blade failing on? Any geometry, hardness, tolerance or delivery deadline we should know about.',
     }}
+    file={{
+      name: 'attachment',
+      label: 'Attachment (drawing, sample photo or spec sheet)',
+      accept: '.pdf,.png,.jpg,.jpeg,.webp,.gif,.dxf,.dwg,.step,.stp,.iges,.igs,.zip',
+      multiple: true,
+      maxTotalMb: 10,
+      help: 'Optional. Drawings (PDF / DXF / DWG / STEP), sample photos or spec sheets — max 10 MB total.',
+    }}
     button="Send Quote Request"
     disclaimer={{
       label:
@@ -110,7 +122,7 @@ const intentField = { name: 'intent', id: 'intent', value: 'unknown' };
 
   <div class="max-w-xl mx-auto mt-4 text-center text-sm text-gray-600 dark:text-gray-400">
     <p>
-      Need to send attachments (drawings, sample photos, etc.)? Email them directly to&nbsp;<a
+      Attachments over 10&nbsp;MB, or sensitive files? Email them directly to&nbsp;<a
         class="font-medium text-primary hover:underline break-all"
         href="mailto:leo@custommachineknives.com"
         >leo@custommachineknives.com</a

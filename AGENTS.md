@@ -138,13 +138,47 @@ When adding new product / post files, ensure they round-trip through `node -e "r
 
 ## Contact Form Inquiry Pipeline (CRITICAL — DO NOT BREAK)
 
-The `/contact/` form's submit-to-D1 flow spans three files; touching any of them in isolation can break submissions. Treat the following as a hard contract.
+The `/contact/` form posts **directly to FormSubmit (https://formsubmit.co)** as a native
+`multipart/form-data` POST — the request goes from the visitor's browser straight to the provider,
+and the inquiry arrives in `leo@custommachineknives.com` by email. There is no server-side pipeline
+in the request path any more.
+
+### Why native POST and not AJAX
+
+FormSubmit's AJAX endpoint (`/ajax/<email>`) is documented for JSON bodies only — a `fetch()` with
+`FormData` silently drops the file bytes. The form therefore MUST NOT intercept `submit` with
+`fetch()`. `src/components/ui/Form.astro` only performs **client-side validation** (required
+fields, 10 MB total attachment budget) and then lets the browser post the form natively.
 
 ### Files in scope
 
-1. **`src/pages/contact.astro`** — defines the form's input `name` attributes (`fullName`, `company`, `email`, `phone`, `productType`, `quantity`, `materialSpec`, `requirements`, `disclaimer`). Field names are the contract.
-2. **`src/components/ui/Form.astro`** — wires `fetch('/api/inquiry', { method: 'POST', body: new FormData(form) })` and renders the success/error status banner.
-3. **`worker/index.ts`** — `handleInquiryPost()` calls `formData.get(<same name>)` for every field, then `env.DB.prepare(...).bind(...).run()`. Column order in the `INSERT` MUST match the `bind()` order.
+1. **`src/pages/contact.astro`** — defines the form's input `name` attributes (`fullName`, `company`, `email`, `phone`, `productType`, `quantity`, `materialSpec`, `requirements`, `disclaimer`) plus the `attachment` file field. Field names are the contract.
+2. **`src/components/ui/Form.astro`** — renders the FormSubmit control fields (`_subject`, `_template`, `_next`, `_url`, `_captcha`, `_honey` honeypot), the `enctype="multipart/form-data"` form, the optional file input, and the success/error status banner.
+3. **`src/components/widgets/Contact.astro`** — passes `file` and `formSubmit` through to the form.
+
+### FormSubmit contract
+
+- `action` MUST be `https://formsubmit.co/leo@custommachineknives.com` (the provider requires the recipient address in the action).
+- `enctype="multipart/form-data"` is REQUIRED for attachments. Without it the browser sends only the file name and no attachment arrives.
+- `_next` MUST be an absolute URL (`https://custommachineknives.com/contact/?sent=1`), not a path — FormSubmit errors out on a path value.
+- Total attachment size must stay under **10 MB** (provider hard limit). The client-side check in `Form.astro` blocks oversized submissions.
+- `_captcha=false` is set intentionally: the reCAPTCHA interstitial swallows uploaded files on the pre-activation path. Spam protection relies on the `_honey` honeypot field instead. If the captcha is ever re-enabled, re-test that attachments still arrive.
+- `_template=table` renders the email body as a table.
+- The `intent` hidden field (homepage router) is submitted as a normal field and shows up in the email body.
+
+### One-time activation (manual, human step)
+
+FormSubmit holds every submission until the recipient confirms the form. **The first submission triggers
+an activation email to `leo@custommachineknives.com`**; the inquiry is only delivered after that link is
+clicked. Until then FormSubmit keeps submissions for 30 days (files are not retained). After activation
+the provider also issues a random-string alias that can replace the raw email in `action` to hide it
+from scrapers.
+
+### Legacy D1 pipeline (retained, no longer on the submission path)
+
+`worker/index.ts` and the `/api/inquiry` endpoint still exist and are still deployed, but no form
+posts to them any more. They remain in place as a rollback target; do **not** delete them together
+with the `wrangler.toml` invariants below unless the rollback target is intentionally retired.
 
 ### Deployment invariants (verified by `npm run deploy:verify`)
 

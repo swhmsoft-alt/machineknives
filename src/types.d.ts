@@ -172,6 +172,8 @@ export interface Input {
   label?: string;
   autocomplete?: string;
   placeholder?: string;
+  /** Render the native `required` attribute (browser-side validation). */
+  required?: boolean;
 }
 
 export interface Textarea {
@@ -179,6 +181,44 @@ export interface Textarea {
   name?: string;
   placeholder?: string;
   rows?: number;
+  /** Render the native `required` attribute (browser-side validation). */
+  required?: boolean;
+}
+
+/**
+ * Optional file attachment field (FormSubmit). The total payload of all
+ * selected files must stay under `maxTotalMb` (FormSubmit hard limit: 10 MB).
+ */
+export interface FileUpload {
+  /** Field name submitted with the form (e.g. `attachment`). */
+  name: string;
+  label?: string;
+  /** `accept` attribute, e.g. `image/*,.pdf,.dwg`. */
+  accept?: string;
+  /** Allow selecting more than one file. */
+  multiple?: boolean;
+  /** Total size budget in MB across all selected files. Defaults to 10. */
+  maxTotalMb?: number;
+  /** Helper text rendered under the input. */
+  help?: string;
+}
+
+/**
+ * FormSubmit (https://formsubmit.co) endpoint configuration. The inquiry form
+ * posts directly to the provider, so these values replace the old
+ * `POST /api/inquiry` → D1 pipeline.
+ */
+export interface FormSubmitOptions {
+  /** Form endpoint. Defaults to the company mailbox on formsubmit.co. */
+  action?: string;
+  /** Email subject line for every submission. */
+  subject?: string;
+  /** Absolute URL of the thank-you page (must be a full URL, not a path). */
+  next?: string;
+  /** Canonical page URL reported back to FormSubmit. */
+  url?: string;
+  /** Set to false to disable the reCAPTCHA interstitial. */
+  captcha?: boolean;
 }
 
 export interface Disclaimer {
@@ -219,6 +259,10 @@ export interface Form {
    */
   hiddenInputs?: Array<HiddenInput>;
   textarea?: Textarea;
+  /** Optional attachment field (FormSubmit, 10 MB total limit). */
+  file?: FileUpload;
+  /** FormSubmit endpoint configuration. */
+  formSubmit?: FormSubmitOptions;
   disclaimer?: Disclaimer;
   button?: string;
   description?: string;

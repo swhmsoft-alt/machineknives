@@ -6,10 +6,25 @@ const {
   inputs,
   hiddenInputs = [],
   textarea,
+  file,
+  formSubmit = {},
   disclaimer,
   button = 'Contact us',
   description = '',
 } = Astro.props;
+
+// FormSubmit endpoint configuration. The form posts directly to the
+// provider (plain POST, not AJAX — the AJAX endpoint cannot carry file
+// bytes), so attachments survive the round trip.
+const {
+  action = 'https://formsubmit.co/leo@custommachineknives.com',
+  subject = 'New RFQ inquiry — Custom Machine Knives',
+  next = 'https://custommachineknives.com/contact/?sent=1',
+  url = 'https://custommachineknives.com/contact/',
+  captcha = false,
+} = formSubmit;
+
+const maxTotalMb = file?.maxTotalMb ?? 10;
 ---
 
 <div
@@ -19,7 +34,23 @@ const {
   aria-live="polite"
 ></div>
 
-<form id="inquiry-form" method="post" action="/api/inquiry" novalidate>
+<form
+  id="inquiry-form"
+  method="post"
+  action={action}
+  enctype="multipart/form-data"
+  novalidate
+>
+  {/* FormSubmit control fields. The leading underscore marks them as
+      provider directives rather than inquiry data. */}
+  <input type="hidden" name="_subject" value={subject} />
+  <input type="hidden" name="_template" value="table" />
+  <input type="hidden" name="_next" value={next} />
+  <input type="hidden" name="_url" value={url} />
+  <input type="hidden" name="_captcha" value={String(captcha)} />
+  {/* Honeypot — hidden from humans; bots that fill it are silently ignored. */}
+  <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
   {
     hiddenInputs.map((hidden) => (
       <input type="hidden" name={hidden.name} id={hidden.id ?? hidden.name} value={hidden.value} />
@@ -28,7 +59,7 @@ const {
   {
     inputs &&
       inputs.map(
-        ({ type = 'text', name, label = '', autocomplete = 'on', placeholder = '' }) =>
+        ({ type = 'text', name, label = '', autocomplete = 'on', placeholder = '', required = false }) =>
           name && (
             <div class="mb-6">
               {label && (
@@ -42,6 +73,7 @@ const {
                 id={name}
                 autocomplete={autocomplete}
                 placeholder={placeholder}
+                required={required}
                 class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
               />
             </div>
@@ -60,8 +92,28 @@ const {
           name={textarea.name ? textarea.name : 'message'}
           rows={textarea.rows ? textarea.rows : 4}
           placeholder={textarea.placeholder}
+          required={textarea.required}
           class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
         />
+      </div>
+    )
+  }
+
+  {
+    file && (
+      <div class="mt-6">
+        <label for={file.name} class="block text-sm font-medium">
+          {file.label ?? 'Attachment'}
+        </label>
+        <input
+          type="file"
+          name={file.name}
+          id={file.name}
+          accept={file.accept}
+          multiple={file.multiple}
+          class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 file:mr-4 file:rounded file:border-0 file:bg-transparent file:text-sm file:font-medium"
+        />
+        {file.help && <p class="mt-2 text-xs text-gray-600 dark:text-gray-400">{file.help}</p>}
       </div>
     )
   }
@@ -105,19 +157,21 @@ const {
   }
 </form>
 
-<script>
-  // Wire the contact-page form to the Cloudflare Pages Function at /api/inquiry.
-  // The form keeps a real action="/api/inquiry" so the JS path is a progressive
-  // enhancement — if the script is blocked, the browser still POSTs and the
-  // server returns the JSON, which the browser will render as plain text.
+<script define:vars={{ maxTotalMb }}>
+  // Client-side guard only — the submission itself is a native POST to
+  // FormSubmit. The AJAX endpoint cannot carry file bytes, so we must NOT
+  // intercept the submit with fetch(); doing so would silently drop every
+  // attachment. Instead we validate required fields and the total upload
+  // size (FormSubmit hard limit: 10 MB) and let the browser post the form.
   (() => {
-    const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
+    const form = document.getElementById('inquiry-form');
     const status = document.getElementById('inquiry-form-status');
     if (!form || !status) return;
 
-    const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const submitButton = form.querySelector('button[type="submit"]');
+    const maxBytes = maxTotalMb * 1024 * 1024;
 
-    const setStatus = (message: string, kind: 'success' | 'error') => {
+    const setStatus = (message, kind) => {
       status.textContent = message;
       status.classList.remove('hidden', 'text-primary', 'text-red-700', 'dark:text-red-400');
       if (kind === 'success') {
@@ -135,44 +189,54 @@ const {
       status.classList.add('hidden');
     };
 
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
+    // Post-submit confirmation. FormSubmit redirects back to `_next` with
+    // `?sent=1` once the submission has been delivered.
+    if (new URLSearchParams(window.location.search).get('sent') === '1') {
+      setStatus(
+        'Inquiry submitted. Our engineering team replies within one business day (Mon–Fri, GMT+8).',
+        'success'
+      );
+    }
+
+    form.addEventListener('submit', (event) => {
       clearStatus();
+
+      // Required-field check (the markup is `novalidate`, so the browser
+      // would not enforce it for us).
+      const missing = Array.from(form.querySelectorAll('[required]')).filter(
+        (el) => !el.value.trim()
+      );
+
+      if (missing.length > 0) {
+        event.preventDefault();
+        setStatus('Please complete the required fields.', 'error');
+        missing[0].focus();
+        return;
+      }
+
+      // Attachment size budget: the sum of all selected files must stay
+      // under the provider limit.
+      const fileInputs = Array.from(form.querySelectorAll('input[type="file"]'));
+      let total = 0;
+      for (const input of fileInputs) {
+        if (input.files) {
+          for (const f of Array.from(input.files)) total += f.size;
+        }
+      }
+
+      if (total > maxBytes) {
+        event.preventDefault();
+        setStatus(
+          `Attachments exceed the ${maxTotalMb} MB limit. Please reduce the file size or email the drawings directly.`,
+          'error'
+        );
+        return;
+      }
 
       if (submitButton) {
         submitButton.disabled = true;
         submitButton.setAttribute('aria-busy', 'true');
-      }
-
-      try {
-        const response = await fetch('/api/inquiry', {
-          method: 'POST',
-          body: new FormData(form),
-        });
-
-        let payload: { success?: boolean; message?: string } = {};
-        try {
-          payload = (await response.json()) as { success?: boolean; message?: string };
-        } catch {
-          // Non-JSON response (e.g. unexpected proxy error). Fall through to
-          // status-code-based messaging below.
-        }
-
-        if (response.ok && payload.success) {
-          form.reset();
-          setStatus(payload.message ?? 'Inquiry submitted successfully.', 'success');
-        } else if (response.status === 400) {
-          setStatus(payload.message ?? 'Please complete the required fields.', 'error');
-        } else {
-          setStatus('Submission failed. Please try again later.', 'error');
-        }
-      } catch {
-        setStatus('Submission failed. Please try again later.', 'error');
-      } finally {
-        if (submitButton) {
-          submitButton.disabled = false;
-          submitButton.removeAttribute('aria-busy');
-        }
+        submitButton.textContent = 'Sending…';
       }
     });
   })();
