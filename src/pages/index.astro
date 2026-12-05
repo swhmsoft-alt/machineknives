@@ -239,39 +239,39 @@ const heroImage = { src: "/homepage/precision-industrial-blade-manufacturing.web
       <div class="text-center max-w-3xl mx-auto mb-10">
         <p class="text-base text-secondary font-bold tracking-wide uppercase">Total Cost of Ownership</p>
         <h2 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading dark:text-gray-200 mt-2">The cheapest blade is rarely the lowest cost per cut</h2>
-        <p class="text-lg text-muted dark:text-slate-300 mt-4">Three pricing schemes we see in the field. Pick the one that matches how your operation measures downtime.</p>
+        <p class="text-lg text-muted dark:text-slate-300 mt-4">Three procurement models tailored to your production volume and downtime cost. Choose the structure that maximizes your line uptime.</p>
       </div>
       <div class="grid gap-6 md:grid-cols-3">
         <article class="rounded-lg shadow p-6">
-          <h3 class="text-xl font-bold font-heading dark:text-gray-200 mb-2">Scheme A — Piece price</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-4">Fixed price per blade. Re-sharpening and freight are not included.</p>
+          <h3 class="text-xl font-bold font-heading dark:text-gray-200 mb-2">Scheme A — Standard Spot Order</h3>
+          <p class="text-sm text-muted dark:text-slate-300 mb-4">Fixed unit price per batch for standard SKUs or initial custom trial runs.</p>
           <ul class="text-sm space-y-2 text-default dark:text-slate-200">
-            <li><strong>Best for:</strong> low-volume production, prototype runs, spare-parts inventory.</li>
-            <li><strong>Risk:</strong> unit price looks attractive but lifetime cost per cut is hidden.</li>
-            <li><strong>Verdict:</strong> use only when downtime cost is low and material is uniform.</li>
+            <li><strong>Best for:</strong> low-volume runs, prototype validation, and emergency spare parts.</li>
+            <li><strong>Trade-off:</strong> lowest upfront commitment, but higher unit cost and standard production lead times.</li>
+            <li><strong>Verdict:</strong> ideal for initial supplier qualification and testing.</li>
           </ul>
         </article>
         <article class="rounded-lg shadow p-6 border-2 border-primary">
           <div class="text-xs font-bold text-primary uppercase mb-2">Most common</div>
-          <h3 class="text-xl font-bold font-heading dark:text-gray-200 mb-2">Scheme B — Re-sharpening included</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-4">Unit price covers 3–5 re-grind cycles. We collect, regrind, certify, return.</p>
+          <h3 class="text-xl font-bold font-heading dark:text-gray-200 mb-2">Scheme B — Performance Upgrade Program</h3>
+          <p class="text-sm text-muted dark:text-slate-300 mb-4">Application-engineered grade and PVD coating upgrades to extend blade life by 2×–5×.</p>
           <ul class="text-sm space-y-2 text-default dark:text-slate-200">
-            <li><strong>Best for:</strong> continuous converting lines, 24/7 packaging operations.</li>
-            <li><strong>Risk:</strong> requires disciplined blade rotation; logistics cadence matters.</li>
-            <li><strong>Verdict:</strong> lowest cost-per-cut in 80% of cases we have measured.</li>
+            <li><strong>Best for:</strong> high-speed converting lines and abrasive materials causing frequent blade changes.</li>
+            <li><strong>Trade-off:</strong> 15%–30% higher blade price upfront, offset by drastically fewer line stoppages.</li>
+            <li><strong>Verdict:</strong> delivers the lowest cost-per-cut in 80% of high-wear operations.</li>
           </ul>
         </article>
         <article class="rounded-lg shadow p-6">
-          <h3 class="text-xl font-bold font-heading dark:text-gray-200 mb-2">Scheme C — Managed blade pool</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-4">Monthly fee covers a blade pool on-site, scheduled regrinds, and lifetime replacement.</p>
+          <h3 class="text-xl font-bold font-heading dark:text-gray-200 mb-2">Scheme C — Blanket Order &amp; Scheduled Release</h3>
+          <p class="text-sm text-muted dark:text-slate-300 mb-4">Annual volume pricing locked in with scheduled quarterly dispatches and safety buffer stock.</p>
           <ul class="text-sm space-y-2 text-default dark:text-slate-200">
-            <li><strong>Best for:</strong> multi-site operations, customers without blade-management staff.</li>
-            <li><strong>Risk:</strong> contract terms must clearly cap re-sharp cycle count.</li>
-            <li><strong>Verdict:</strong> best when downtime cost exceeds USD 5 000 per hour.</li>
+            <li><strong>Best for:</strong> 24/7 continuous plants with predictable monthly blade consumption.</li>
+            <li><strong>Trade-off:</strong> requires a 6-to-12-month forecast commitment; eliminates price spikes and lead-time delays.</li>
+            <li><strong>Verdict:</strong> best when unplanned line downtime costs exceed USD 5 000 per hour.</li>
           </ul>
         </article>
       </div>
-      <p class="text-center text-sm text-muted dark:text-slate-400 mt-8">Numbers above are typical. <strong>vs Typical job-shop piece-price schemes:</strong> an alternative to per-piece pricing, Custom Machine Knives's re-sharpening-included model usually lands 30–45% lower cost-per-cut once downtime is priced in. <a href="/contact" class="text-primary underline">Ask for a TCO worksheet</a> with your volumes, shift pattern and material mix.</p>
+      <p class="text-center text-sm text-muted dark:text-slate-400 mt-8">Numbers above are typical. <strong>vs Typical job-shop piece-price schemes:</strong> moving to an application-engineered grade and PVD coating specification usually cuts 30–45% off the total cost per cut once downtime is priced in. <a href="/contact" class="text-primary underline">Ask for a TCO worksheet</a> with your blade specification, line speed, shift pattern and material mix.</p>
     </div>
   </section>
 
@@ -325,7 +325,7 @@ const heroImage = { src: "/homepage/precision-industrial-blade-manufacturing.web
     items={[
       { title: 'What is the minimum order quantity?', description: 'For stocked SKUs we ship from 1 piece. For custom builds the MOQ is typically 10 pieces — below that the engineering and setup cost dominates the unit price.' },
       { title: 'What is the typical lead time?', description: 'Stocked sizes ship in 5–10 working days. Custom builds are 20–35 working days from drawing approval, depending on material, heat treatment and any PVD coating.' },
-      { title: 'Do you offer re-sharpening service?', description: 'Yes. Send us the worn blade and we will measure the original geometry before grinding, so the re-sharpened part fits back into your line without re-tooling.' },
+      { title: 'How can we reduce our local re-sharpening frequency?', description: 'By upgrading the blade instead of re-cutting it. A tougher substrate (DC53, M2 HSS or carbide tipping), a corrected edge geometry (hone radius and clearance angle) and a PVD coating such as CrN or DLC typically multiply the interval between local re-grinds by 2×–5×. Send us the worn blade, your line speed and the substrate mix and we will specify the upgrade, with a cost-per-cut comparison against your current re-grind cadence.' },
       { title: 'Can you match an existing OEM blade?', description: 'Yes. Send the part or a drawing and we will reverse-engineer the geometry and propose a material upgrade if the original blade is failing prematurely.' },
       { title: 'What materials can you work in?', description: 'D2, SKD11, DC53, M2 HSS, M4 HSS, H13, 6CrW2Si, tungsten carbide tipped, plus PVD coatings (TiN / TiCN / CrN / DLC). Mill certificates provided on request.' },
       { title: 'What is the typical payment terms?', description: '30% T/T deposit with order, 70% balance against B/L copy for new customers. Open-account terms available after one year of trading.' },
