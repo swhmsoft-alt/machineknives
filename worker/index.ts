@@ -62,9 +62,18 @@ const MAX_FIELD_LEN: Record<string, number> = {
   materialSpec: 500,
   requirements: 5000,
   disclaimer: 12, // "on" or empty; trimmed form is short
+  intent: 32, // enum: custom | reverse-engineering | replacement | unknown
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * Allowed values of the hidden `intent` field. The Router on the homepage
+ * links into /contact?intent=... (see src/data/_home-router.ts). Anything
+ * outside this set is coerced to `unknown` so the stored value is always
+ * queryable and the intent mix stays measurable.
+ */
+const INTENT_VALUES = ['custom', 'reverse-engineering', 'replacement', 'unknown'] as const;
 
 const REQUIRED_FIELDS = [
   'fullName',
@@ -107,6 +116,10 @@ async function handleInquiryPost(request: Request, env: Env): Promise<Response> 
     const disclaimerRaw = truncate(read('disclaimer'), MAX_FIELD_LEN.disclaimer);
     const disclaimer =
       disclaimerRaw === 'on' || disclaimerRaw === 'true' || disclaimerRaw === '1' ? 1 : 0;
+    const intentRaw = truncate(read('intent'), MAX_FIELD_LEN.intent);
+    const intent = (INTENT_VALUES as ReadonlyArray<string>).includes(intentRaw)
+      ? intentRaw
+      : 'unknown';
 
     for (const field of REQUIRED_FIELDS) {
       if (!read(field)) {
@@ -148,8 +161,9 @@ async function handleInquiryPost(request: Request, env: Env): Promise<Response> 
         requirements,
         disclaimer,
         user_agent,
-        ip
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ip,
+        intent
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
       .bind(
         fullName,
@@ -163,6 +177,7 @@ async function handleInquiryPost(request: Request, env: Env): Promise<Response> 
         disclaimer,
         userAgent || null,
         ip || null,
+        intent,
       )
       .run();
     return Response.json({

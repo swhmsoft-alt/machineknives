@@ -41,6 +41,10 @@ export const headerData = {
         { text: 'Plastics Recycling', href: getPermalink('/industries/plastics-recycling') },
         { text: 'Converting', href: getPermalink('/industries/converting') },
         { text: 'Metalworking', href: getPermalink('/industries/metalworking') },
+        // /replacement/ — the fast-track replacement entry (task layer of the
+        // theme model, docs/01-网站战略方向.md §2). It lives under Industries
+        // because the buyer arrives with a machine, not a blade geometry.
+        { text: 'Replacement Blades', href: getPermalink('/replacement') },
       ],
     },
     {
@@ -140,6 +144,7 @@ export const footerData = {
       links: [
         { text: 'Technical Specs', href: getPermalink('/products') },
         { text: 'Quality & Certifications', href: getPermalink('/quality') },
+        { text: 'Replacement Blades', href: getPermalink('/replacement') },
         { text: 'Request a Quote', href: getPermalink('/contact') },
         { text: 'Material Guide', href: getPermalink('/solutions#materials') },
         { text: 'Maintenance Guide', href: getPermalink('/services#maintenance') },

@@ -202,8 +202,22 @@ export interface Collapse {
   classes?: Record<string, string>;
 }
 
+export interface HiddenInput {
+  /** Field name submitted with the form (e.g. `intent`). */
+  name: string;
+  /** Field id attribute; defaults to `name` when omitted. */
+  id?: string;
+  /** Initial value. */
+  value: string;
+}
+
 export interface Form {
   inputs?: Array<Input>;
+  /**
+   * Hidden fields submitted with the form. Additive only — existing visible
+   * field names and their order are a hard contract and must not change.
+   */
+  hiddenInputs?: Array<HiddenInput>;
   textarea?: Textarea;
   disclaimer?: Disclaimer;
   button?: string;

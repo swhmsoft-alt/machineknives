@@ -1,0 +1,115 @@
+---
+/**
+ * IntentRouter — homepage module 01 (docs/02-首页实施方案.md §3).
+ *
+ * One routing question + three entry cards. Not a two-way "choose your
+ * direction" split: all three routes land in the same engineering funnel,
+ * the question only decides how fast we can quote.
+ *
+ * Data source: ~/data/_home-router.ts (data → view separation; no business
+ * copy is hard-coded here).
+ *
+ * Background discipline: the section is transparent and inherits `bg-page`.
+ * Cards are delimited with `border border-slate-200 dark:border-slate-700`
+ * plus a shadow — never a custom background colour.
+ */
+import { INTENT_ROUTER } from '~/data/_home-router';
+import type { IntentRouterData } from '~/data/_home-router';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+interface Props {
+  id?: string;
+  data?: IntentRouterData;
+  classes?: Record<string, string | Record<string, string>>;
+}
+
+const { id = 'intent-router', data = INTENT_ROUTER, classes = {} } = Astro.props;
+---
+
+<WidgetWrapper id={id} containerClass={`max-w-7xl intent-router-section ${classes?.container ?? ''}`}>
+  <div class="text-center max-w-3xl mx-auto mb-10 md:mb-14">
+    <p class="text-sm font-semibold text-muted spec-eyebrow">{data.eyebrow}</p>
+    <h2 class="mt-2 font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl">
+      {data.question}
+    </h2>
+    <p class="mt-4 text-xl text-muted">{data.intro}</p>
+  </div>
+
+  <ul class="grid gap-6 md:grid-cols-3">
+    {
+      data.cards.map((card) => (
+        <li class="router-card">
+          <a
+            href={card.ctaHref}
+            class="router-card-link flex h-full flex-col rounded-lg border border-slate-200 p-6 shadow transition-colors hover:border-primary focus-visible:border-primary dark:border-slate-700"
+            aria-label={`${card.title} — ${card.ctaText}`}
+          >
+            <span class="router-index font-mono text-xs text-primary">{card.index}</span>
+            <h3 class="mt-2 text-xl md:text-[1.3rem] font-bold font-heading dark:text-gray-200">{card.title}</h3>
+            <p class="mt-2 text-sm text-muted dark:text-slate-300">{card.situation}</p>
+            <p class="mt-4 text-sm font-medium text-default dark:text-slate-200">{card.promise}</p>
+
+            <div class="router-outputs mt-5">
+              <p class="text-xs font-semibold uppercase tracking-wide text-muted">What you get</p>
+              <ul class="mt-2 space-y-1.5">
+                {card.outputs.map((output) => (
+                  <li class="flex gap-2 text-sm text-muted dark:text-slate-300">
+                    <span aria-hidden="true" class="text-primary">
+                      ✓
+                    </span>
+                    <span>{output}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <span class="router-cta mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              {card.ctaText}
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</WidgetWrapper>
+
+<style>
+  /* === IntentRouter: three entry cards, one routing question ===
+   * The "What you get" output list is revealed on hover / keyboard focus so
+   * the card surface stays scannable, but it remains in the DOM and in the
+   * accessibility tree for assistive technology and crawlers.
+   */
+  .router-card {
+    display: flex;
+  }
+
+  .router-card-link:focus-visible {
+    outline: 2px solid var(--aw-color-accent);
+    outline-offset: 2px;
+  }
+
+  .router-outputs {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      max-height 0.25s ease,
+      opacity 0.2s ease;
+  }
+
+  .router-card-link:hover .router-outputs,
+  .router-card-link:focus-visible .router-outputs,
+  .router-card-link:focus-within .router-outputs {
+    max-height: 22rem;
+    opacity: 1;
+  }
+
+  /* Touch devices have no hover state — keep the deliverables visible. */
+  @media (hover: none) {
+    .router-outputs {
+      max-height: none;
+      opacity: 1;
+    }
+  }
+</style>

@@ -20,3 +20,5 @@ binding = "ASSETS"
 binding = "DB"
 database_name = "inquiry-db"
 database_id = "52db485c-8c75-4074-917b-2c9c137538de"
+# SQL migrations live in ./migrations (wrangler d1 migrations apply <db> --remote)
+migrations_dir = "migrations"

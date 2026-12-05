@@ -2,6 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 
 import Hero from '~/components/widgets/Hero.astro';
+import IntentRouter from '~/components/widgets/IntentRouter.astro';
 import Note from '~/components/widgets/Note.astro';
 import Features from '~/components/widgets/Features.astro';
 import Steps from '~/components/widgets/Steps.astro';
@@ -26,10 +27,13 @@ const heroImage = { src: "/homepage/precision-industrial-blade-manufacturing.web
     subtitle="Looking for a supplier who can quote on your drawing within one business day? Industrial cutting tools for printing, packaging, paper, food, plastics recycling and metalworking lines. Manufactured to your specification from D2, SKD11, M2 HSS and tungsten carbide."
     actions={[
       { variant: 'primary', text: 'Request a Quote', href: '/contact', icon: 'tabler:clipboard-text' },
-      { text: 'Browse Products', href: '/products' },
+      { text: 'Send a Worn Blade for Reverse Engineering', href: '/contact?intent=reverse-engineering' },
     ]}
     image={heroImage}
   />
+
+  <!-- Dual-Intent Router — module 01: one routing question, three entries -->
+  <IntentRouter id="intent-router" />
 
   <Note>
     <Fragment slot="title">Quality management audited across our manufacturing network. Last reviewed 2026.</Fragment>

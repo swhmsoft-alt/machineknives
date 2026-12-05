@@ -3,6 +3,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Contact from '~/components/widgets/Contact.astro';
 import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
+import { INTENT_LABELS, INTENT_VALUES } from '~/data/_home-router';
 
 const metadata = {
   title: 'Contact Custom Machine Knives',
@@ -11,6 +12,12 @@ const metadata = {
 };
 
 const heroImage = { src: "/images/contact/engineering-team-drawing.webp", alt: "Custom Machine Knives engineering team reviewing a customer drawing" };
+
+// The RFQ route (custom / reverse-engineering / replacement / unknown) is
+// carried in a hidden field. The static build cannot read the query string,
+// so the value is refined client-side by the script at the bottom of this
+// page. `unknown` is the safe default for a direct visit.
+const intentField = { name: 'intent', id: 'intent', value: 'unknown' };
 ---
 
 <Layout metadata={metadata}>
@@ -24,10 +31,20 @@ const heroImage = { src: "/images/contact/engineering-team-drawing.webp", alt: "
     image={heroImage}
   />
 
+  <!-- RFQ route indicator — filled in by the script below from ?intent= -->
+  <div class="max-w-xl mx-auto mb-4">
+    <p
+      id="inquiry-intent-note"
+      class="hidden rounded-lg border border-slate-200 px-4 py-3 text-sm text-muted shadow dark:border-slate-700"
+    >
+    </p>
+  </div>
+
   <Contact
     id="rfq"
     title="Tell us about your cutting application"
     subtitle="Required fields are marked. We never share your details with third parties."
+    hiddenInputs={[intentField]}
     inputs={[
       {
         type: 'text',
@@ -100,6 +117,26 @@ const heroImage = { src: "/images/contact/engineering-team-drawing.webp", alt: "
       >.
     </p>
   </div>
+
+  <script define:vars={{ validIntents: INTENT_VALUES, intentLabels: INTENT_LABELS }}>
+    // Resolve the RFQ route from the query string and pre-fill the hidden
+    // `intent` field. The value set here is what the Worker stores, so the
+    // intent mix of inbound inquiries can be measured (docs/01 §11).
+    (() => {
+      const field = document.getElementById('intent');
+      const note = document.getElementById('inquiry-intent-note');
+      if (!field) return;
+
+      const requested = new URLSearchParams(window.location.search).get('intent');
+      const intent = requested && validIntents.includes(requested) ? requested : 'unknown';
+      field.value = intent;
+
+      if (note) {
+        note.textContent = intentLabels[intent] || intentLabels.unknown;
+        note.classList.remove('hidden');
+      }
+    })();
+  </script>
 
   <!-- Precision-engineering CTA closer -->
   <PrecisionCta

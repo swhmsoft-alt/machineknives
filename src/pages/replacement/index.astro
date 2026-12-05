@@ -1,0 +1,282 @@
+---
+// /replacement/ — the Replacement total entry (see docs/01, section 7.1).
+//
+// This is the landing page of the homepage Router's third card. It is a
+// fast-track engineering quote entry point, NOT a stock catalogue: no fixed
+// lead time, no "in stock" claims, no authorisation claims.
+//
+// All copy lives in ~/data/_replacement-cluster.ts (data → view separation).
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
+import {
+  ALLOWED_DEVIATIONS,
+  COMPATIBILITY_EVIDENCE,
+  FIRST_ARTICLE_STEPS,
+  LIABILITY_BOUNDARY,
+  REPLACEMENT_ANSWER,
+  REPLACEMENT_CTA,
+  REPLACEMENT_FAQS,
+} from '~/data/_replacement-cluster';
+
+const metadata = {
+  title: 'Replacement Blades for Industrial Machines | Custom Machine Knives',
+  description:
+    'Aftermarket replacement machine blades built to your drawing, OEM part number with revision, or physical sample. First-article approval, EN 10204 3.1 traceability and CMM inspection.',
+};
+
+const heroImage = {
+  src: '/images/contact/engineering-team-drawing.webp',
+  alt: 'Engineering team comparing a failed replacement blade against a customer drawing',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- 1. HERO + ANSWER BOX -->
+  <Hero
+    tagline="Replacement Blades"
+    title="Replacement Blades, Built to Your Evidence"
+    subtitle="A fast-track engineering quote for the blade you need to replace — not a catalogue lookup. We manufacture to your approved drawing, your part number with its revision level, or a measured physical sample, and confirm the specification with you before anything is cut."
+    actions={[
+      { variant: 'primary', text: REPLACEMENT_CTA.primary.text, href: REPLACEMENT_CTA.primary.href },
+      { text: REPLACEMENT_CTA.secondary.text, href: REPLACEMENT_CTA.secondary.href },
+    ]}
+    image={heroImage}
+  />
+
+  <!-- 2. ANSWER BOX — the compatibility conclusion, stated up front -->
+  <section id="compatibility" class="not-prose">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <p class="text-base text-secondary font-bold tracking-wide uppercase">Compatibility</p>
+      <h2 class="mt-2 text-3xl md:text-4xl font-bold leading-tighter tracking-tighter font-heading dark:text-gray-200">
+        What we need before we can confirm a fit
+      </h2>
+      <p class="mt-4 text-lg text-muted dark:text-slate-300">{REPLACEMENT_ANSWER}</p>
+    </div>
+  </section>
+
+  <!-- 3. THREE EVIDENCE OPTIONS -->
+  <section id="evidence" class="not-prose">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <p class="text-base text-secondary font-bold tracking-wide uppercase">Three routes to a confirmed fit</p>
+        <h2
+          class="mt-2 text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading dark:text-gray-200"
+        >
+          Drawing, part number with revision, or the part itself
+        </h2>
+        <p class="mt-4 text-lg text-muted dark:text-slate-300">
+          Each route gives us a different starting point — and each has a limit we state up front, so the fit is
+          confirmed rather than assumed.
+        </p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {
+          COMPATIBILITY_EVIDENCE.map((item) => (
+            <article class="rounded-lg p-6 border border-slate-200 dark:border-slate-700 shadow">
+              <div class="text-3xl font-bold font-mono text-primary mb-2">{item.index}</div>
+              <h3 class="text-xl font-bold font-heading dark:text-gray-200 mb-3">{item.title}</h3>
+              <p class="text-sm text-muted dark:text-slate-300 mb-3">
+                <strong class="text-default dark:text-slate-200">You supply:</strong> {item.requirement}
+              </p>
+              <p class="text-sm text-muted dark:text-slate-300 mb-3">
+                <strong class="text-default dark:text-slate-200">We confirm:</strong> {item.confirms}
+              </p>
+              <p class="text-sm text-default dark:text-slate-200">
+                <strong>Limit:</strong> {item.boundary}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ALLOWED DEVIATIONS -->
+  <section id="deviations" class="not-prose">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <p class="text-base text-secondary font-bold tracking-wide uppercase">Allowed deviations</p>
+        <h2
+          class="mt-2 text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading dark:text-gray-200"
+        >
+          How far a replacement may differ from the original part
+        </h2>
+        <p class="mt-4 text-lg text-muted dark:text-slate-300">
+          Deviation is the point of a replacement quote — but each one is bounded by your written approval and stated in
+          the quotation.
+        </p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse min-w-[720px]">
+          <caption class="text-left text-base font-semibold mb-3 text-default dark:text-gray-200">
+            Deviation boundaries — quoted and approved before production
+          </caption>
+          <thead>
+            <tr class="align-bottom">
+              <th scope="col" class="text-left p-3 font-bold border-b-2 border-slate-300 dark:border-slate-600"
+                >Dimension</th
+              >
+              <th scope="col" class="text-left p-3 font-bold border-b-2 border-slate-300 dark:border-slate-600"
+                >Standard</th
+              >
+              <th scope="col" class="text-left p-3 font-bold border-b-2 border-slate-300 dark:border-slate-600"
+                >Boundary</th
+              >
+            </tr>
+          </thead>
+          <tbody>
+            {
+              ALLOWED_DEVIATIONS.map((row) => (
+                <tr>
+                  <th
+                    scope="row"
+                    class="text-left p-3 font-semibold border-b border-slate-200 dark:border-slate-700 align-top"
+                  >
+                    {row.dimension}
+                  </th>
+                  <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">{row.standard}</td>
+                  <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">{row.boundary}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FIRST-ARTICLE CONFIRMATION -->
+  <section id="first-article" class="not-prose">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <p class="text-base text-secondary font-bold tracking-wide uppercase">First-article confirmation</p>
+        <h2
+          class="mt-2 text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading dark:text-gray-200"
+        >
+          One part is approved before a batch is released
+        </h2>
+        <p class="mt-4 text-lg text-muted dark:text-slate-300">
+          The first article is the control point. Nothing runs in quantity until you have signed it off in writing.
+        </p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {
+          FIRST_ARTICLE_STEPS.map((step) => (
+            <article class="rounded-lg p-5 border border-slate-200 dark:border-slate-700 shadow">
+              <div class="text-3xl font-bold font-mono text-primary mb-2">{step.step}</div>
+              <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-2">{step.title}</h3>
+              <p class="text-sm text-muted dark:text-slate-300">{step.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. LIABILITY BOUNDARY -->
+  <section id="responsibility" class="not-prose">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <p class="text-base text-secondary font-bold tracking-wide uppercase">Responsibility</p>
+        <h2
+          class="mt-2 text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading dark:text-gray-200"
+        >
+          What we stand behind, and what we do not
+        </h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="rounded-lg p-6 border border-slate-200 dark:border-slate-700 shadow">
+          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-3">Covered</h3>
+          <ul class="space-y-2 text-sm text-muted dark:text-slate-300">
+            {
+              LIABILITY_BOUNDARY.covered.map((line) => (
+                <li class="flex gap-2">
+                  <span aria-hidden="true" class="text-primary">
+                    ✓
+                  </span>
+                  <span>{line}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+        <article class="rounded-lg p-6 border border-slate-200 dark:border-slate-700 shadow">
+          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-3">Not covered</h3>
+          <ul class="space-y-2 text-sm text-muted dark:text-slate-300">
+            {
+              LIABILITY_BOUNDARY.notCovered.map((line) => (
+                <li class="flex gap-2">
+                  <span aria-hidden="true" class="text-primary">
+                    —
+                  </span>
+                  <span>{line}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+      </div>
+      <p
+        class="mt-6 text-sm text-default dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg p-4 shadow"
+      >
+        {LIABILITY_BOUNDARY.authorisation}
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section id="replacement-faq" class="not-prose">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <p class="text-base text-secondary font-bold tracking-wide uppercase">Replacement FAQ</p>
+        <h2
+          class="mt-2 text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading dark:text-gray-200"
+        >
+          Five questions buyers ask before ordering a replacement
+        </h2>
+      </div>
+      <div class="space-y-3">
+        {
+          REPLACEMENT_FAQS.map((faq) => (
+            <details class="rounded-lg border border-slate-200 p-5 shadow-sm dark:border-slate-700">
+              <summary class="cursor-pointer text-lg font-semibold">{faq.question}</summary>
+              <p class="mt-3 text-sm md:text-base text-muted dark:text-slate-300">{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CTA CLOSER -->
+  <PrecisionCta
+    id="replacement-cta"
+    eyebrow="Fast-Track Replacement Quote"
+    title={`<span class="block text-white">Send the evidence</span><span class="mt-1 block bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 50%, #fbbf24 100%);">you already have.</span>`}
+    subtitle={REPLACEMENT_CTA.description}
+    primaryAction={{ text: REPLACEMENT_CTA.primary.text, href: REPLACEMENT_CTA.primary.href }}
+    secondaryAction={{ text: 'Browse the product catalogue', href: '/products', isMailto: false }}
+    trustItems={[
+      'Engineering response within one business day',
+      'First-article approval before batch release',
+      'EN 10204 3.1 material traceability and CMM report on request',
+      'Build-to-Order — lead time confirmed in the quotation',
+    ]}
+    cardEyebrow="Job #RP-2026"
+    cardCaption="drawing / part no. + revision / physical sample → specification → quote → first article → batch"
+  />
+
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: REPLACEMENT_FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    })}
+  />
+</Layout>

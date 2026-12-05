@@ -2,7 +2,14 @@
 import type { Form as Props } from '~/types';
 import Button from '~/components/ui/Button.astro';
 
-const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } = Astro.props;
+const {
+  inputs,
+  hiddenInputs = [],
+  textarea,
+  disclaimer,
+  button = 'Contact us',
+  description = '',
+} = Astro.props;
 ---
 
 <div
@@ -13,6 +20,11 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
 ></div>
 
 <form id="inquiry-form" method="post" action="/api/inquiry" novalidate>
+  {
+    hiddenInputs.map((hidden) => (
+      <input type="hidden" name={hidden.name} id={hidden.id ?? hidden.name} value={hidden.value} />
+    ))
+  }
   {
     inputs &&
       inputs.map(

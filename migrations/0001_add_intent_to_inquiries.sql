@@ -1,0 +1,12 @@
+-- 0001 — add the RFQ intent column to the inquiries table.
+--
+-- Context: docs/01-网站战略方向.md §9.3 — the hidden `intent` field on the
+-- contact form is additive, so the D1 schema goes from 11 columns to 12.
+--
+-- The column is appended LAST so the existing 11 columns keep their ordinal
+-- positions; `worker/index.ts` lists the columns explicitly in the INSERT and
+-- binds them in the same order, so the two stay in sync.
+--
+-- `intent` holds one of: custom | reverse-engineering | replacement | unknown
+-- (the Worker coerces any other value to `unknown` before writing).
+ALTER TABLE inquiries ADD COLUMN intent TEXT DEFAULT 'unknown';
