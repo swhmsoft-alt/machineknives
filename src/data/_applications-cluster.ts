@@ -695,12 +695,12 @@ export const APPLICATION_SOLUTIONS: ReadonlyArray<ApplicationSolution> = [
     ],
     related: [
       {
-        text: 'D2 vs DC53 vs M2 — Chipping and Wear Countermeasures',
+        text: 'D2 vs DC53 vs M2: Which Steel Fits Your Material?',
         href: '/custom/materials-metallurgy/d2-vs-dc53-vs-m2/',
         description: 'The full head-to-head on the three grades, with the failure-mode selection matrix.',
       },
       {
-        text: 'OEM Replacement Blades — 1:1 Drop-In Replacements',
+        text: 'Drop-In Replacement Blades for Discontinued Parts',
         href: '/custom/reverse-engineering/oem-replacement-knives/',
         description: 'How a discontinued or overpriced OEM rotor knife is measured, reconstructed and replaced.',
       },
@@ -948,7 +948,7 @@ export const APPLICATION_SOLUTIONS: ReadonlyArray<ApplicationSolution> = [
         description: 'The wider sector scope: sheeting, rewinding, score blades and cut-to-length geometries.',
       },
       {
-        text: 'OEM Replacement Blades — 1:1 Drop-In Replacements',
+        text: 'Drop-In Replacement Blades for Discontinued Parts',
         href: '/custom/reverse-engineering/oem-replacement-knives/',
         description: 'How a discontinued or overpriced OEM slitter is measured, reconstructed and replaced.',
       },
@@ -1183,12 +1183,12 @@ export const APPLICATION_SOLUTIONS: ReadonlyArray<ApplicationSolution> = [
         description: 'The wider sector scope: grammage range, line speeds, service intervals and coating options.',
       },
       {
-        text: 'Worn Sample Measurement & Tolerance Restoration',
+        text: 'How to Measure a Worn Blade and Recover Its Drawing',
         href: '/custom/reverse-engineering/worn-sample-measurement/',
         description: 'The instrument-level detail behind reconstructing a worn bed knife from a sample.',
       },
       {
-        text: 'D2 vs DC53 vs M2 — Chipping and Wear Countermeasures',
+        text: 'D2 vs DC53 vs M2: Which Steel Fits Your Material?',
         href: '/custom/materials-metallurgy/d2-vs-dc53-vs-m2/',
         description: 'When the grade does need to change — the selection matrix behind the material decision.',
       },
@@ -1420,12 +1420,12 @@ export const APPLICATION_SOLUTIONS: ReadonlyArray<ApplicationSolution> = [
           'The wider sector scope: CIP regime, hygienic design rules, traceability and edge geometry options.',
       },
       {
-        text: 'Serrated, Perforating & Heat-Seal Tooth Geometry',
+        text: 'Serrated and Perforated Teeth: Pitch, Depth and Profile Control',
         href: '/custom/blade-geometries/serrated-toothed-knives/',
         description: 'The tooth-profile work behind pitch, gullet radius and row alignment.',
       },
       {
-        text: 'Prototype to Production — 1 to 5 Pieces and Batch Ramp-Up',
+        text: 'From One Prototype to a Production Batch: What Changes and What Doesn’t',
         href: '/custom/print-to-part/prototype-to-production/',
         description: 'How a trial blade becomes a production batch without changing the route.',
       },
@@ -1652,13 +1652,13 @@ export const APPLICATION_SOLUTIONS: ReadonlyArray<ApplicationSolution> = [
         description: 'The wider sector scope: machine types, plate envelope, edge geometry and regrind policy.',
       },
       {
-        text: 'D2 vs DC53 vs M2 — Chipping and Wear Countermeasures',
+        text: 'D2 vs DC53 vs M2: Which Steel Fits Your Material?',
         href: '/custom/materials-metallurgy/d2-vs-dc53-vs-m2/',
         description:
           'When the grade does need to change, and what the recovered composition and hardness mean for the next order.',
       },
       {
-        text: 'OEM Replacement Blades — 1:1 Drop-In Replacements',
+        text: 'Drop-In Replacement Blades for Discontinued Parts',
         href: '/custom/reverse-engineering/oem-replacement-knives/',
         description: 'How a discontinued or overpriced OEM shear blade is measured, reconstructed and replaced.',
       },
@@ -1894,12 +1894,12 @@ export const APPLICATION_SOLUTIONS: ReadonlyArray<ApplicationSolution> = [
         description: 'The wider sector scope: line applications, score geometry, run-out control and regrind policy.',
       },
       {
-        text: 'Mirror Finish, Zero Burr — Ra 0.1 Grind & Runout Control',
+        text: 'Zero-Burr Slitting: Flatness, Parallelism and Runout',
         href: '/custom/precision-coatings/mirror-finish-burr-free/',
         description: 'Why flatness and runout are functional dimensions and not cosmetic ones.',
       },
       {
-        text: 'Serrated, Perforating & Heat-Seal Tooth Geometry',
+        text: 'Serrated and Perforated Teeth: Pitch, Depth and Profile Control',
         href: '/custom/blade-geometries/serrated-toothed-knives/',
         description: 'The tooth-profile work behind perforation rule patterns and quad-cutter row alignment.',
       },

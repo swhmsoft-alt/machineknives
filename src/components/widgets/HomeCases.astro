@@ -1,0 +1,112 @@
+---
+/**
+ * HomeCases — the M9 case grid on the homepage.
+ *
+ * Each card carries the six fields that make a case checkable against the
+ * buyer's own line: application, blade type, material, process route,
+ * inspection evidence and measured outcome — plus one link into the matching
+ * application page. Data comes from `HOME_CASES` in `~/data/_home-page`.
+ *
+ * Layout: 2 columns on desktop, 1 on mobile. Cards are bordered spec panels
+ * (no custom background) so the grid reads like an engineering table.
+ */
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import Image from '~/components/common/Image.astro';
+import type { HomeCase } from '~/data/_home-page';
+
+interface Props {
+  id?: string;
+  title: string;
+  intro?: string;
+  items: ReadonlyArray<HomeCase>;
+  callToAction?: { text: string; href: string };
+}
+
+const { id, title, intro, items, callToAction } = Astro.props;
+---
+
+<WidgetWrapper id={id} containerClass="max-w-7xl mx-auto">
+  <Headline
+    title={title}
+    subtitle={intro}
+    classes={{
+      container: 'max-w-3xl mx-auto sm:text-center',
+      title: 'text-4xl md:text-5xl font-bold tracking-tighter mb-4 font-heading',
+      subtitle: 'max-w-3xl mx-auto sm:text-center text-xl text-muted dark:text-slate-400',
+    }}
+  />
+
+  {
+    items.length > 0 && (
+      <div class="grid gap-6 md:grid-cols-2 md:gap-8">
+        {items.map((item) => (
+          <article class="intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade overflow-hidden rounded-lg border border-slate-200 shadow-sm dark:border-slate-700">
+            <div class="relative">
+              <Image
+                src={item.image.src}
+                alt={item.image.alt}
+                width={640}
+                height={360}
+                widths={[400, 640, 900]}
+                sizes="(max-width: 768px) 100vw, 560px"
+                layout="cover"
+                format="webp"
+                class="h-56 w-full object-cover md:h-64"
+              />
+            </div>
+
+            <div class="p-5 md:p-6">
+              <p class="font-mono text-xs uppercase tracking-[0.18em] text-primary">{item.application}</p>
+              <h3 class="mt-2 font-heading text-xl font-bold leading-snug text-default md:text-2xl">{item.title}</h3>
+
+              <dl class="mt-4 space-y-3 text-sm">
+                <div>
+                  <dt class="font-semibold text-slate-900 dark:text-white">Blade type</dt>
+                  <dd class="mt-0.5 text-muted dark:text-slate-400">{item.bladeType}</dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-slate-900 dark:text-white">Material</dt>
+                  <dd class="mt-0.5 text-muted dark:text-slate-400">{item.material}</dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-slate-900 dark:text-white">Process route</dt>
+                  <dd class="mt-0.5 text-muted dark:text-slate-400">{item.process}</dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-slate-900 dark:text-white">Inspection record</dt>
+                  <dd class="mt-0.5 text-muted dark:text-slate-400">{item.inspection}</dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-slate-900 dark:text-white">Outcome</dt>
+                  <dd class="mt-0.5 text-muted dark:text-slate-400">{item.outcome}</dd>
+                </div>
+              </dl>
+
+              <a
+                href={item.cta.href}
+                class="mt-5 inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
+              >
+                {item.cta.label}
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    callToAction && (
+      <div class="mt-10 text-center">
+        <a
+          href={callToAction.href}
+          class="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:opacity-90"
+        >
+          {callToAction.text}
+        </a>
+      </div>
+    )
+  }
+</WidgetWrapper>

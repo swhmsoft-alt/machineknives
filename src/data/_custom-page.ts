@@ -16,7 +16,7 @@
 
 import { topicHref } from '~/data/topics';
 
-export const CUSTOM_PAGE_LAST_REVIEWED = '2026-12-02';
+export const CUSTOM_PAGE_LAST_REVIEWED = '2026-12-06';
 
 /** Canonical URL of this page. */
 export const CUSTOM_PAGE_URL = '/custom/';
@@ -27,6 +27,13 @@ export const LEGACY_CUSTOM_CATEGORY_URL = '/products/custom/';
 /** Published date — the page went live with the custom-blade relaunch. */
 export const CUSTOM_PAGE_PUBLISHED = '2026-12-02';
 
+/**
+ * Enquiry context pre-written into the Hub RFQ form's free-text `requirements`
+ * field, so the sales engineer sees which guide the buyer came from. It is not
+ * a new form field — the site-wide inquiry form is unchanged.
+ */
+export const CUSTOM_HUB_RFQ_INTEREST = 'Custom Blade Guide';
+
 export interface HeroSpec {
   label: string;
   value: string;
@@ -35,16 +42,16 @@ export interface HeroSpec {
 /** Three hard engineering constraints stated directly under the H1. */
 export const HERO_SPECS: ReadonlyArray<HeroSpec> = [
   {
-    label: 'Tolerance Control',
-    value: '± 0.01 mm OD / length, ≤ 0.005 mm flatness & runout',
+    label: 'What to Send',
+    value: 'Drawing, CAD file or a worn sample — plus the material you cut and the failure you see',
   },
   {
-    label: 'Engineering Turnaround',
-    value: 'DFM review and material recommendation within 1 business day',
+    label: 'What You Get Back',
+    value: 'A written DFM note, a material recommendation and a documented quotation',
   },
   {
-    label: 'Traceability',
-    value: 'CMM inspection report and EN 10204 3.1 MTC per batch',
+    label: 'How It Is Verified',
+    value: 'CMM dimensional report and EN 10204 3.1 mill certificate per batch',
   },
 ];
 
@@ -57,10 +64,10 @@ export interface HeroAction {
 
 export const HERO_ACTIONS: ReadonlyArray<HeroAction> = [
   {
-    text: 'Submit Drawing or Sample',
-    href: '#rfq-workbench',
+    text: 'Start With Your Situation',
+    href: '#starting-paths',
     variant: 'primary',
-    icon: 'tabler:clipboard-text',
+    icon: 'tabler:route',
   },
   {
     text: 'Explore Failure-to-Solution Matrix',
@@ -70,12 +77,12 @@ export const HERO_ACTIONS: ReadonlyArray<HeroAction> = [
   },
 ];
 
-export const HERO_TAGLINE = 'Custom Manufacturing';
+export const HERO_TAGLINE = 'Customization Guide';
 
-export const HERO_TITLE = 'Custom Industrial Blades & Machine Knives';
+export const HERO_TITLE = 'How to Specify a Custom Machine Knife: A Practical Guide for Buyers and Engineers';
 
 export const HERO_SUBTITLE =
-  'Engineered to OEM specifications, or reverse-engineered from worn samples. We solve premature edge chipping, galling and tolerance drift across high-speed converting, packaging and recycling lines.';
+  'Five chapters on how custom blades are specified: reverse-engineering a worn sample, preparing a drawing, choosing steel and heat treatment, grinding and coatings, and non-standard geometry — plus what to check before you send anything.';
 
 export const HERO_IMAGE = {
   src: '/images/products/custom-blades.webp',
@@ -98,14 +105,13 @@ export interface Pathway {
   cta?: { text: string; href: string };
 }
 
-/** Module 2 — the two ways a buyer can start a custom build. */
+/** Module 2 — the three situations a buyer can start from. */
 export const PATHWAYS: ReadonlyArray<Pathway> = [
   {
-    code: 'Path A',
-    title: 'Print-to-Part (2D/3D CAD & OEM Spec)',
+    code: 'Situation A',
+    title: 'You Have a Drawing or CAD File',
     icon: 'tabler:vector-triangle',
-    appliesTo:
-      'Replacing overpriced OEM knives, scaling new equipment builds, or upgrading an existing specification.',
+    appliesTo: 'The part is specified and you need it made, re-made more cheaply, or upgraded to a better steel.',
     inputs: [
       'STEP, IGES, DWG, DXF or PDF drawings',
       'Target substrate and cutting media',
@@ -125,11 +131,11 @@ export const PATHWAYS: ReadonlyArray<Pathway> = [
     ],
   },
   {
-    code: 'Path B',
-    title: 'Reverse-Engineering from Worn Sample',
+    code: 'Situation B',
+    title: 'You Have a Worn or Failed Sample',
     icon: 'tabler:scan',
     appliesTo:
-      'Legacy machinery without blueprints, discontinued OEM parts, or blades that keep failing prematurely.',
+      'The drawing is lost, the part is discontinued, or the current blade keeps failing before you expected it to.',
     inputs: [
       '1–2 worn or fractured sample blades',
       'Machine model and cutting conditions',
@@ -139,12 +145,35 @@ export const PATHWAYS: ReadonlyArray<Pathway> = [
       {
         title: 'CMM & Optical Metrology',
         description:
-          'Zeiss coordinate metrology and an optical projector restore the micron-level profile and the bevel angle of the original edge.',
+          'Coordinate metrology and an optical projector restore the micron-level profile and the bevel angle of the original edge.',
       },
       {
         title: 'Metallurgical Analysis',
         description:
           'Spectrometry identifies the original chemical composition and a Rockwell tester (HRC) reads the as-received heat treatment, before a formal 2D drawing is issued.',
+      },
+    ],
+  },
+  {
+    code: 'Situation C',
+    title: 'You Only Have the Machine and the Problem',
+    icon: 'tabler:help-circle',
+    appliesTo: 'You know the blade is failing but not why, and no drawing or sample exists yet.',
+    inputs: [
+      'Machine model and cutting media',
+      'What the failure looks like: chipping, wear, burring, build-up',
+      'Line speed, shift pattern and downtime cost',
+    ],
+    deliverables: [
+      {
+        title: 'Failure-Mode Diagnosis',
+        description:
+          'Maps the symptom to the mechanism — edge toughness, abrasive wear, friction build-up or flatness — so the right dimension is specified first.',
+      },
+      {
+        title: 'Specification Skeleton',
+        description:
+          'A starting specification of geometry, material and tolerance, with the open questions listed, so the first enquiry is complete.',
       },
     ],
   },
@@ -171,7 +200,7 @@ export const FAILURE_MATRIX: ReadonlyArray<FailureRow> = [
       'Base-material toughness is too low, or residual austenite left by heat treatment creates internal stress at the edge.',
     solution:
       'Move off brittle high-carbon steels onto a tough matrix (DC53 or ASP-23 PM HSS) with vacuum quench plus -196 °C cryogenic treatment.',
-    specs: 'Hardness HRC 58–61 (± 1)',
+    specs: 'Hardness HRC 58–61 (± 1), as specified on the approved drawing',
     links: [
       { label: 'Material comparison', href: topicHref('material-comparison') },
       { label: 'Material grade converter', href: topicHref('material-grade-converter') },
@@ -181,9 +210,8 @@ export const FAILURE_MATRIX: ReadonlyArray<FailureRow> = [
     failure: 'Abrasive wear in glass-filled film and tape',
     rootCause:
       'Glass fibre, calcium carbonate filler or metal foil abrades the cutting edge far faster than the substrate alone would.',
-    solution:
-      'Upgrade to M2 / M42 high-speed steel or sub-micron tungsten carbide, coated with TiAlN or DLC.',
-    specs: 'Hardness HRC 62–65 / HRA 90',
+    solution: 'Upgrade to M2 / M42 high-speed steel or sub-micron tungsten carbide, coated with TiAlN or DLC.',
+    specs: 'Hardness HRC 62–65 / HRA 90, as specified on the approved drawing',
     links: [
       { label: 'Materials encyclopedia', href: topicHref('materials-encyclopedia') },
       { label: 'Coating comparison', href: topicHref('coatings-comparison') },
@@ -195,7 +223,7 @@ export const FAILURE_MATRIX: ReadonlyArray<FailureRow> = [
       'Friction heat at high slitting speed lets packaging film or adhesive build up and weld itself onto the blade face.',
     solution:
       'Mirror-grind the face to Ra ≤ 0.1 µm and apply PTFE or low-friction DLC coatings, with single- or double-bevel geometry tuned to the material.',
-    specs: 'Friction coefficient reduced by more than 60%',
+    specs: 'Surface finish and coating specified on the approved drawing',
     links: [{ label: 'Coating comparison', href: topicHref('coatings-comparison') }],
   },
   {
@@ -203,7 +231,7 @@ export const FAILURE_MATRIX: ReadonlyArray<FailureRow> = [
     rootCause:
       'Flatness and parallelism of the blade body are insufficient, or the body grows thermally at running speed.',
     solution:
-      'Constant-temperature double-sided grinding, flatness and parallelism locked to ≤ 0.005 mm, with thermal-expansion allowance built into the drawing.',
+      'Constant-temperature double-sided grinding, flatness and parallelism locked to ≤ 0.005 mm as specified on the approved drawing, with thermal-expansion allowance built into it.',
     specs: '100% CMM flatness inspection',
     links: [{ label: 'Troubleshooting guides', href: topicHref('troubleshooting') }],
   },
@@ -217,13 +245,24 @@ export interface ApplicationCase {
   result: string;
 }
 
-/** Module 4 — application proof, one card per industry line. */
+/**
+ * Module 4 — application proof.
+ *
+ * WITHDRAWN 2026-12-06: the three case records below carried quantified outcome
+ * claims (run-time extensions, change-frequency reductions) that are not yet
+ * substantiated (`docs/03` C 章 §5.3 判定「待核证」). The module was removed from
+ * the Hub page rather than reworded, per `docs/07` §4.1 item 6 and §5 item 11.
+ *
+ * The records are retained here on purpose so they can be verified and, if
+ * substantiated, reinstated later — either on the Hub page or on the homepage
+ * M9 module. Until then they must NOT be rendered: no paraphrase, no
+ * "typically", no "up to".
+ */
 export const APPLICATION_CASES: ReadonlyArray<ApplicationCase> = [
   {
     industry: 'Plastics Recycling',
     href: '/industries/plastics-recycling/',
-    pain:
-      '30% glass-fibre reinforced nylon granulation: OEM D2 blades chipped out every 16 hours and stopped the line.',
+    pain: '30% glass-fibre reinforced nylon granulation: OEM D2 blades chipped out every 16 hours and stopped the line.',
     solution:
       'Reverse-engineered from the worn sample, re-specified to DC53 with cryogenic treatment and a reinforced micro-hone edge.',
     result: 'Continuous run time extended to 42 hours (+160%).',
@@ -231,17 +270,14 @@ export const APPLICATION_CASES: ReadonlyArray<ApplicationCase> = [
   {
     industry: 'Printing & Packaging',
     href: '/industries/printing-packaging/',
-    pain:
-      'Composite film left thread-like drag and stuck to the blade during high-speed heat-seal cutting.',
-    solution:
-      'Food-grade 440C stainless with a ground tooth profile and a food-contact PTFE anti-stick coating.',
+    pain: 'Composite film left thread-like drag and stuck to the blade during high-speed heat-seal cutting.',
+    solution: 'Food-grade 440C stainless with a ground tooth profile and a food-contact PTFE anti-stick coating.',
     result: 'Clean cut with no drag; blade change and cleaning frequency down 70%.',
   },
   {
     industry: 'Converting & Metalworking',
     href: '/industries/converting/',
-    pain:
-      'Micron-scale burrs on the slitting edge put battery electrodes at risk of short circuit.',
+    pain: 'Micron-scale burrs on the slitting edge put battery electrodes at risk of short circuit.',
     solution:
       'Fine-grain tungsten carbide with axial runout held to ≤ 0.003 mm and a mirror finish on the cutting edge.',
     result: 'Burr-free slitting achieved in production.',
@@ -253,7 +289,15 @@ export interface DeliveryStep {
   description: string;
 }
 
-/** Module 5a — the four-step delivery and quality gate. */
+/**
+ * Module 5a — the four-step delivery and quality gate.
+ *
+ * WITHDRAWN 2026-12-06: the step titles carried a committed five-week dispatch
+ * schedule, which is a hard lead-time claim the guide layer must not make
+ * (`docs/07` §5 item 6). The module was removed from the Hub page rather than
+ * reworded. The sequence itself is still accurate and is described in prose in
+ * the FAQ and RFQ sections.
+ */
 export const DELIVERY_STEPS: ReadonlyArray<DeliveryStep> = [
   {
     title: 'Step 01 · Day 1',
@@ -262,18 +306,59 @@ export const DELIVERY_STEPS: ReadonlyArray<DeliveryStep> = [
   },
   {
     title: 'Step 02 · Days 2–3',
-    description:
-      'A formal 2D approval drawing is issued. Production starts only after your engineer signs it off.',
+    description: 'A formal 2D approval drawing is issued. Production starts only after your engineer signs it off.',
   },
   {
     title: 'Step 03 · Weeks 2–4',
-    description:
-      'CNC profiling, vacuum heat treatment, cryogenic treatment and high-precision CNC grinding.',
+    description: 'CNC profiling, vacuum heat treatment, cryogenic treatment and high-precision CNC grinding.',
   },
   {
     title: 'Step 04 · Week 5',
     description:
       'Dispatch with the CMM inspection report and the EN 10204 3.1 mill certificate, vacuum-packed and shipped worldwide.',
+  },
+];
+
+export interface BeforeYouSendItem {
+  title: string;
+  description: string;
+}
+
+/**
+ * Module 4b (new, 2026-12-06) — the six things a buyer has to settle before a
+ * drawing or a sample goes out. Replaces the withdrawn Stats / delivery-chain
+ * modules on the Hub page and gives the reader a concrete first action.
+ */
+export const BEFORE_YOU_SEND: ReadonlyArray<BeforeYouSendItem> = [
+  {
+    title: 'The dimensions that matter',
+    description:
+      'Which measurements are functional — thickness, flatness, parallelism, runout — and which are only cosmetic. Over-specified tolerances raise the price without changing the cut.',
+  },
+  {
+    title: 'The material being cut',
+    description:
+      'The substrate and any filler, fibre or metal content in it. A glass-filled plastic and a plain film do not ask the same edge of the same steel.',
+  },
+  {
+    title: 'Line speed and shift pattern',
+    description:
+      'Cutting speed, feeds and whether the line runs one shift or three. Heat generated at speed changes the failure mode even when the material does not.',
+  },
+  {
+    title: 'The failure you are actually seeing',
+    description:
+      'Chipping, wear, burring, galling or build-up. Each points at a different dimension or material, and this is the single most useful thing to put in an enquiry.',
+  },
+  {
+    title: 'The batch size',
+    description:
+      'One piece, a handful of spares, or a quarterly quantity. Tooling, setup and inspection effort all scale with it, and so does the unit price.',
+  },
+  {
+    title: 'The existing part number and drawing',
+    description:
+      'Even a superseded drawing or an old part number tells the supplier what the part was meant to be, and rules out a wrong reading of the geometry.',
   },
 ];
 
@@ -307,7 +392,7 @@ export const QUALITY_GATES: ReadonlyArray<QualityGateItem> = [
   {
     title: 'Approved drawing on file',
     description:
-      'The signed 2D drawing, heat-treatment parameters and grind programme are archived for ten years under ISO 9001.',
+      'The signed 2D drawing, heat-treatment parameters and grind programme are archived against the approved manufacturing definition, so a repeat batch can be compared against the first one.',
   },
 ];
 

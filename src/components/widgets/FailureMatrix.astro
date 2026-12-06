@@ -20,7 +20,7 @@ interface Props {
 const {
   id = 'failure-matrix',
   title = 'Failure-to-Solution Matrix',
-  subtitle = 'Every custom enquiry starts with the same question: what is actually failing, and why? These are the four failure modes we are asked to solve most often — with the root cause we confirm and the countermeasure we build in.',
+  subtitle = 'Every custom enquiry starts with the same question: what is actually failing, and why? These are the four failure modes that come up most often — with the root cause behind each one and the specification that answers it.',
   tagline = 'Diagnosis',
 } = Astro.props;
 ---
@@ -37,7 +37,7 @@ const {
   <div class="overflow-x-auto rounded-lg border border-slate-200 shadow-sm dark:border-slate-700">
     <table class="w-full text-left text-sm md:text-base">
       <caption class="sr-only">
-        Common blade failure modes, their engineering root cause, the countermeasure we build in, and the resulting
+        Common blade failure modes, their engineering root cause, the specification that answers them, and the resulting
         parameter targets.
       </caption>
       <thead class="bg-slate-50 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
@@ -63,10 +63,7 @@ const {
                 <ul class="flex flex-col gap-1">
                   {row.links.map((link: FailureLink) => (
                     <li>
-                      <a
-                        href={link.href}
-                        class="inline-flex items-center gap-1 text-primary hover:underline"
-                      >
+                      <a href={link.href} class="inline-flex items-center gap-1 text-primary hover:underline">
                         <Icon name="tabler:arrow-narrow-right" class="h-4 w-4" aria-hidden="true" />
                         {link.label}
                       </a>

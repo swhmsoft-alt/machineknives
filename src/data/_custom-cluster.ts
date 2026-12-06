@@ -38,6 +38,12 @@ export interface ClusterTable {
   caption: string;
   headers: ReadonlyArray<string>;
   rows: ReadonlyArray<ReadonlyArray<string>>;
+  /**
+   * Optional note rendered under the table. Used to qualify the figures in it —
+   * the tolerance and surface-finish values are typical engineering references,
+   * not a commitment; the binding figures are those on the approved drawing.
+   */
+  note?: string;
 }
 
 /** A short prose block — used for mechanism explanations. */
@@ -78,7 +84,12 @@ export interface CustomLeaf {
   faqs: ReadonlyArray<ClusterFaq>;
   /** Sibling pages (knowledge-graph in-links). */
   related: ReadonlyArray<ClusterLink>;
-  /** Pre-filled context tag injected into the RFQ form on this page. */
+  /**
+   * Context tag for the enquiry. Since 2026-12-06 the leaf pages no longer
+   * render their own RFQ form — they carry a single CTA to /contact/?intent=custom
+   * — so this field is no longer injected into a form on this page. It is
+   * retained because it still describes the subject of the page.
+   */
   interest: string;
 }
 
@@ -95,21 +106,31 @@ export interface CustomSubtopic {
   /** Slugs (from CUSTOM_LEAVES) of the second-level pages under this topic. */
   leafSlugs: ReadonlyArray<string>;
   faqs: ReadonlyArray<ClusterFaq>;
+  /** Context tag — see the note on CustomLeaf.interest. */
   interest: string;
 }
 
 // ─── Hub ─────────────────────────────────────────────────────────────────────
 
 export const CUSTOM_HUB = {
-  title: 'Custom Industrial Blades & Machine Knives',
-  metaTitle: 'Custom Industrial Blades & Machine Knives | Made to Drawing',
+  title: 'How to Specify a Custom Machine Knife: A Practical Guide for Buyers and Engineers',
+  metaTitle: 'Custom Blade Guide | How to Specify, Source and Verify Custom Blades',
   metaDescription:
-    'Custom machine knives manufactured from your drawing, CAD file or worn sample. Reverse-engineering, DFM audit, ± 0.01 mm tolerance, CMM report and EN 10204 3.1 mill certificate. Quotation within one business day.',
-  eyebrow: 'Custom Manufacturing',
+    'How to specify a custom machine knife: what information to send, which dimensions are functional, how materials and heat treatment are chosen, and what a supplier should return with the quotation.',
+  eyebrow: 'Customization Guide',
   specs: [
-    { label: 'Tolerance Control', value: '± 0.01 mm OD / length, ≤ 0.005 mm flatness & runout' },
-    { label: 'Engineering Turnaround', value: 'DFM review and material recommendation within 1 business day' },
-    { label: 'Traceability', value: 'CMM inspection report and EN 10204 3.1 MTC per batch' },
+    {
+      label: 'What to Send',
+      value: 'Drawing, CAD file or a worn sample — plus the material you cut and the failure you see',
+    },
+    {
+      label: 'What You Get Back',
+      value: 'A written DFM note, a material recommendation and a documented quotation',
+    },
+    {
+      label: 'How It Is Verified',
+      value: 'CMM dimensional report and EN 10204 3.1 mill certificate per batch',
+    },
   ],
 } as const;
 
@@ -118,14 +139,14 @@ export const CUSTOM_HUB = {
 export const CUSTOM_SUBTOPICS: ReadonlyArray<CustomSubtopic> = [
   {
     slug: 'reverse-engineering',
-    title: 'Reverse Engineering from Worn Samples',
-    metaTitle: 'Reverse Engineering Custom Blades | Measurement & OEM Reconstruction',
+    title: 'Reverse Engineering a Worn Blade: How to Rebuild It from a Sample',
+    metaTitle: 'Reverse Engineering Blades Guide | Reconstruct from a Worn Sample',
     metaDescription:
-      'Reverse-engineer a worn, broken or discontinued industrial blade: CMM and optical measurement of the edge profile, spectrometry of the original composition, hardness reading, then a signed 2D drawing.',
-    eyebrow: 'Sub-topic 01 — Reverse Engineering',
-    lead: 'No drawing, no part number, no manual. A worn or broken blade is enough to rebuild it to ± 0.005 mm and a signed approval drawing.',
+      'What a worn sample can and cannot tell you about an industrial blade: CMM and optical measurement of the edge profile, spectrometry of the original composition, hardness reading, and how a signed 2D drawing is reconstructed from it.',
+    eyebrow: 'Guide Chapter 01 — Reverse Engineering',
+    lead: 'What a worn sample can and cannot tell you about a blade, how the profile is measured from it, and what has to be assumed when the original tolerance is gone.',
     specs: [
-      { label: 'Scan Accuracy', value: '± 0.005 mm (CMM + optical projector)' },
+      { label: 'Scan Accuracy', value: '± 0.005 mm typical (CMM + optical projector)' },
       { label: 'Drawing Output', value: '48 hours from sample receipt' },
       { label: 'Material ID', value: 'XRF spectrometry + Rockwell HRC mapping' },
     ],
@@ -163,12 +184,12 @@ export const CUSTOM_SUBTOPICS: ReadonlyArray<CustomSubtopic> = [
   },
   {
     slug: 'print-to-part',
-    title: 'Print-to-Part & DFM Engineering',
-    metaTitle: 'Print-to-Part Custom Blades | DFM Audit & Prototype to Production',
+    title: 'Print-to-Part: How to Prepare a Drawing for Manufacture',
+    metaTitle: 'Print-to-Part Guide | Drawings, DFM and Prototyping',
     metaDescription:
-      'Manufacture custom industrial blades from STEP, IGES, DWG, DXF or PDF. DFM audit of tolerances and edge geometry, 1-piece prototypes, and batch ramp-up with CMM report and EN 10204 3.1 mill certificate.',
-    eyebrow: 'Sub-topic 02 — Print to Part',
-    lead: 'Send the CAD file or the PDF. We audit the tolerances that actually matter, quote the material, and deliver from a single piece to a production batch.',
+      'How to prepare a drawing for manufacture: accepted STEP, IGES, DWG, DXF and PDF files, a DFM audit of tolerances and edge geometry, single-piece prototypes, and batch ramp-up with a CMM report and an EN 10204 3.1 mill certificate.',
+    eyebrow: 'Guide Chapter 02 — Print to Part',
+    lead: 'How to prepare a drawing so it can be quoted and manufactured: which tolerances are functional, what a supplier needs on the file, and how one piece becomes a production batch.',
     specs: [
       { label: 'Accepted Inputs', value: 'STEP / IGES / DWG / DXF / PDF' },
       { label: 'DFM Feedback', value: 'Within 1 business day, in writing' },
@@ -191,7 +212,7 @@ export const CUSTOM_SUBTOPICS: ReadonlyArray<CustomSubtopic> = [
       {
         title: 'Do you manufacture to my drawing exactly, or do you change it?',
         description:
-          'We manufacture to your drawing. If a tolerance or an edge detail would fail in service, the DFM note tells you what we would change and why — the revised dimension is only implemented after your engineer signs the approval drawing.',
+          'Your drawing is the basis for the manufacturing definition. If a tolerance or an edge detail would fail in service, the DFM note states what would change and why — the revised dimension is only implemented after your engineer signs the approval drawing.',
       },
       {
         title: 'What do you need in the file for a DFM review?',
@@ -208,12 +229,12 @@ export const CUSTOM_SUBTOPICS: ReadonlyArray<CustomSubtopic> = [
   },
   {
     slug: 'materials-metallurgy',
-    title: 'Material Selection & Special Heat Treatment',
-    metaTitle: 'Custom Blade Material Selection | D2, DC53, M2 & Cryogenic Treatment',
+    title: 'Choosing Blade Steel and Heat Treatment: D2, DC53, M2 and Cryogenic',
+    metaTitle: 'Blade Material Selection Guide | D2, DC53, M2, Cryogenic',
     metaDescription:
-      'Base material and heat treatment decide whether a custom blade survives the line: D2, DC53, M2 and M4 high-speed steel, tungsten carbide, vacuum quench and -196 °C cryogenic treatment with hardness mapping records.',
-    eyebrow: 'Sub-topic 03 — Materials & Metallurgy',
-    lead: 'The edge does not fail because the steel is bad. It fails because the steel was asked to do a job it was never hardened for.',
+      'How to choose the steel and heat treatment for an industrial blade: D2, DC53, M2 and M4 high-speed steel, tungsten carbide, vacuum quench and -196 °C cryogenic treatment, and the hardness mapping records that back the choice.',
+    eyebrow: 'Guide Chapter 03 — Materials & Metallurgy',
+    lead: 'How to choose the steel grade and heat treatment for your material: what each grade resists, what each one sacrifices, and when changing the heat treatment beats changing the grade.',
     specs: [
       { label: 'Hardness Range', value: 'HRC 58–65, mapped across the section' },
       { label: 'Heat Treatment', value: 'Vacuum quench + -196 °C cryogenic treatment' },
@@ -253,15 +274,18 @@ export const CUSTOM_SUBTOPICS: ReadonlyArray<CustomSubtopic> = [
   },
   {
     slug: 'precision-coatings',
-    title: 'Precision Grinding, Tolerance & Coatings',
-    metaTitle: 'Custom Blade Coatings & Precision Grinding | PTFE, DLC, Ra 0.1 Mirror Finish',
+    title: 'Grinding, Tolerance and Coatings: Getting a Blade That Cuts Clean',
+    metaTitle: 'Grinding & Coating Guide | Flatness, Runout, PTFE, DLC',
     metaDescription:
-      'Micro-level grind control and functional coatings for custom industrial blades: Ra ≤ 0.1 µm mirror finish, burr-free slitting, PTFE non-stick and DLC low-friction coatings with VDI 3198 adhesion verification.',
-    eyebrow: 'Sub-topic 04 — Precision & Coatings',
-    lead: 'Two numbers decide whether a blade is precise: how flat it is, and how it behaves at the cutting face. Both are grind outcomes, not steel outcomes.',
+      'How grind control and functional coatings decide whether a blade cuts clean: Ra ≤ 0.1 µm mirror finish, flatness and runout as controlled dimensions, PTFE non-stick and DLC low-friction coatings with VDI 3198 adhesion verification.',
+    eyebrow: 'Guide Chapter 04 — Grinding & Coatings',
+    lead: 'How grind control and coatings decide whether a blade cuts clean: what flatness, parallelism and runout mean in service, and which coating answers which failure mode.',
     specs: [
       { label: 'Surface Finish', value: 'Ra ≤ 0.1 µm mirror finish on the blade face' },
-      { label: 'Runout Control', value: '≤ 0.003 mm axial runout for slitting duty' },
+      {
+        label: 'Runout Control',
+        value: '≤ 0.003 mm axial runout for slitting duty, as specified on the approved drawing',
+      },
       { label: 'Coating Process', value: 'PVD (TiN / TiCN / TiAlN / CrN) and DLC, adhesion per VDI 3198' },
     ],
     sections: [
@@ -298,12 +322,12 @@ export const CUSTOM_SUBTOPICS: ReadonlyArray<CustomSubtopic> = [
   },
   {
     slug: 'blade-geometries',
-    title: 'Non-Standard Geometry & Structural Design',
-    metaTitle: 'Custom Blade Geometry | Serrated, Perforating, Heat-Seal & Granulator Rotors',
+    title: 'Non-Standard Blade Geometry: Teeth, Perforation and Rotor Assemblies',
+    metaTitle: 'Custom Geometry Guide | Teeth, Perforation, Assemblies',
     metaDescription:
-      'Non-standard blade geometry manufactured to your drawing: custom serrated and perforated teeth, heat-seal knives, multi-position granulator rotors and knife assemblies with matched bore, bush and spacer sets.',
-    eyebrow: 'Sub-topic 05 — Geometry & Structure',
-    lead: 'When the stock shape does not exist, the geometry is machined — and the machining has to hold the tooth pitch and the bore at the same time.',
+      'How non-standard blade geometry is specified and made: custom serrated and perforated teeth, heat-seal knives, multi-position granulator rotors, and knife assemblies with matched bore, bush and spacer sets.',
+    eyebrow: 'Guide Chapter 05 — Geometry & Structure',
+    lead: 'How non-standard tooth geometry and rotor assemblies are specified: which dimensions have to hold across the whole blade, and how a set is matched before it is balanced.',
     specs: [
       { label: 'Tooth Control', value: 'Pitch, rake and tooth profile held to the drawing' },
       { label: 'Assembly', value: 'Matched bush, spacer and bolt sets per build' },
@@ -349,15 +373,21 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
   {
     slug: 'worn-sample-measurement',
     subtopic: 'reverse-engineering',
-    title: 'Worn Sample Measurement & Tolerance Restoration',
-    metaTitle: 'Worn Blade Measurement & 3D Reconstruction | CMM Reverse Engineering',
+    title: 'How to Measure a Worn Blade and Recover Its Drawing',
+    metaTitle: 'Worn Blade Measurement Guide | Recovering the Original Profile',
     metaDescription:
-      'Measurement of worn or fractured industrial blades: CMM and optical projector profiling of the edge, spectrometry of the composition, hardness mapping, and reconstruction of the original tolerance to ± 0.005 mm.',
-    eyebrow: 'Reverse Engineering — Spec Page',
-    lead: 'A worn blade is a damaged drawing. Measured properly, it gives back the geometry, and the geometry is what we rebuild.',
+      'How a worn or fractured industrial blade is measured: CMM and optical projector profiling of the edge, spectrometry of the composition, hardness mapping, and the basis on which the original tolerance is reconstructed to ± 0.005 mm.',
+    eyebrow: 'Reverse Engineering — Guide Page',
+    lead: 'How a worn blade is measured and turned back into a drawing: what each measurement proves, where wear has removed information, and how the reconstruction basis is recorded.',
     specs: [
-      { label: 'Profile Accuracy', value: '± 0.005 mm on the recovered edge profile' },
-      { label: 'Turnaround', value: 'Measurement and drawing within 48 hours' },
+      {
+        label: 'Profile Accuracy',
+        value: '± 0.005 mm typical on the recovered edge profile',
+      },
+      {
+        label: 'Turnaround',
+        value: 'Measurement and drawing within 48 hours of receiving the sample',
+      },
       { label: 'Outputs', value: '2D approval drawing, 3D model, hardness map, MTC' },
     ],
     answer: {
@@ -367,6 +397,7 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     tables: [
       {
         caption: 'What is recovered from a worn sample, and with which instrument',
+        note: 'The tolerances above are typical measurement capabilities. Where the original tolerance cannot be inferred from a worn part, the reconstruction basis is stated in writing on the drawing and confirmed by the customer before production.',
         headers: ['Recovered Feature', 'Instrument', 'Typical Tolerance'],
         rows: [
           ['Edge profile & bevel angle', 'Optical projector', '± 0.05°'],
@@ -409,16 +440,15 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     ],
     related: [
       {
-        text: 'OEM Replacement Blades — 1:1 Drop-In Replacements',
+        text: 'Drop-In Replacement Blades for Discontinued Parts',
         href: '/custom/reverse-engineering/oem-replacement-knives/',
         description:
           'The same measurement chain applied to discontinued and overpriced OEM blades, including lead-time and pricing reality.',
       },
       {
-        text: 'D2 vs DC53 vs M2 — Chipping and Wear Countermeasure',
+        text: 'D2 vs DC53 vs M2: Which Steel Fits Your Material?',
         href: '/custom/materials-metallurgy/d2-vs-dc53-vs-m2/',
-        description:
-          'What the recovered composition and hardness mean for the material you should specify next time.',
+        description: 'What the recovered composition and hardness mean for the material you should specify next time.',
       },
     ],
     interest: 'Reverse-Engineering — Worn Sample Measurement',
@@ -426,12 +456,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
   {
     slug: 'oem-replacement-knives',
     subtopic: 'reverse-engineering',
-    title: 'OEM Replacement Blades — 1:1 Drop-In Replacements',
-    metaTitle: 'OEM Replacement Machine Knives | 1:1 Drop-In Custom Blades',
+    title: 'Drop-In Replacement Blades for Discontinued Parts',
+    metaTitle: 'Aftermarket & Drop-In Replacement Guide | Fit, Lead Time, Cost',
     metaDescription:
-      'Discontinued, overpriced or long-lead OEM machine knives reproduced as 1:1 drop-in replacements, measured from the original part and delivered with CMM report and EN 10204 3.1 mill certificate.',
-    eyebrow: 'Reverse Engineering — Spec Page',
-    lead: 'When the OEM part is discontinued, the lead time is three months and the price only goes up, the part still has to fit the machine.',
+      'How a replacement is made for a discontinued, overpriced or long-lead machine blade: 1:1 drop-in geometry measured from the original part, delivered with a CMM report and an EN 10204 3.1 mill certificate.',
+    eyebrow: 'Reverse Engineering — Guide Page',
+    lead: 'When a replacement part has to fit a machine you cannot modify: what has to be measured from the original, and which dimensions decide whether it drops in without shimming.',
     specs: [
       { label: 'Fit', value: '1:1 interchangeability, mounting geometry matched' },
       { label: 'Lead Time', value: 'Quotation in 1 business day · dispatch date confirmed in the quotation' },
@@ -446,10 +476,26 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
         caption: 'The three OEM situations and how each is handled',
         headers: ['Situation', 'What We Do', 'What You Get'],
         rows: [
-          ['Discontinued part, no supplier', 'Reverse-engineer from your remaining stock or a worn sample', 'A drop-in part with a documented drawing'],
-          ['Available but long lead time', 'Manufacture from your sample while the OEM lead time runs', 'A parallel supply route with a committed dispatch date'],
-          ['Available but expensive', 'Reverse-engineer and quote against the same geometry', 'A second source you can switch to at will'],
-          ['Available and cheap, but failing early', 'Reverse-engineer and re-specify material and treatment', 'The same geometry with a corrected metallurgy'],
+          [
+            'Discontinued part, no supplier',
+            'Reverse-engineer from your remaining stock or a worn sample',
+            'A drop-in part with a documented drawing',
+          ],
+          [
+            'Available but long lead time',
+            'Manufacture from your sample while the OEM lead time runs',
+            'A parallel supply route with a committed dispatch date',
+          ],
+          [
+            'Available but expensive',
+            'Reverse-engineer and quote against the same geometry',
+            'A second source you can switch to at will',
+          ],
+          [
+            'Available and cheap, but failing early',
+            'Reverse-engineer and re-specify material and treatment',
+            'The same geometry with a corrected metallurgy',
+          ],
         ],
       },
     ],
@@ -484,12 +530,13 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     ],
     related: [
       {
-        text: 'Worn Sample Measurement & Tolerance Restoration',
+        text: 'How to Measure a Worn Blade and Recover Its Drawing',
         href: '/custom/reverse-engineering/worn-sample-measurement/',
-        description: 'The instrument-level detail behind the reconstruction, including how wear is separated from nominal geometry.',
+        description:
+          'The instrument-level detail behind the reconstruction, including how wear is separated from nominal geometry.',
       },
       {
-        text: 'D2 vs DC53 vs M2 — Chipping and Wear Countermeasure',
+        text: 'D2 vs DC53 vs M2: Which Steel Fits Your Material?',
         href: '/custom/materials-metallurgy/d2-vs-dc53-vs-m2/',
         description: 'What to change in the material when the OEM part failed early rather than wearing out.',
       },
@@ -499,12 +546,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
   {
     slug: 'dfm-tolerance-optimization',
     subtopic: 'print-to-part',
-    title: 'DFM & Tolerance Optimization for Custom Blades',
-    metaTitle: 'DFM Audit for Custom Blades | Tolerance Optimization & Cost Reduction',
+    title: 'DFM for Blades: Which Tolerances Actually Matter',
+    metaTitle: 'DFM & Tolerance Guide for Custom Blades',
     metaDescription:
-      'Design-for-manufacture audit for custom industrial blades: which tolerances are functional, which inflate cost, where internal radii cause edge chipping, and how to cut part cost without losing performance.',
-    eyebrow: 'Print to Part — Spec Page',
-    lead: 'A drawing is a set of decisions about how precisely something must be made. Only a few of them change how the blade performs.',
+      'How a design-for-manufacture audit reads a blade drawing: which tolerances are functional, which inflate cost, where internal radii cause edge chipping, and how to reduce part cost without losing performance.',
+    eyebrow: 'Print to Part — Guide Page',
+    lead: 'How to read a blade drawing for manufacturability: which tolerances are functional, which only inflate the price, and where an internal radius starts an edge chip.',
     specs: [
       { label: 'Audit Turnaround', value: 'Written DFM note within 1 business day' },
       { label: 'Tolerance Classes', value: 'Functional vs. cosmetic, marked on the drawing' },
@@ -517,12 +564,23 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     tables: [
       {
         caption: 'Tolerance classes used in a custom blade drawing',
+        note: 'The tolerance figures above are typical values for this class of dimension. The binding figures are the ones written on the approved drawing.',
         headers: ['Class', 'Typical Dimensions', 'Tolerance', 'Why It Exists'],
         rows: [
           ['Functional', 'OD, length, bore position, cutting radius', '± 0.01 mm', 'Fit and cut geometry'],
           ['Process-critical', 'Flatness, parallelism, mounting height', '≤ 0.005 mm', 'Prevents hunting and chatter'],
-          ['Edge geometry', 'Bevel angle, hone, micro-hone radius', '± 0.5° / ± 0.02 mm', 'Defines the cut and the chip'],
-          ['Cosmetic', 'Non-functional surface finish, cosmetic radii', 'General band', 'No measurable effect in service'],
+          [
+            'Edge geometry',
+            'Bevel angle, hone, micro-hone radius',
+            '± 0.5° / ± 0.02 mm',
+            'Defines the cut and the chip',
+          ],
+          [
+            'Cosmetic',
+            'Non-functional surface finish, cosmetic radii',
+            'General band',
+            'No measurable effect in service',
+          ],
           ['Interface', 'Bore, bush, spacer fit', 'H7/f7 or as measured', 'Determines assembly runout'],
         ],
       },
@@ -530,7 +588,11 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
         caption: 'Where edge chipping actually starts',
         headers: ['Drawing Feature', 'Failure Mode', 'Correction'],
         rows: [
-          ['Sharp internal corner at the edge root', 'Stress concentration → micro-spalling', 'Increase the internal radius'],
+          [
+            'Sharp internal corner at the edge root',
+            'Stress concentration → micro-spalling',
+            'Increase the internal radius',
+          ],
           ['Edge thickness below 0.1 mm', 'Immediate chipping on contact', 'Thicken the section or add a micro-hone'],
           ['Zero rake on a tough material', 'High cutting force → edge fracture', 'Positive rake / relief angle'],
           ['Single-bevel on a sticky film', 'Adhesive build-up on the face', 'Double bevel, coated face'],
@@ -569,12 +631,13 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     ],
     related: [
       {
-        text: 'Prototype to Production — 1 to 5 Pieces and Batch Ramp-Up',
+        text: 'From One Prototype to a Production Batch: What Changes and What Doesn’t',
         href: '/custom/print-to-part/prototype-to-production/',
-        description: 'How a single prototype becomes a batch without changing the route, and what scales and what does not.',
+        description:
+          'How a single prototype becomes a batch without changing the route, and what scales and what does not.',
       },
       {
-        text: 'Mirror Finish, Zero Burr — Ra 0.1 Grind & Runout Control',
+        text: 'Zero-Burr Slitting: Flatness, Parallelism and Runout',
         href: '/custom/precision-coatings/mirror-finish-burr-free/',
         description: 'Why flatness and runout are functional dimensions and not cosmetic ones.',
       },
@@ -584,12 +647,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
   {
     slug: 'prototype-to-production',
     subtopic: 'print-to-part',
-    title: 'Prototype to Production — 1 to 5 Pieces and Batch Ramp-Up',
-    metaTitle: 'Custom Blade Prototyping | 1-5 Piece Samples to Production Batches',
+    title: 'From One Prototype to a Production Batch: What Changes and What Doesn’t',
+    metaTitle: 'Prototyping to Production Guide | One Piece to Batch',
     metaDescription:
-      'Fast prototyping and batch ramp-up for custom industrial blades: single-piece prototypes on the production route, tooling strategy, quantity break-downs and lead time from sample to serial production.',
-    eyebrow: 'Print to Part — Spec Page',
-    lead: 'A prototype that is made on a different route from production is not a prototype. It is a different part with the same drawing.',
+      'How a prototype becomes a production part for a custom industrial blade: single-piece prototypes built on the production route, tooling strategy, quantity break-downs, and the lead time from first sample to serial production.',
+    eyebrow: 'Print to Part — Guide Page',
+    lead: 'What has to stay identical between the first piece and the production batch, and which tooling and process decisions only become relevant once the quantity changes.',
     specs: [
       { label: 'Minimum Order', value: '1 piece accepted' },
       { label: 'Sample Lead Time', value: 'Quoted per drawing and sample' },
@@ -614,15 +677,16 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
         ],
       },
       {
-        caption: 'Typical lead-time breakdown',
-        headers: ['Stage', 'Elapsed Time', 'Owner'],
+        caption: 'Who owns each stage, and what it depends on',
+        note: 'The elapsed time of each stage is confirmed in the quotation for the specific drawing. No schedule is committed before the approval drawing is signed.',
+        headers: ['Stage', 'What It Depends On', 'Owner'],
         rows: [
-          ['Technical review, NDA, quotation', 'Day 1', 'Applications engineer'],
-          ['Approval drawing issued and signed', 'Days 2–3', 'Customer engineer'],
-          ['Material procurement and profiling', 'Week 2', 'Production'],
-          ['Heat treatment and cryogenic treatment', 'Weeks 2–3', 'Production'],
-          ['Precision grinding and finishing', 'Weeks 3–4', 'Production'],
-          ['Inspection, documentation, dispatch', 'Week 5', 'Quality + logistics'],
+          ['Technical review, NDA, quotation', 'Drawing completeness and the material grade', 'Applications engineer'],
+          ['Approval drawing issued and signed', 'Your engineer’s review time', 'Customer engineer'],
+          ['Material procurement and profiling', 'Material availability and batch size', 'Production'],
+          ['Heat treatment and cryogenic treatment', 'The heat treatment programme in the definition', 'Production'],
+          ['Precision grinding and finishing', 'Geometry, tolerance class and finish requirement', 'Production'],
+          ['Inspection, documentation, dispatch', 'Inspection scope and destination', 'Quality + logistics'],
         ],
       },
     ],
@@ -652,17 +716,17 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
       {
         title: 'Do you hold the drawing and process for repeat orders?',
         description:
-          'Yes. The signed drawing, heat treatment parameters and grind programme are archived for ten years under ISO 9001. A repeat order months later is built against the same controlled documents, not re-engineered from scratch.',
+          'Yes. The signed drawing, heat treatment parameters and grind programme are archived against the approved manufacturing definition. A repeat order months later is built against the same controlled documents, not re-engineered from scratch.',
       },
     ],
     related: [
       {
-        text: 'DFM & Tolerance Optimization for Custom Blades',
+        text: 'DFM for Blades: Which Tolerances Actually Matter',
         href: '/custom/print-to-part/dfm-tolerance-optimization/',
         description: 'The tolerance audit that happens before the first piece is cut, and what it saves.',
       },
       {
-        text: 'Cryogenic Heat Treatment — Vacuum Quench & -196 °C Standard',
+        text: 'Cryogenic Heat Treatment: What It Does and Where It Fits',
         href: '/custom/materials-metallurgy/cryogenic-heat-treatment/',
         description: 'The heat treatment route that the prototype and the production batch share.',
       },
@@ -672,19 +736,20 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
   {
     slug: 'd2-vs-dc53-vs-m2',
     subtopic: 'materials-metallurgy',
-    title: 'D2 vs DC53 vs M2 — Chipping and Wear Countermeasures',
-    metaTitle: 'D2 vs DC53 vs M2 for Custom Blades | Material Selection Guide',
+    title: 'D2 vs DC53 vs M2: Which Steel Fits Your Material?',
+    metaTitle: 'D2 vs DC53 vs M2 | Blade Material Selection Guide',
     metaDescription:
-      'Head-to-head comparison of D2, DC53 and M2 for custom industrial blades: hardness, wear resistance, toughness, cost and the duty each one actually suits, with a failure-mode selection matrix.',
-    eyebrow: 'Materials & Metallurgy — Spec Page',
-    lead: 'Cutting 30 % glass-filled plastic? D2 will chip. Here is the comparison that decides which grade the blade needs.',
+      'How to choose between D2, DC53 and M2 for an industrial blade: hardness, wear resistance, toughness, relative cost and the duty each grade actually suits, plus a failure-mode selection matrix that maps a symptom to a grade.',
+    eyebrow: 'Materials & Metallurgy — Guide Page',
+    lead: 'Which steel to specify when the failure is chipping rather than wear: how D2, DC53 and M2 differ in toughness and hardness, and which grade your substrate actually calls for.',
     specs: [
       { label: 'Hardness Range', value: 'D2 HRC 58–62 · DC53 HRC 58–61 · M2 HRC 62–65' },
       { label: 'Key Property', value: 'D2 wear · DC53 toughness · M2 hot wear' },
       { label: 'Recommendation', value: 'Vacuum quench + -196 °C cryogenic treatment on all three' },
     ],
     answer: {
-      headline: 'For glass-filled and gusseted material: DC53. For abrasive film and tape: M2. For clean, low-shock cutting: D2.',
+      headline:
+        'For glass-filled and gusseted material: DC53. For abrasive film and tape: M2. For clean, low-shock cutting: D2.',
       body: 'D2 is the hardest-wearing of the three in clean, low-shock cutting, but its high carbide volume in a comparatively brittle matrix makes it the first to spall when the material carries glass fibre or a thick gusset. DC53 keeps the same wear class with a finer carbide distribution and a tougher matrix, which is why it survives the same duty. M2 is a high-speed steel: it holds hardness at cutting temperature and wears far slower on abrasive filled film, at a higher material cost and a lower achievable edge sharpness.',
     },
     tables: [
@@ -706,12 +771,42 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
         caption: 'Failure-mode selection matrix — match your symptom to the row',
         headers: ['Observed Failure', 'Likely Cause', 'Recommended Material', 'Additional Countermeasure'],
         rows: [
-          ['Edge chips within hours on glass-filled stock', 'D2 matrix too brittle for the shock load', 'DC53', 'Micro-hone + vacuum quench + cryogenic treatment'],
-          ['Edge wears flat on abrasive film', 'Abrasive filler exceeding D2 wear resistance', 'M2 / M4', 'TiAlN or DLC coating'],
-          ['Random edge fracture on thick gussets', 'Shock load with no toughness margin', 'DC53 or ASP-23 PM HSS', 'Thicker section + relieved bevel'],
-          ['Blade softens after a warm-up', 'Heat input above the tempering temperature', 'M2 (red hardness)', 'Edge geometry with more rake'],
-          ['Wear concentrated at the bevel', 'Incorrect bevel angle for the substrate', 'Keep the grade, change the geometry', 'Single- or double-bevel per material'],
-          ['Micro-spalling at the edge root', 'Residual stress left by quenching', 'Same grade, better route', 'Vacuum quench + -196 °C cryogenic treatment'],
+          [
+            'Edge chips within hours on glass-filled stock',
+            'D2 matrix too brittle for the shock load',
+            'DC53',
+            'Micro-hone + vacuum quench + cryogenic treatment',
+          ],
+          [
+            'Edge wears flat on abrasive film',
+            'Abrasive filler exceeding D2 wear resistance',
+            'M2 / M4',
+            'TiAlN or DLC coating',
+          ],
+          [
+            'Random edge fracture on thick gussets',
+            'Shock load with no toughness margin',
+            'DC53 or ASP-23 PM HSS',
+            'Thicker section + relieved bevel',
+          ],
+          [
+            'Blade softens after a warm-up',
+            'Heat input above the tempering temperature',
+            'M2 (red hardness)',
+            'Edge geometry with more rake',
+          ],
+          [
+            'Wear concentrated at the bevel',
+            'Incorrect bevel angle for the substrate',
+            'Keep the grade, change the geometry',
+            'Single- or double-bevel per material',
+          ],
+          [
+            'Micro-spalling at the edge root',
+            'Residual stress left by quenching',
+            'Same grade, better route',
+            'Vacuum quench + -196 °C cryogenic treatment',
+          ],
         ],
       },
     ],
@@ -751,17 +846,17 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     ],
     related: [
       {
-        text: 'Cryogenic Heat Treatment — Vacuum Quench & -196 °C Standard',
+        text: 'Cryogenic Heat Treatment: What It Does and Where It Fits',
         href: '/custom/materials-metallurgy/cryogenic-heat-treatment/',
         description: 'The treatment that reduces the residual stress and the micro-spalling risk on all three grades.',
       },
       {
-        text: 'Tungsten Carbide Blades for Extreme Wear Duty',
+        text: 'Tungsten Carbide Blades: When Carbide Is the Right Edge',
         href: '/custom/materials-metallurgy/tungsten-carbide-blades/',
         description: 'When even M2 is not wear-resistant enough, and what the limit of a carbide edge is.',
       },
       {
-        text: 'PTFE Non-Stick & DLC Coatings for Film and Adhesive Duty',
+        text: 'PTFE and DLC Coatings: Choosing by Failure Mode',
         href: '/custom/precision-coatings/ptfe-non-stick-blades/',
         description: 'The coating decision that comes after the material decision.',
       },
@@ -771,12 +866,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
   {
     slug: 'tungsten-carbide-blades',
     subtopic: 'materials-metallurgy',
-    title: 'Tungsten Carbide Blades for Extreme Wear Duty',
-    metaTitle: 'Tungsten Carbide Blades | Custom Carbide Edges for Extreme Wear',
+    title: 'Tungsten Carbide Blades: When Carbide Is the Right Edge',
+    metaTitle: 'Tungsten Carbide Blade Guide | Wear Duty and Impact Limits',
     metaDescription:
-      'Sub-micron tungsten carbide blades for extreme abrasive duty: fine-grain WC-Co grades, carbide-tipped and solid carbide construction, HRA 90 hardness, and the impact limits of a carbide edge.',
-    eyebrow: 'Materials & Metallurgy — Spec Page',
-    lead: 'Carbide is the hardest edge we can put on a blade. It is also the least forgiving one, and that trade-off decides where it belongs.',
+      'When a tungsten carbide edge is the right specification and when it is not: fine-grain WC-Co grades, carbide-tipped versus solid carbide construction, HRA 90 hardness, and the impact limits that decide whether your duty is abrasion- or shock-driven.',
+    eyebrow: 'Materials & Metallurgy — Guide Page',
+    lead: 'When a carbide edge is the right answer and when it is not: how abrasion-led duty differs from shock-led duty, and what the hardness figure does and does not promise you.',
     specs: [
       { label: 'Hardness', value: 'HRA 90 (fine-grain WC-Co)' },
       { label: 'Construction', value: 'Carbide-tipped or solid carbide' },
@@ -796,7 +891,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
           ['Impact / shock tolerance', 'Low — fractures rather than blunts', 'High', 'Very high'],
           ['Edge sharpness achievable', 'Limited', 'Very good', 'Limited'],
           ['Coating compatibility', 'DLC and TiAlN on the flank', 'Full PVD range', 'Full PVD range'],
-          ['Typical duty', 'Abrasive film, filled compound, foil', 'Filled plastic, gussets, general', 'Hot abrasive duty'],
+          [
+            'Typical duty',
+            'Abrasive film, filled compound, foil',
+            'Filled plastic, gussets, general',
+            'Hot abrasive duty',
+          ],
         ],
       },
     ],
@@ -831,12 +931,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     ],
     related: [
       {
-        text: 'D2 vs DC53 vs M2 — Chipping and Wear Countermeasures',
+        text: 'D2 vs DC53 vs M2: Which Steel Fits Your Material?',
         href: '/custom/materials-metallurgy/d2-vs-dc53-vs-m2/',
         description: 'The steel comparison that tells you whether carbide is even necessary for your duty.',
       },
       {
-        text: 'Mirror Finish, Zero Burr — Ra 0.1 Grind & Runout Control',
+        text: 'Zero-Burr Slitting: Flatness, Parallelism and Runout',
         href: '/custom/precision-coatings/mirror-finish-burr-free/',
         description: 'The flatness and runout work that has to be right before a carbide edge is placed.',
       },
@@ -846,12 +946,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
   {
     slug: 'cryogenic-heat-treatment',
     subtopic: 'materials-metallurgy',
-    title: 'Cryogenic Heat Treatment — Vacuum Quench & -196 °C Standard',
-    metaTitle: 'Cryogenic Heat Treatment for Blades | Vacuum Quench & -196 °C Process',
+    title: 'Cryogenic Heat Treatment: What It Does and Where It Fits',
+    metaTitle: 'Cryogenic Treatment Guide | Vacuum Quench and -196 °C',
     metaDescription:
-      'Cryogenic treatment of custom industrial blades at -196 °C after vacuum quench: retained austenite conversion, dimensional stability, wear resistance gain and the exact process sequence we run.',
-    eyebrow: 'Materials & Metallurgy — Spec Page',
-    lead: 'Heat treatment is not one step. It is a sequence, and the last two steps are where most of the life of a blade is decided.',
+      'A guide to cryogenic treatment of industrial blades at -196 °C: why a quench leaves retained austenite, what the hold converts it into, how the process sequence affects final dimensions, and where the treatment belongs in the manufacturing route.',
+    eyebrow: 'Materials & Metallurgy — Guide Page',
+    lead: 'What cryogenic treatment actually changes in a hardened blade, which failure modes it answers, and where it belongs in the heat-treatment sequence.',
     specs: [
       { label: 'Process', value: 'Vacuum quench → temper → -196 °C cryogenic hold' },
       { label: 'Effect', value: 'Retained austenite converted to martensite' },
@@ -866,12 +966,27 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
         caption: 'The full heat treatment sequence for a custom blade',
         headers: ['Step', 'Process', 'Purpose', 'Verified By'],
         rows: [
-          ['1', 'Stress relief after machining', 'Remove residual machining stress before hardening', 'Dimensional check'],
-          ['2', 'Vacuum quench', 'Rapid, uniform cooling without decarburisation or distortion', 'Hardness map (Rockwell)'],
+          [
+            '1',
+            'Stress relief after machining',
+            'Remove residual machining stress before hardening',
+            'Dimensional check',
+          ],
+          [
+            '2',
+            'Vacuum quench',
+            'Rapid, uniform cooling without decarburisation or distortion',
+            'Hardness map (Rockwell)',
+          ],
           ['3', 'Temper', 'Restore toughness and stabilise the martensite', 'Hardness map (Rockwell)'],
           ['4', 'Cryogenic hold at -196 °C', 'Convert retained austenite to martensite', 'Process record'],
           ['5', 'Final grind', 'Remove the dimensional change caused by step 4', 'CMM report'],
-          ['6', 'Hardness mapping on the finished part', 'Confirm the delivered hardness across the section', 'Hardness mapping record'],
+          [
+            '6',
+            'Hardness mapping on the finished part',
+            'Confirm the delivered hardness across the section',
+            'Hardness mapping record',
+          ],
         ],
       },
     ],
@@ -906,12 +1021,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     ],
     related: [
       {
-        text: 'D2 vs DC53 vs M2 — Chipping and Wear Countermeasures',
+        text: 'D2 vs DC53 vs M2: Which Steel Fits Your Material?',
         href: '/custom/materials-metallurgy/d2-vs-dc53-vs-m2/',
         description: 'Which grades benefit most from the treatment, and how it interacts with the material choice.',
       },
       {
-        text: 'Prototype to Production — 1 to 5 Pieces and Batch Ramp-Up',
+        text: 'From One Prototype to a Production Batch: What Changes and What Doesn’t',
         href: '/custom/print-to-part/prototype-to-production/',
         description: 'How the heat treatment route is held constant from the sample through the serial batch.',
       },
@@ -921,12 +1036,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
   {
     slug: 'ptfe-non-stick-blades',
     subtopic: 'precision-coatings',
-    title: 'PTFE Non-Stick & DLC Coatings for Film and Adhesive Duty',
-    metaTitle: 'PTFE Non-Stick & DLC Coated Custom Blades | Film and Adhesive Duty',
+    title: 'PTFE and DLC Coatings: Choosing by Failure Mode',
+    metaTitle: 'PTFE & DLC Coating Guide | Anti-Stick and Low-Friction Blades',
     metaDescription:
-      'Anti-stick and low-friction coatings for custom industrial blades: PTFE (Teflon) for adhesive and hot-melt build-up, DLC for galling and drag, with adhesion testing per VDI 3198 and thickness measurement.',
-    eyebrow: 'Precision & Coatings — Spec Page',
-    lead: 'Packaging film welding itself to the blade is not a wear problem. It is a friction problem, and friction has a coating.',
+      'How anti-stick and low-friction coatings are chosen for industrial blades: PTFE for adhesive and hot-melt build-up, DLC for galling and drag, with adhesion testing per VDI 3198 and coating thickness measurement.',
+    eyebrow: 'Precision & Coatings — Guide Page',
+    lead: 'Which coating answers which failure mode: how build-up, galling and drag differ from each other, and what PTFE and DLC each fix and each leave alone.',
     specs: [
       { label: 'PTFE (Teflon)', value: 'Lowest friction, food-contact grades available' },
       { label: 'DLC', value: 'Hard, low-friction, high abrasion resistance' },
@@ -941,7 +1056,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
         caption: 'Coating selection by failure mode',
         headers: ['Failure Observed', 'Coating', 'Base Material', 'Surface Prep'],
         rows: [
-          ['Adhesive or hot-melt build-up on the face', 'PTFE (Teflon)', '440C stainless / DC53', 'Mirror finish Ra ≤ 0.1 µm'],
+          [
+            'Adhesive or hot-melt build-up on the face',
+            'PTFE (Teflon)',
+            '440C stainless / DC53',
+            'Mirror finish Ra ≤ 0.1 µm',
+          ],
           ['Film drag and thread-like marking', 'DLC', 'DC53 / M2', 'Mirror finish Ra ≤ 0.1 µm'],
           ['Galling on metal foil', 'DLC or TiAlN', 'M2 / carbide', 'Ground finish'],
           ['Abrasion wear on filled film', 'TiAlN or DLC', 'M2 / DC53', 'Ground finish'],
@@ -993,12 +1113,13 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     ],
     related: [
       {
-        text: 'Mirror Finish, Zero Burr — Ra 0.1 Grind & Runout Control',
+        text: 'Zero-Burr Slitting: Flatness, Parallelism and Runout',
         href: '/custom/precision-coatings/mirror-finish-burr-free/',
-        description: 'The grind that has to happen before any coating, and the runout control that makes a burr-free cut possible.',
+        description:
+          'The grind that has to happen before any coating, and the runout control that makes a burr-free cut possible.',
       },
       {
-        text: 'D2 vs DC53 vs M2 — Chipping and Wear Countermeasures',
+        text: 'D2 vs DC53 vs M2: Which Steel Fits Your Material?',
         href: '/custom/materials-metallurgy/d2-vs-dc53-vs-m2/',
         description: 'The base material decision that always comes before the coating decision.',
       },
@@ -1008,16 +1129,22 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
   {
     slug: 'mirror-finish-burr-free',
     subtopic: 'precision-coatings',
-    title: 'Mirror Finish, Zero Burr — Ra 0.1 Grind & Runout Control',
-    metaTitle: 'Zero-Burr Slitting Blades | Ra 0.1 Mirror Finish & Runout Control',
+    title: 'Zero-Burr Slitting: Flatness, Parallelism and Runout',
+    metaTitle: 'Zero-Burr Slitting Guide | Flatness, Runout and Finish',
     metaDescription:
-      'Burr-free slitting blades: constant-temperature double-sided grinding, Ra ≤ 0.1 µm mirror finish, flatness and parallelism locked to ≤ 0.005 mm, axial runout to ≤ 0.003 mm, 100 % CMM inspection.',
-    eyebrow: 'Precision & Coatings — Spec Page',
-    lead: 'A burr is not a sharpening problem. It is a flatness problem, and it starts the moment the blade is not perfectly true.',
+      'How a burr-free slitting blade is made: constant-temperature double-sided grinding, Ra ≤ 0.1 µm mirror finish, flatness and parallelism held to ≤ 0.005 mm, axial runout to ≤ 0.003 mm, and 100 % CMM inspection.',
+    eyebrow: 'Precision & Coatings — Guide Page',
+    lead: 'What flatness, parallelism and runout mean for a slitting blade, how a burr forms from them, and which measurement actually catches it before the line does.',
     specs: [
-      { label: 'Surface Finish', value: 'Ra ≤ 0.1 µm on the blade face' },
-      { label: 'Flatness / Parallelism', value: '≤ 0.005 mm, 100 % CMM inspected' },
-      { label: 'Axial Runout', value: '≤ 0.003 mm on slitting duty' },
+      { label: 'Surface Finish', value: 'Ra ≤ 0.1 µm on the blade face, as specified on the approved drawing' },
+      {
+        label: 'Flatness / Parallelism',
+        value: '≤ 0.005 mm as specified on the approved drawing, 100 % CMM inspected',
+      },
+      {
+        label: 'Axial Runout',
+        value: '≤ 0.003 mm on slitting duty, as specified on the approved drawing',
+      },
     ],
     answer: {
       headline: 'Burr-free means flat, parallel and true — not sharp.',
@@ -1026,14 +1153,35 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     tables: [
       {
         caption: 'Burr causes and the dimension that actually controls each one',
+        note: 'The target values above are typical engineering references. The binding figures for a given blade are those written on the approved drawing.',
         headers: ['Burr Cause', 'Controlling Dimension', 'Target', 'How It Is Verified'],
         rows: [
           ['Blade hunting at the cut', 'Flatness', '≤ 0.005 mm', 'CMM report, 100 % of blades'],
           ['Edge crossing over the slitting line', 'Axial runout', '≤ 0.003 mm', 'CMM report, 100 % of blades'],
-          ['One face cutting before the other', 'Parallelism of the faces', '≤ 0.005 mm', 'CMM report, 100 % of blades'],
-          ['Material lifting before separation', 'Edge sharpness and rake', 'Per material', 'Drawing callout + grind record'],
-          ['Burr folding over from a blunt edge', 'Edge sharpness and hone', 'Per material', 'Drawing callout + grind record'],
-          ['Micro-cracking of the edge', 'Base material and heat treatment', 'D2 / DC53 / M2', 'Hardness mapping record'],
+          [
+            'One face cutting before the other',
+            'Parallelism of the faces',
+            '≤ 0.005 mm',
+            'CMM report, 100 % of blades',
+          ],
+          [
+            'Material lifting before separation',
+            'Edge sharpness and rake',
+            'Per material',
+            'Drawing callout + grind record',
+          ],
+          [
+            'Burr folding over from a blunt edge',
+            'Edge sharpness and hone',
+            'Per material',
+            'Drawing callout + grind record',
+          ],
+          [
+            'Micro-cracking of the edge',
+            'Base material and heat treatment',
+            'D2 / DC53 / M2',
+            'Hardness mapping record',
+          ],
         ],
       },
     ],
@@ -1051,9 +1199,9 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     ],
     faqs: [
       {
-        title: 'Can you guarantee zero burr?',
+        title: 'How is a burr-free slitting edge actually achieved?',
         description:
-          'We guarantee the controlled dimensions that determine it — flatness, parallelism, runout, edge geometry — on every blade, with a CMM report to prove it. We do not quote "zero burr" as a headline promise, because whether a burr appears also depends on the material, the machine condition and the feed. What we control, we control and document.',
+          'The controlled dimensions that determine it — flatness, parallelism, runout, edge geometry — are held on every blade, with a CMM report to prove it. We do not quote "zero burr" as a headline promise, because whether a burr appears also depends on the material, the machine condition and the feed. What is controlled is controlled and documented.',
       },
       {
         title: 'What surface finish do I actually need?',
@@ -1068,12 +1216,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     ],
     related: [
       {
-        text: 'PTFE Non-Stick & DLC Coatings for Film and Adhesive Duty',
+        text: 'PTFE and DLC Coatings: Choosing by Failure Mode',
         href: '/custom/precision-coatings/ptfe-non-stick-blades/',
         description: 'How a coating and a mirror face work together on the same blade.',
       },
       {
-        text: 'DFM & Tolerance Optimization for Custom Blades',
+        text: 'DFM for Blades: Which Tolerances Actually Matter',
         href: '/custom/print-to-part/dfm-tolerance-optimization/',
         description: 'Why flatness and runout belong on the drawing as functional dimensions.',
       },
@@ -1083,12 +1231,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
   {
     slug: 'serrated-toothed-knives',
     subtopic: 'blade-geometries',
-    title: 'Serrated, Perforating & Heat-Seal Tooth Geometry',
-    metaTitle: 'Custom Serrated & Perforated Blades | Tooth Geometry and Pitch Control',
+    title: 'Serrated and Perforated Teeth: Pitch, Depth and Profile Control',
+    metaTitle: 'Serrated & Perforated Blade Guide | Tooth Geometry',
     metaDescription:
-      'Non-standard serrated, perforated and heat-seal blade geometry: tooth pitch, depth, rake and hook controlled to the drawing, profile measurement as a whole rather than tooth by tooth, matched hole patterns.',
-    eyebrow: 'Geometry & Structure — Spec Page',
-    lead: 'A tooth profile is not a row of triangles. It is a pitch, a depth, a hook and an angle, and all four have to hold across the whole blade.',
+      'How non-standard serrated, perforated and heat-seal blade geometry is specified: tooth pitch, depth, rake and hook controlled to the drawing, profile measurement as a whole rather than tooth by tooth, and matched hole patterns.',
+    eyebrow: 'Geometry & Structure — Guide Page',
+    lead: 'How tooth geometry is specified and verified: what pitch, depth, rake and hook each control at the cut, and why the profile has to be measured as a whole.',
     specs: [
       { label: 'Pitch Control', value: 'Tooth pitch held to the drawing (± 0.02 mm)' },
       { label: 'Profile Measurement', value: 'Scanned as a complete profile, not tooth by tooth' },
@@ -1103,11 +1251,31 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
         caption: 'Common tooth geometries and where each is used',
         headers: ['Geometry', 'Key Parameters', 'Typical Application', 'Failure If Wrong'],
         rows: [
-          ['Straight / triangular serration', 'Pitch, tooth height, rake', 'Perforation and score cutting', 'Tear-out and ragged slits'],
+          [
+            'Straight / triangular serration',
+            'Pitch, tooth height, rake',
+            'Perforation and score cutting',
+            'Tear-out and ragged slits',
+          ],
           ['Curved (hook) tooth', 'Pitch, hook angle, depth', 'Film and paper perforation', 'Drag, uneven perforation'],
-          ['Heat-seal (crown) tooth', 'Crown height, radius, rake', 'Heat-seal film cutting', 'Leaking seal, poor weld'],
-          ['Slotted / wave tooth', 'Slot width, pitch, wave depth', 'Shredding and slitting', 'Uneven cut length, noise'],
-          ['Coarse guillotine tooth', 'Tooth count, spacing, thickness', 'Heavy film and foil', 'Edge chipping under load'],
+          [
+            'Heat-seal (crown) tooth',
+            'Crown height, radius, rake',
+            'Heat-seal film cutting',
+            'Leaking seal, poor weld',
+          ],
+          [
+            'Slotted / wave tooth',
+            'Slot width, pitch, wave depth',
+            'Shredding and slitting',
+            'Uneven cut length, noise',
+          ],
+          [
+            'Coarse guillotine tooth',
+            'Tooth count, spacing, thickness',
+            'Heavy film and foil',
+            'Edge chipping under load',
+          ],
         ],
       },
       {
@@ -1125,7 +1293,7 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
       {
         title: 'When we need a profile drawing rather than a description',
         description:
-          'If you have a drawing, we manufacture to it. If you have a sample, we scan it and issue a profile drawing for approval. If you have only a description — a pitch, a tooth height and a use case — we generate the profile and send it to you as a drawing before anything is cut. In all three cases the profile that goes into production is a drawing you have signed.',
+          'If you have a drawing, it is the basis. If you have a sample, the profile is scanned and issued as a drawing for approval. If you have only a description — a pitch, a tooth height and a use case — the profile is generated and sent to you as a drawing before anything is cut. In all three cases the profile that goes into production is a drawing you have signed.',
       },
       {
         title: 'Matching the hole pattern to the profile',
@@ -1152,12 +1320,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     ],
     related: [
       {
-        text: 'Heavy-Duty Granulator Rotors & Multi-Position Knife Sets',
+        text: 'Granulator Rotors and Multi-Position Knife Sets: Matching and Balance',
         href: '/custom/blade-geometries/heavy-duty-granulator-rotors/',
         description: 'Where a toothed blade becomes a multi-position assembly on a rotor.',
       },
       {
-        text: 'DFM & Tolerance Optimization for Custom Blades',
+        text: 'DFM for Blades: Which Tolerances Actually Matter',
         href: '/custom/print-to-part/dfm-tolerance-optimization/',
         description: 'How tolerance classes are applied to a toothed profile, where the error repeats.',
       },
@@ -1167,12 +1335,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
   {
     slug: 'heavy-duty-granulator-rotors',
     subtopic: 'blade-geometries',
-    title: 'Heavy-Duty Granulator Rotors & Multi-Position Knife Sets',
-    metaTitle: 'Custom Granulator Rotors & Multi-Position Knife Sets | Heavy-Duty Blades',
+    title: 'Granulator Rotors and Multi-Position Knife Sets: Matching and Balance',
+    metaTitle: 'Granulator Rotor & Knife Set Guide | Matching, Balance',
     metaDescription:
-      'Heavy-duty granulator rotors and multi-position knife sets: matched knife sets on a hub, dynamic balancing for high-RPM duty, D2 / DC53 / M2 materials, replaceable blades and matched-hole positioning.',
-    eyebrow: 'Geometry & Structure — Spec Page',
-    lead: 'A rotor is a system. The blades are a set, the set is balanced as an assembly, and the failure mode is usually the assembly — not the individual blade.',
+      'How a heavy-duty granulator rotor is built: matched knife sets mounted on a hub, dynamic balancing for high-RPM duty, D2 / DC53 / M2 materials, replaceable blades and matched-hole positioning.',
+    eyebrow: 'Geometry & Structure — Guide Page',
+    lead: 'How a rotor blade set is matched and balanced: why assembly tolerances matter more than individual blade tolerances, and what a replaced blade has to match.',
     specs: [
       { label: 'Typical Positions', value: '2, 3 or 4 knife positions per rotor' },
       { label: 'Balance', value: 'Dynamic balancing of the finished assembly' },
@@ -1199,7 +1367,11 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
         headers: ['Symptom', 'Most Likely Cause', 'Corrective Measure'],
         rows: [
           ['Vibration increasing with rpm', 'Unbalanced assembly', 'Dynamic balance of the rotor'],
-          ['One blade worn, others fine', 'Projection not matched across positions', 'Set all blades to equal projection'],
+          [
+            'One blade worn, others fine',
+            'Projection not matched across positions',
+            'Set all blades to equal projection',
+          ],
           ['Edge chipping on one position only', 'Local overload from a hard inclusion', 'Blade material upgrade'],
           ['Hub bore wear', 'Bore fit too loose for the duty', 'Replaceable knife set with proper fit'],
           ['Noise increase, no visible blade damage', 'Bearing wear, not blade wear', 'Rotor bearing replacement'],
@@ -1237,12 +1409,12 @@ export const CUSTOM_LEAVES: ReadonlyArray<CustomLeaf> = [
     ],
     related: [
       {
-        text: 'Serrated, Perforating & Heat-Seal Tooth Geometry',
+        text: 'Serrated and Perforated Teeth: Pitch, Depth and Profile Control',
         href: '/custom/blade-geometries/serrated-toothed-knives/',
         description: 'The tooth profile work that feeds into a toothed rotor set.',
       },
       {
-        text: 'Prototype to Production — 1 to 5 Pieces and Batch Ramp-Up',
+        text: 'From One Prototype to a Production Batch: What Changes and What Doesn’t',
         href: '/custom/print-to-part/prototype-to-production/',
         description: 'Keeping blade and hub consistent from the sample through the serial batch.',
       },
@@ -1285,17 +1457,3 @@ export const CUSTOM_FAILURE_ROUTES: ReadonlyArray<ClusterRoute> = [
     label: 'Mirror finish, zero burr — flatness and runout control',
   },
 ];
-
-
-
-
-
-
-
-
-
-
-
-
-
-

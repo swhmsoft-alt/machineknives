@@ -147,11 +147,14 @@ fresh task instead of being truncated or silently lost.
   `.clinerules/` describe the *semantics* only — do not hardcode percentages
   or byte counts anywhere else.
 - **Measurement**: `node scripts/context-usage.mjs` prints a JSON report
-  (`usedTokens`, `contextWindow`, `percent`, `trigger`, `source`). The agent
-  maintains the ledger `.clinerules/state/context-ledger.jsonl` (git-ignored);
-  entries are appended with `--append <kind> --file <path>` or
-  `--append <kind> --chars <n>`. If the ledger is missing the report degrades
-  to `source: "fallback-estimate"` — never present an estimate as exact.
+  (`usedTokens`, `contextWindow`, `percent`, `trigger`, `reliable`, `source`).
+  Source priority: **primary = Cline session history** (the script reads the
+  live session's token metrics — an authoritative measured value); **secondary =
+  agent ledger** `.clinerules/state/context-ledger.jsonl` (git-ignored), appended
+  with `--append <kind> --file <path>` or `--append <kind> --chars <n>` — an
+  estimate. If neither is available the report says `source: "unknown"` with
+  `usedTokens: null` — never report 0 as "safe", and never present an estimate
+  as exact.
 - **Handoff workflow**: run `/newtask.md` (a Cline workflow in
   `.clinerules/workflows/`). It writes a handoff document to
   `docs/handoff/YYYY-MM-DD-<topic>.md`, archives the ledger with

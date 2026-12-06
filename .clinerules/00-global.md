@@ -162,7 +162,7 @@ node scripts/check-unicode.mjs
 上下文窗口是有限资源。接近上限时必须把当前任务状态落盘成交接文档，并切换到全新任务继续，不得让工作被截断或静默丢失。
 
 - **阈值的唯一来源**：`scripts/context-usage.mjs` 顶部的常量区（触发百分比、字符→token 换算系数、名义字节上限、上下文窗口解析）。本文件与 `AGENTS.md` 只描述**语义**，禁止在别处硬编码百分比或字节数，避免多处漂移。
-- **占用度量**：运行 `node scripts/context-usage.mjs` 得到 JSON（`usedTokens` / `contextWindow` / `percent` / `trigger` / `source`）。agent 维护台账 `.clinerules/state/context-ledger.jsonl`（已 git 忽略），用 `--append <kind> --file <path>` 或 `--append <kind> --chars <n>` 登记。台账缺失时报告降级为 `source: "fallback-estimate"`，**不得把估算值当作精确值陈述**。
+- **占用度量**：运行 `node scripts/context-usage.mjs` 得到 JSON（`usedTokens` / `contextWindow` / `percent` / `trigger` / `reliable` / `source`）。数据源优先级：**主源 = Cline 真实会话历史**（脚本自动读取会话消息中的 token metrics，权威实测值）；**辅源 = agent 自记台账** `.clinerules/state/context-ledger.jsonl`（已 git 忽略，用 `--append <kind> --file <path>` 或 `--append <kind> --chars <n>` 登记，值为估算）；两者都不可用时 `source: "unknown"`、`usedTokens: null`，**不得用 0 冒充安全**，也不得把估算值当作精确值陈述。
 - **交接流程**：执行 `/newtask.md` 工作流（位于 `.clinerules/workflows/`）。它会写交接文档到 `docs/handoff/YYYY-MM-DD-<主题>.md`、用 `--reset` 归档台账，并提示用户用内置 `/newtask` 开启新任务。
 - **写入方式**：交接文档必须以 UTF-8 无 BOM 写入——用 Cline `editor` 工具或 Node `fs.writeFileSync(..., 'utf8')`，**严禁** PowerShell 重定向（`>` / `Out-File` / 不带 `-Encoding utf8` 的 `Set-Content`）。
 - **诚实红线**：未完成的工作不得写成已完成；未验证的必须标注未验证；`[MISSING SPECIFICATION]` / `[MISSING SPEC: ...]` 标记必须原样搬运到交接文档。

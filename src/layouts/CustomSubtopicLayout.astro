@@ -10,8 +10,6 @@ import Hero from '~/components/widgets/Hero.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
 
-import CustomRfqWorkbench from '~/components/widgets/CustomRfqWorkbench.astro';
-
 import { CUSTOM_LEAVES, type CustomSubtopic } from '~/data/_custom-cluster';
 import { CUSTOM_PAGE_LAST_REVIEWED, CUSTOM_PAGE_PUBLISHED } from '~/data/_custom-page';
 
@@ -67,7 +65,7 @@ const metadata = {
 
 const breadcrumb = [
   { text: 'Home', href: '/' },
-  { text: 'Custom Blades', href: '/custom/' },
+  { text: 'Custom Blade Guide', href: '/custom/' },
   { text: subtopic.title },
 ];
 ---
@@ -81,8 +79,13 @@ const breadcrumb = [
     title={subtopic.title}
     subtitle={subtopic.lead}
     actions={[
-      { variant: 'primary', text: 'Submit Drawing or Sample', href: '#rfq-workbench', icon: 'tabler:clipboard-text' },
-      { text: 'All Custom Topics', href: '/custom/' },
+      {
+        variant: 'primary',
+        text: 'See What This Chapter Covers',
+        href: '#chapter-pages',
+        icon: 'tabler:list-details',
+      },
+      { text: 'All Guide Chapters', href: '/custom/' },
     ]}
     specs={subtopic.specs.map((spec) => ({ ...spec }))}
     image={{
@@ -91,12 +94,12 @@ const breadcrumb = [
     }}
   />
 
-  <!-- 2. SPECIFICATION PAGES UNDER THIS TOPIC ─────────────────────────── -->
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+  <!-- 2. PAGES INSIDE THIS CHAPTER ─────────────────────────────────────── -->
+  <section id="chapter-pages" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
     <div class="mb-8">
-      <p class="text-sm font-semibold uppercase tracking-wide text-primary">Specification pages</p>
+      <p class="text-sm font-semibold uppercase tracking-wide text-primary">Pages in this chapter</p>
       <h2 class="mt-2 font-heading text-2xl font-bold leading-tight tracking-tighter text-default md:text-3xl">
-        The engineering answers inside this topic
+        What this chapter covers
       </h2>
     </div>
 
@@ -107,12 +110,8 @@ const breadcrumb = [
             href={`/custom/${subtopic.slug}/${leaf.slug}/`}
             class="group flex flex-col rounded-lg border border-slate-200 p-6 shadow-sm transition-colors hover:border-primary dark:border-slate-700"
           >
-            <span class="text-xs font-semibold uppercase tracking-wide text-primary">
-              {leaf.eyebrow}
-            </span>
-            <h3 class="mt-2 text-lg font-bold text-default transition-colors group-hover:text-primary">
-              {leaf.title}
-            </h3>
+            <span class="text-xs font-semibold uppercase tracking-wide text-primary">{leaf.eyebrow}</span>
+            <h3 class="mt-2 text-lg font-bold text-default transition-colors group-hover:text-primary">{leaf.title}</h3>
             <p class="mt-2 text-sm text-muted">{leaf.lead}</p>
             <dl class="mt-4 flex flex-col gap-1.5">
               {leaf.specs.map((spec) => (
@@ -123,7 +122,7 @@ const breadcrumb = [
               ))}
             </dl>
             <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-              Read the specification
+              Read this page
               <span aria-hidden="true">→</span>
             </span>
           </a>
@@ -138,9 +137,7 @@ const breadcrumb = [
       {
         subtopic.sections.map((section) => (
           <div class="lg:col-span-6">
-            <h2 class="font-heading text-xl font-bold tracking-tight text-default md:text-2xl">
-              {section.title}
-            </h2>
+            <h2 class="font-heading text-xl font-bold tracking-tight text-default md:text-2xl">{section.title}</h2>
             <p class="mt-3 leading-relaxed text-muted">{section.description}</p>
           </div>
         ))
@@ -153,21 +150,18 @@ const breadcrumb = [
     id="faq"
     tagline="Questions on this topic"
     title={`${subtopic.title} — What Buyers Ask`}
-    subtitle="If your question is not here, put it in the RFQ below and an engineer will answer it directly."
+    subtitle="If your question is not here, send it to an engineer and it will be answered directly."
     items={subtopic.faqs.map((faq) => ({ ...faq }))}
   />
 
-  <!-- 5. RFQ WORKBENCH ────────────────────────────────────────────────── -->
-  <CustomRfqWorkbench interest={subtopic.interest} />
-
-  <!-- 6. CTA CLOSER ──────────────────────────────────────────────────── -->
+  <!-- 5. CTA CLOSER ──────────────────────────────────────────────────── -->
   <PrecisionCta
     id="custom-subtopic-cta"
-    eyebrow="Custom Engineering"
+    eyebrow="Custom Blade Guide"
     title={`<span class="block text-white">Send the drawing</span><span class="mt-1 block bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 50%, #fbbf24 100%);">or the failed blade</span>`}
     subtitle="An engineer reads it, tells you what the blade is actually failing on, and quotes the material, hardness, tolerance and lead time within one business day."
-    primaryAction={{ text: 'Start an Enquiry', href: '#rfq-workbench' }}
-    secondaryAction={{ text: 'All Custom Topics', href: '/custom/', isMailto: false }}
+    primaryAction={{ text: 'Start an Enquiry', href: '/contact/?intent=custom' }}
+    secondaryAction={{ text: 'All Guide Chapters', href: '/custom/', isMailto: false }}
     trustItems={[
       'One-piece orders accepted',
       'Mutual NDA before drawing review',

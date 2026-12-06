@@ -51,10 +51,10 @@ const STATIC_PAGE_LABELS: Record<string, string> = {
   // Topics" rather than the URL-default "Home › Blog › Topics" (which
   // would still happen to read correctly, but only by coincidence).
   topics: 'Topics',
-  // /custom/ — the custom blade engineering silo. Kept identical to the
-  // navigation label ("Custom Engineering") so the visible breadcrumb, the
+  // /custom/ — the custom blade guide silo. Kept identical to the
+  // navigation label ("Custom Blade Guide") so the visible breadcrumb, the
   // JSON-LD BreadcrumbList and the menu entry never disagree.
-  custom: 'Custom Engineering',
+  custom: 'Custom Blade Guide',
   // /applications/ — the buyer-dimension silo. Kept identical to the
   // navigation label ("Applications") so the visible breadcrumb, the
   // JSON-LD BreadcrumbList and the menu entry never disagree.
@@ -70,18 +70,18 @@ const CUSTOM_CLUSTER_LABELS: Record<string, string> = {
   'reverse-engineering': 'Reverse Engineering',
   'print-to-part': 'Print to Part',
   'materials-metallurgy': 'Materials & Metallurgy',
-  'precision-coatings': 'Precision & Coatings',
+  'precision-coatings': 'Grinding & Coatings',
   'blade-geometries': 'Geometry & Structure',
   'worn-sample-measurement': 'Worn Sample Measurement',
-  'oem-replacement-knives': 'OEM Replacement Blades',
-  'dfm-tolerance-optimization': 'DFM & Tolerance Optimization',
+  'oem-replacement-knives': 'Drop-In Replacement Blades',
+  'dfm-tolerance-optimization': 'DFM & Tolerance',
   'prototype-to-production': 'Prototype to Production',
   'd2-vs-dc53-vs-m2': 'D2 vs DC53 vs M2',
   'tungsten-carbide-blades': 'Tungsten Carbide Blades',
   'cryogenic-heat-treatment': 'Cryogenic Heat Treatment',
   'ptfe-non-stick-blades': 'PTFE & DLC Coatings',
-  'mirror-finish-burr-free': 'Mirror Finish, Zero Burr',
-  'serrated-toothed-knives': 'Serrated & Perforated Geometry',
+  'mirror-finish-burr-free': 'Zero-Burr Slitting',
+  'serrated-toothed-knives': 'Serrated & Perforated Teeth',
   'heavy-duty-granulator-rotors': 'Granulator Rotors',
 };
 

@@ -10,9 +10,7 @@
 import PageLayout from '~/layouts/PageLayout.astro';
 
 import Hero from '~/components/widgets/Hero.astro';
-import Stats from '~/components/widgets/Stats.astro';
 import Features from '~/components/widgets/Features.astro';
-import Steps from '~/components/widgets/Steps.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
 
@@ -22,11 +20,11 @@ import CustomClusterCards from '~/components/widgets/CustomClusterCards.astro';
 import CustomRfqWorkbench from '~/components/widgets/CustomRfqWorkbench.astro';
 
 import {
-  APPLICATION_CASES,
+  BEFORE_YOU_SEND,
   CUSTOM_FAQS,
+  CUSTOM_HUB_RFQ_INTEREST,
   CUSTOM_PAGE_LAST_REVIEWED,
   CUSTOM_PAGE_PUBLISHED,
-  DELIVERY_STEPS,
   HERO_ACTIONS,
   HERO_IMAGE,
   HERO_SPECS,
@@ -56,8 +54,7 @@ const graph = generatePageSchema('webpage', '/custom/', () => [
     isPartOf: { '@id': `${SITE_URL}#website` },
   },
   buildArticle({
-    headline:
-      'Custom Industrial Blades & Machine Knives — Made to Drawing or Reverse-Engineered from Your Sample',
+    headline: CUSTOM_HUB.title,
     description: CUSTOM_HUB.metaDescription,
     dateModified: CUSTOM_PAGE_LAST_REVIEWED,
     datePublished: CUSTOM_PAGE_PUBLISHED,
@@ -80,25 +77,11 @@ const metadata = {
   },
 };
 
-/** Headline engineering numbers — the fastest credibility signal for a buyer. */
-const headlineStats = [
-  { title: 'Quote turnaround', amount: '1 day', icon: 'tabler:clock' },
-  { title: 'Dimensional tolerance', amount: '± 0.01 mm', icon: 'tabler:ruler-measure' },
-  { title: 'Flatness / runout', amount: '≤ 0.005 mm', icon: 'tabler:arrows-vertical' },
-  { title: 'Dispatch lead time', amount: '5 weeks', icon: 'tabler:truck' },
-];
-
-/** Module 4 — application proof rendered as an outcome-led feature grid. */
-const applicationItems = APPLICATION_CASES.map((item) => ({
-  title: item.industry,
-  description:
-    `<strong>Problem:</strong> ${item.pain} <strong>Countermeasure:</strong> ${item.solution} <strong>Result:</strong> ${item.result}`,
-  icon: 'tabler:flask',
-  callToAction: {
-    text: `View ${item.industry}`,
-    href: item.href,
-    variant: 'link' as const,
-  },
+/** Module 4b — the six things to settle before a drawing or sample goes out. */
+const beforeYouSendItems = BEFORE_YOU_SEND.map((item) => ({
+  title: item.title,
+  description: item.description,
+  icon: 'tabler:list-check',
 }));
 
 /** Module 5b — the documentation that ships with every custom batch. */
@@ -109,7 +92,7 @@ const qualityGateItems = QUALITY_GATES.map((gate) => ({
 }));
 ---
 
-<PageLayout metadata={metadata} breadcrumb={[{ text: 'Home', href: '/' }, { text: 'Custom Blades' }]}>
+<PageLayout metadata={metadata} breadcrumb={[{ text: 'Home', href: '/' }, { text: 'Custom Blade Guide' }]}>
   <script type="application/ld+json" set:html={jsonLd} />
 
   <!-- 1. HERO ─────────────────────────────────────────────────────────── -->
@@ -122,49 +105,36 @@ const qualityGateItems = QUALITY_GATES.map((gate) => ({
     image={HERO_IMAGE}
   />
 
-  <!-- 2. HEADLINE NUMBERS ─────────────────────────────────────────────── -->
-  <Stats id="custom-numbers" title="What You Can Hold Us To" stats={headlineStats} />
+  <!-- 2. THREE STARTING SITUATIONS ────────────────────────────────────── -->
+  <CustomPathways id="starting-paths" />
 
-  <!-- 3. TWO ENGAGEMENT PATHS ─────────────────────────────────────────── -->
-  <CustomPathways />
-
-  <!-- 4. FAILURE → SOLUTION MATRIX ─────────────────────────────────────── -->
+  <!-- 3. FAILURE → SOLUTION MATRIX ─────────────────────────────────────── -->
   <FailureMatrix />
 
-  <!-- 5. ENGINEERING CLUSTER (five sub-topics, eleven spec pages) ──────── -->
+  <!-- 4. GUIDE CHAPTERS (five chapters, eleven pages) ──────────────────── -->
   <CustomClusterCards />
 
-  <!-- 6. APPLICATION PROOF ─────────────────────────────────────────────── -->
+  <!-- 5. BEFORE YOU SEND ──────────────────────────────────────────────── -->
   <Features
-    id="application-cases"
-    tagline="Application proof"
-    title="Three Lines We Fixed by Re-Specifying the Blade"
-    subtitle="Each case below started as a failed blade and a downtime number. The countermeasure — not the price — is what moved the result."
-    items={applicationItems}
+    id="before-you-send"
+    tagline="Before you send anything"
+    title="Six Things to Settle Before You Send a Drawing or a Sample"
+    subtitle="Most quotations go wrong on information, not on steel. These six items are what an engineer needs in order to answer with a specification instead of a question."
+    items={beforeYouSendItems}
     columns={3}
   />
 
-  <!-- 7. DELIVERY CHAIN ────────────────────────────────────────────────── -->
-  <Steps
-    id="delivery-chain"
-    tagline="Delivery"
-    title="From Enquiry to Dispatch in Five Weeks"
-    subtitle="No steel is ordered and no furnace time is booked before your engineer signs the approval drawing. Every stage below has a named owner."
-    items={DELIVERY_STEPS.map((step) => ({ ...step }))}
-    defaultIcon="tabler:check"
-  />
-
-  <!-- 8. QUALITY GATE — WHAT SHIPS WITH THE BLADE ─────────────────────── -->
+  <!-- 6. QUALITY GATE — WHAT SHIPS WITH THE BLADE ─────────────────────── -->
   <Features
     id="quality-gate"
-    tagline="Quality gate"
-    title="What Ships in the Box With Every Custom Blade"
-    subtitle="The documentation is the product. A blade without a CMM report and a mill certificate is an untraceable part, and we do not ship untraceable parts."
+    tagline="Documentation"
+    title="What Ships in the Box With Every Custom Batch"
+    subtitle="A blade without a dimensional report and a mill certificate is an untraceable part. These are the records that come with every batch, so a repeat order can be compared against the first one."
     items={qualityGateItems}
     columns={3}
   />
 
-  <!-- 9. FAQ ───────────────────────────────────────────────────────────── -->
+  <!-- 7. FAQ ───────────────────────────────────────────────────────────── -->
   <FAQs
     id="faq"
     tagline="Procurement and engineering"
@@ -173,13 +143,13 @@ const qualityGateItems = QUALITY_GATES.map((gate) => ({
     items={CUSTOM_FAQS.map((faq) => ({ ...faq }))}
   />
 
-  <!-- 10. RFQ WORKBENCH ────────────────────────────────────────────────── -->
-  <CustomRfqWorkbench />
+  <!-- 8. RFQ WORKBENCH ────────────────────────────────────────────────── -->
+  <CustomRfqWorkbench interest={CUSTOM_HUB_RFQ_INTEREST} />
 
-  <!-- 11. CTA CLOSER ──────────────────────────────────────────────────── -->
+  <!-- 9. CTA CLOSER ──────────────────────────────────────────────────── -->
   <PrecisionCta
     id="custom-cta"
-    eyebrow="Custom Engineering"
+    eyebrow="Custom Blade Guide"
     title={`<span class="block text-white">Have the drawing</span><span class="mt-1 block bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 50%, #fbbf24 100%);">or the broken sample?</span>`}
     subtitle="Either way we start the same way: an engineer reads it, tells you what the blade is actually failing on, and quotes the material, hardness, tolerance and lead time within one business day."
     primaryAction={{ text: 'Start an Enquiry', href: '#rfq-workbench' }}

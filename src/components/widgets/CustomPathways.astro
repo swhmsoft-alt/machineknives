@@ -1,9 +1,9 @@
 ---
 // CustomPathways.astro — Module 2 of /custom/.
 //
-// Renders the two engineering entry points side by side: print-to-part from a
-// drawing, and reverse-engineering from a worn sample. Pure presentational —
-// every string comes from ~/data/_custom-page.ts.
+// Renders the three situations a reader can start from side by side: they have
+// a drawing, they have a worn sample, or they only have the machine and the
+// problem. Pure presentational — every string comes from ~/data/_custom-page.ts.
 import { Icon } from 'astro-icon/components';
 
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
@@ -22,9 +22,9 @@ interface Props {
 
 const {
   id = 'custom-pathways',
-  title = 'Two Ways to Start a Custom Build',
-  subtitle = 'Both routes end in the same place: a signed 2D drawing, a quoted material grade and a batch produced under one quality system.',
-  tagline = 'Engagement models',
+  title = 'Start From Where You Are',
+  subtitle = 'Every custom blade enquiry begins from one of three situations. Each one ends the same way: a signed 2D drawing, a quoted material grade and a documented batch.',
+  tagline = 'Starting points',
   cta,
 } = Astro.props;
 ---
@@ -32,7 +32,7 @@ const {
 <WidgetWrapper id={id} containerClass="max-w-6xl mx-auto pathways-section">
   <Headline title={title} subtitle={subtitle} tagline={tagline} />
 
-  <div class="grid gap-6 md:grid-cols-2">
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {
       PATHWAYS.map((pathway) => (
         <article class="pathway-card">
@@ -45,7 +45,7 @@ const {
           <p class="pathway-applies">{pathway.appliesTo}</p>
 
           <div class="pathway-block">
-            <p class="pathway-block-label">What you send us</p>
+            <p class="pathway-block-label">What to gather</p>
             <ul class="pathway-list">
               {pathway.inputs.map((input) => (
                 <li>
@@ -57,7 +57,7 @@ const {
           </div>
 
           <div class="pathway-block">
-            <p class="pathway-block-label">What we deliver</p>
+            <p class="pathway-block-label">What you get</p>
             <ul class="pathway-list">
               {pathway.deliverables.map((deliverable) => (
                 <li>

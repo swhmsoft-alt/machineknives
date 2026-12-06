@@ -11,7 +11,6 @@ import FAQs from '~/components/widgets/FAQs.astro';
 import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
 
 import CustomEngineeringTable from '~/components/widgets/CustomEngineeringTable.astro';
-import CustomRfqWorkbench from '~/components/widgets/CustomRfqWorkbench.astro';
 
 import { CUSTOM_SUBTOPICS, type CustomLeaf } from '~/data/_custom-cluster';
 import { CUSTOM_PAGE_LAST_REVIEWED, CUSTOM_PAGE_PUBLISHED } from '~/data/_custom-page';
@@ -68,7 +67,7 @@ const metadata = {
 
 const breadcrumb = [
   { text: 'Home', href: '/' },
-  { text: 'Custom Blades', href: '/custom/' },
+  { text: 'Custom Blade Guide', href: '/custom/' },
   ...(subtopic ? [{ text: subtopic.title, href: `/custom/${subtopic.slug}/` }] : []),
   { text: leaf.title },
 ];
@@ -83,10 +82,15 @@ const breadcrumb = [
     title={leaf.title}
     subtitle={leaf.lead}
     actions={[
-      { variant: 'primary', text: 'Submit Drawing or Sample', href: '#rfq-workbench', icon: 'tabler:clipboard-text' },
+      {
+        variant: 'primary',
+        text: 'Read the Direct Answer',
+        href: '#direct-answer',
+        icon: 'tabler:bulb',
+      },
       ...(subtopic
         ? [{ text: subtopic.title, href: `/custom/${subtopic.slug}/` }]
-        : [{ text: 'All Custom Topics', href: '/custom/' }]),
+        : [{ text: 'All Guide Chapters', href: '/custom/' }]),
     ]}
     specs={leaf.specs.map((spec) => ({ ...spec }))}
     image={{
@@ -96,7 +100,7 @@ const breadcrumb = [
   />
 
   <!-- 2. DIRECT ANSWER BOX ────────────────────────────────────────────── -->
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+  <section id="direct-answer" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
     <div class="rounded-lg border border-slate-200 p-6 shadow-sm md:p-8 dark:border-slate-700">
       <p class="text-sm font-semibold uppercase tracking-wide text-primary">Direct answer</p>
       <h2 class="mt-2 font-heading text-2xl font-bold leading-tight tracking-tighter text-default md:text-3xl">
@@ -115,9 +119,7 @@ const breadcrumb = [
       {
         leaf.sections.map((section) => (
           <div class="lg:col-span-6">
-            <h2 class="font-heading text-xl font-bold tracking-tight text-default md:text-2xl">
-              {section.title}
-            </h2>
+            <h2 class="font-heading text-xl font-bold tracking-tight text-default md:text-2xl">{section.title}</h2>
             <p class="mt-3 leading-relaxed text-muted">{section.description}</p>
           </div>
         ))
@@ -141,9 +143,7 @@ const breadcrumb = [
               href={link.href}
               class="group flex flex-col rounded-lg border border-slate-200 p-6 shadow-sm transition-colors hover:border-primary dark:border-slate-700"
             >
-              <h3 class="text-lg font-bold text-default transition-colors group-hover:text-primary">
-                {link.text}
-              </h3>
+              <h3 class="text-lg font-bold text-default transition-colors group-hover:text-primary">{link.text}</h3>
               <p class="mt-2 text-sm text-muted">{link.description}</p>
               <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">
                 Read the specification
@@ -161,21 +161,18 @@ const breadcrumb = [
     id="faq"
     tagline="Questions on this specification"
     title={`${leaf.title} — What Buyers Ask`}
-    subtitle="If your question is not here, put it in the RFQ below and an engineer will answer it directly."
+    subtitle="If your question is not here, send it to an engineer and it will be answered directly."
     items={leaf.faqs.map((faq) => ({ ...faq }))}
   />
 
-  <!-- 7. RFQ WORKBENCH ────────────────────────────────────────────────── -->
-  <CustomRfqWorkbench interest={leaf.interest} />
-
-  <!-- 8. CTA CLOSER ──────────────────────────────────────────────────── -->
+  <!-- 7. CTA CLOSER ──────────────────────────────────────────────────── -->
   <PrecisionCta
     id="custom-spec-cta"
-    eyebrow="Custom Engineering"
+    eyebrow="Custom Blade Guide"
     title={`<span class="block text-white">Send the drawing</span><span class="mt-1 block bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 50%, #fbbf24 100%);">or the failed blade</span>`}
     subtitle="An engineer reads it, tells you what the blade is actually failing on, and quotes the material, hardness, tolerance and lead time within one business day."
-    primaryAction={{ text: 'Start an Enquiry', href: '#rfq-workbench' }}
-    secondaryAction={{ text: 'All Custom Topics', href: '/custom/', isMailto: false }}
+    primaryAction={{ text: 'Start an Enquiry', href: '/contact/?intent=custom' }}
+    secondaryAction={{ text: 'All Guide Chapters', href: '/custom/', isMailto: false }}
     trustItems={[
       'One-piece orders accepted',
       'Mutual NDA before drawing review',

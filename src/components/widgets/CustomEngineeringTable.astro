@@ -57,6 +57,14 @@ const { table, id } = Astro.props;
       </tbody>
     </table>
   </div>
+
+  {
+    table.note && (
+      <p class="mt-3 text-sm text-muted">
+        <span class="font-semibold text-default">Note:</span> {table.note}
+      </p>
+    )
+  }
 </WidgetWrapper>
 
 <style>

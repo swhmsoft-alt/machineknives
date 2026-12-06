@@ -20,14 +20,12 @@ interface Props {
 
 const {
   id = 'custom-cluster',
-  title = 'Five Engineering Sub-Topics, Eleven Specification Pages',
-  subtitle =
-    'Each sub-topic is a decision an engineer actually has to make. Open the one that matches your failure mode — the specification pages underneath it carry the numbers.',
-  tagline = 'Engineering cluster',
+  title = 'Five Chapters, Eleven Detailed Pages',
+  subtitle = 'Each chapter answers one question a buyer has to settle before a blade can be specified. Open the one that matches your problem — the pages underneath it carry the numbers.',
+  tagline = 'Guide chapters',
 } = Astro.props;
 
-const leavesBySubtopic = (slug: string) =>
-  CUSTOM_LEAVES.filter((leaf) => leaf.subtopic === slug);
+const leavesBySubtopic = (slug: string) => CUSTOM_LEAVES.filter((leaf) => leaf.subtopic === slug);
 ---
 
 <WidgetWrapper id={id} containerClass="max-w-7xl mx-auto cluster-section">
@@ -53,7 +51,7 @@ const leavesBySubtopic = (slug: string) =>
             ))}
           </dl>
 
-          <p class="cluster-leaf-label">Specification pages</p>
+          <p class="cluster-leaf-label">Pages in this chapter</p>
           <ul class="cluster-leaves">
             {leavesBySubtopic(subtopic.slug).map((leaf) => (
               <li>
@@ -66,7 +64,7 @@ const leavesBySubtopic = (slug: string) =>
           </ul>
 
           <a href={`/custom/${subtopic.slug}/`} class="cluster-cta">
-            Open {subtopic.title}
+            Read this chapter
             <Icon name="tabler:arrow-right" class="h-4 w-4" aria-hidden="true" />
           </a>
         </article>

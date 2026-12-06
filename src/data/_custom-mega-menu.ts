@@ -52,41 +52,40 @@ export interface MegaMenuData {
 
 export const CUSTOM_MEGA_MENU: MegaMenuData = {
   hub: {
-    text: 'Custom Engineering Overview',
+    text: 'Custom Blade Guide',
     href: '/custom/',
-    description:
-      'End-to-end custom blade manufacturing from sample or CAD to bulk delivery.',
+    description: 'Five chapters on how a custom machine knife is specified, sourced and verified.',
     icon: 'tabler:settings',
   },
   items: [
     {
       text: 'Reverse Engineering',
       href: '/custom/reverse-engineering/',
-      description: '3D optical scanning & replication from worn samples or OEM parts.',
+      description: 'How a worn blade is measured and turned back into a drawing.',
       icon: 'tabler:line-scan',
     },
     {
       text: 'Print-to-Part & DFM',
       href: '/custom/print-to-part/',
-      description: 'CAD-to-production machining with tolerance & cost optimization.',
+      description: 'Which tolerances are functional, and which only raise the price.',
       icon: 'tabler:ruler-measure',
     },
     {
       text: 'Materials & Metallurgy',
       href: '/custom/materials-metallurgy/',
-      description: 'D2, DC53, M2, Tungsten Carbide & -196°C cryogenic heat treat.',
+      description: 'Choosing D2, DC53, M2, carbide and cryogenic treatment.',
       icon: 'tabler:atom',
     },
     {
       text: 'Grinding & Coatings',
       href: '/custom/precision-coatings/',
-      description: 'Ra 0.1 mirror finish, tight runout & PTFE / DLC coatings.',
+      description: 'Flatness, runout, mirror finish and the PTFE / DLC choice.',
       icon: 'tabler:layers-subtract',
     },
     {
       text: 'Complex Geometries',
       href: '/custom/blade-geometries/',
-      description: 'Custom serrated, perforating & multi-hole granulator knives.',
+      description: 'Specifying tooth pitch, perforation and rotor knife sets.',
       icon: 'tabler:geometry',
     },
   ],

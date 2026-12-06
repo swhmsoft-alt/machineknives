@@ -1,0 +1,7 @@
+src\pages\index.astro	348
+src\data\_home-page.ts	411
+src\components\widgets\CustomEngineeringTable.astro	70
+src\components\widgets\Steps.astro	77
+src\components\widgets\PrecisionCta.astro	200
+src\components\widgets\Hero.astro	209
+src\components\widgets\Features.astro	88

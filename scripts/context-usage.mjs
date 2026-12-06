@@ -5,13 +5,16 @@
  * 为 `.clinerules/workflows/newtask.md`（/newtask.md）提供机器可读的
  * 上下文占用判定：usedTokens / contextWindow / percent / trigger。
  *
- * 数据来源：agent 自记台账 `.clinerules/state/context-ledger.jsonl`
- *   每行一条 JSON：{ ts, kind, latin, cjk, other }
- *   kind ∈ user | assistant | tool | system
+ * 数据来源（优先级从高到低）
+ *   1. 主源：Cline 真实会话历史 —— ~/.cline/data/sessions/<id>/<id>.messages.json
+ *      中最后一条 assistant 消息的 metrics.inputTokens（权威值）。
+ *   2. 辅源：agent 自记台账 `.clinerules/state/context-ledger.jsonl`
+ *      每行一条 JSON：{ ts, kind, latin, cjk, other }，kind ∈ user | assistant | tool | system。
+ *   3. 均不可用时 source = "unknown"，usedTokens = null —— **不得**用 0 冒充安全。
  *
  * 设计约束
- *   - 不读取 Cline 内部存储（extension state / SQLite），避免扩展升级即失效。
- *   - 台账缺失或损坏时降级为 fallback-estimate，绝不虚报占用。
+ *   - 不读取 Cline 内部 SQLite 状态，避免扩展升级即失效。
+ *   - 台账缺失或损坏时降级，绝不虚报占用。
  *
  * 用法
  *   node scripts/context-usage.mjs                          # 输出占用报告 JSON
@@ -20,7 +23,16 @@
  *   node scripts/context-usage.mjs --append assistant --chars 1200 --cjk 300
  */
 
-import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, appendFileSync } from 'node:fs';
+import {
+  readFileSync,
+  writeFileSync,
+  renameSync,
+  existsSync,
+  mkdirSync,
+  appendFileSync,
+  readdirSync,
+  statSync,
+} from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -92,7 +104,7 @@ function emptyCounts() {
 export function readLedger() {
   if (!existsSync(LEDGER_FILE)) return { ...emptyCounts(), ok: false };
 
-  let raw = '';
+  let raw;
   try {
     raw = readFileSync(LEDGER_FILE, 'utf8');
   } catch {
@@ -214,26 +226,149 @@ function contextWindowFromModelCache() {
  * 计算
  * ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------ *
+ * 主源：Cline 真实会话历史
+ *
+ * Cline 把每个会话的完整消息（含每条 assistant 消息的 token metrics）
+ * 落盘在 ~/.cline/data/sessions/<sessionId>/<sessionId>.messages.json。
+ * 其中 assistant 消息的 metrics.inputTokens 就是**下一次请求实际会携带的
+ * 上下文 token 数** —— 这是唯一权威值，优于任何字符数估算。
+ *
+ * 探测策略：
+ *   1. 在会话目录中找出 workspace_root 与本仓库匹配的会话；
+ *   2. 同目录下多个会话时，取 messages 文件 mtime 最新的一个；
+ *   3. 读取最后一条带 metrics 的 assistant 消息，取 inputTokens。
+ * ------------------------------------------------------------------ */
+
+/** 规范化路径用于比较（大小写、斜杠、尾缀统一） */
+function normalizePath(p) {
+  return String(p || '')
+    .replace(/\\/g, '/')
+    .replace(/\/+$/, '')
+    .toLowerCase();
+}
+
+/** 候选会话根目录：优先新版 CLI/扩展布局，其次 VS Code globalStorage */
+function sessionRoots() {
+  const roots = [];
+  const home = process.env.USERPROFILE || process.env.HOME;
+  if (home) roots.push(join(home, '.cline', 'data', 'sessions'));
+  if (process.env.APPDATA) {
+    roots.push(
+      join(process.env.APPDATA, 'Code', 'User', 'globalStorage', 'saoudrizwan.claude-dev', 'sessions')
+    );
+  }
+  return roots;
+}
+
+/**
+ * 读取真实会话上下文占用。
+ * @param {string} workspaceRoot 本仓库根目录
+ * @returns {{usedTokens:number|null, sessionId:string|null, source:'cline-session-history'|'not-found'}}
+ */
+export function readSessionHistory(workspaceRoot) {
+  const target = normalizePath(workspaceRoot);
+
+  for (const root of sessionRoots()) {
+    if (!existsSync(root)) continue;
+    let entries;
+    try {
+      entries = readdirSync(root, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+
+    let best = null;
+    for (const dirent of entries) {
+      if (!dirent.isDirectory()) continue;
+      const sessionDir = join(root, dirent.name);
+      const metaPath = join(sessionDir, `${dirent.name}.json`);
+      const msgsPath = join(sessionDir, `${dirent.name}.messages.json`);
+      if (!existsSync(metaPath) || !existsSync(msgsPath)) continue;
+
+      let cwd;
+      try {
+        const meta = JSON.parse(readFileSync(metaPath, 'utf8'));
+        cwd = meta.workspace_root || meta.cwd || '';
+      } catch {
+        continue;
+      }
+      if (!cwd || normalizePath(cwd) !== target) continue;
+
+      let mtime;
+      try {
+        mtime = statSync(msgsPath).mtimeMs;
+      } catch {
+        continue;
+      }
+      if (!best || mtime > best.mtime) best = { mtime, msgsPath, sessionId: dirent.name };
+    }
+
+    if (!best) continue;
+
+    let messages;
+    try {
+      const data = JSON.parse(readFileSync(best.msgsPath, 'utf8'));
+      messages = Array.isArray(data) ? data : (data.messages ?? []);
+    } catch {
+      continue;
+    }
+
+    for (let i = messages.length - 1; i >= 0; i -= 1) {
+      const m = messages[i];
+      const mt = m?.metrics;
+      if (m?.role === 'assistant' && mt && Number.isFinite(mt.inputTokens)) {
+        const out = Number.isFinite(mt.outputTokens) ? mt.outputTokens : 0;
+        return {
+          usedTokens: Math.round(mt.inputTokens + out),
+          sessionId: best.sessionId,
+          source: 'cline-session-history',
+        };
+      }
+    }
+  }
+
+  return { usedTokens: null, sessionId: null, source: 'not-found' };
+}
+
 /**
  * @param {{latin:number,cjk:number,other:number,entries:number,ok:boolean}} ledger
  */
-export function computeUsage(ledger) {
+export function computeUsage(ledger, workspaceRoot = ROOT) {
   const { window, source: windowSource } = resolveContextWindow();
 
-  const usedTokens =
+  const history = readSessionHistory(workspaceRoot);
+
+  const ledgerTokens =
     ledger.latin / CHARS_PER_TOKEN.latin +
     ledger.cjk / CHARS_PER_TOKEN.cjk +
     ledger.other / CHARS_PER_TOKEN.other;
 
-  const percent = window > 0 ? (usedTokens / window) * 100 : 0;
-  const usable = ledger.ok && ledger.entries > 0;
+  // 优先级：真实会话历史 > 自记台账 > 未知（绝不用 0 冒充安全）
+  let usedTokens = null;
+  let source = 'unknown';
+  let reliable = false;
+  if (history.usedTokens !== null) {
+    usedTokens = history.usedTokens;
+    source = history.source;
+    reliable = true;
+  } else if (ledger.ok && ledger.entries > 0) {
+    usedTokens = Math.round(ledgerTokens);
+    source = 'ledger';
+    reliable = true;
+  }
+
+  const percent = usedTokens !== null && window > 0 ? (usedTokens / window) * 100 : null;
 
   return {
-    usedTokens: Math.round(usedTokens),
+    usedTokens: usedTokens === null ? null : Math.round(usedTokens),
     contextWindow: window,
-    percent: Number(percent.toFixed(2)),
-    trigger: usable && percent >= TRIGGER_PERCENT,
-    source: usable ? 'ledger' : 'fallback-estimate',
+    percent: percent === null ? null : Number(percent.toFixed(2)),
+    // 只有拿到可信占用时才允许判定触发
+    trigger: reliable && percent !== null && percent >= TRIGGER_PERCENT,
+    reliable,
+    source,
+    sessionId: history.sessionId,
     windowSource,
     entries: ledger.entries,
     latin: ledger.latin,

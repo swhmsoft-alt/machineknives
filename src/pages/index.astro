@@ -1,365 +1,226 @@
 ---
+// Home page — stage 4 (skeleton assembly) of the homepage rebuild.
+// Upper basis: docs/05-home-semantic-blueprint.md (stage 1) +
+// docs/06-home-component-mapping.md (stage 3) + src/data/_home-page.ts (stage 2 data layer).
+//
+// This file is a transparent shell: every user-visible string comes from
+// ~/data/_home-page. The blocks below only bind data to existing widgets.
 import Layout from '~/layouts/PageLayout.astro';
 
 import Hero from '~/components/widgets/Hero.astro';
-import IntentRouter from '~/components/widgets/IntentRouter.astro';
-import Note from '~/components/widgets/Note.astro';
 import Features from '~/components/widgets/Features.astro';
 import Steps from '~/components/widgets/Steps.astro';
+import Content from '~/components/widgets/Content.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
-import Stats from '~/components/widgets/Stats.astro';
+import CustomEngineeringTable from '~/components/widgets/CustomEngineeringTable.astro';
 import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
+import HomeCases from '~/components/widgets/HomeCases.astro';
+import HomeEntityMatrix from '~/components/widgets/HomeEntityMatrix.astro';
+
+import {
+  HOME_HERO,
+  HOME_TRUST_BAR,
+  HOME_BUSINESS_LINES,
+  HOME_PROCESS,
+  HOME_INPUTS,
+  HOME_DISCIPLINE,
+  HOME_CAPABILITY_TABLE,
+  HOME_PRODUCTION,
+  HOME_CASES,
+  HOME_INSPECTION,
+  HOME_DELIVERY,
+  HOME_FAQ,
+  HOME_RFQ,
+  HOME_ENTITY_MATRIX,
+  HOME_MATERIAL_TABLE,
+  HOME_EVIDENCE,
+} from '~/data/_home-page';
+
+import type { CallToAction, Item } from '~/types';
 
 const metadata = {
   title: 'Custom Machine Knives | Industrial Blades Manufacturer',
   description:
-    'Custom industrial machine knives and blades manufactured to your drawing or sample. D2, SKD11, M2 HSS and carbide options with precision grinding and QC.',
+    'Custom industrial machine knives and blades built to your drawing. D2, SKD11, M2 HSS, H13 and carbide with precision grinding, CMM inspection and an EN 10204 3.1 certificate per batch.',
   ignoreTitleTemplate: true,
 };
 
-const heroImage = { src: "/homepage/precision-industrial-blade-manufacturing.webp", alt: "Precision surface grinder finishing the bevel of a long D2 tool-steel machine knife blade" };
+// ─── Image bindings (resource paths only — copy lives in the data layer) ──────
+const heroImage = {
+  src: '/homepage/precision-industrial-blade-manufacturing.webp',
+  alt: 'Precision surface grinder finishing the bevel of a long D2 tool-steel machine knife blade',
+};
+
+const productionImage = {
+  src: '/images/services/manufacturing-service-operations.webp',
+  alt: HOME_PRODUCTION.imageAlt,
+};
+
+const inspectionItems: Item[] = HOME_INSPECTION.items.map((item) => ({
+  title: item.title,
+  description: item.description,
+}));
+
+const evidenceItems: Item[] = HOME_EVIDENCE.items.map((item) => ({
+  title: item.title,
+  description: item.description,
+}));
+
+const deliveryContent = [HOME_DELIVERY.packing, HOME_DELIVERY.documents, HOME_DELIVERY.archive, HOME_DELIVERY.repeat]
+  .map((paragraph) => `<p>${paragraph}</p>`)
+  .join('');
+
+// ─── Shape adapters (no new copy — every string comes from ~/data/_home-page) ─
+const heroActions: CallToAction[] = [
+  {
+    variant: 'primary',
+    text: HOME_HERO.primaryCta.label,
+    href: HOME_HERO.primaryCta.href,
+  },
+  { text: HOME_HERO.secondaryCta.label, href: HOME_HERO.secondaryCta.href },
+];
+
+const trustItems: Item[] = HOME_TRUST_BAR.items.map((item) => ({
+  title: item.label,
+  description: item.condition,
+  callToAction: {
+    text: HOME_TRUST_BAR.cta.label,
+    href: HOME_TRUST_BAR.cta.href,
+    variant: 'link',
+  },
+}));
+
+const businessItems: Item[] = HOME_BUSINESS_LINES.lines.map((line) => ({
+  title: line.title,
+  description: `${line.description} ${line.working}`,
+  callToAction: { text: line.cta.label, href: line.cta.href, variant: 'link' },
+}));
+
+const processItems: Item[] = HOME_PROCESS.steps.map((step) => ({
+  title: step.title,
+  description: step.description,
+}));
+
+const inputItems: Item[] = HOME_INPUTS.items.map((input) => ({ title: input }));
+
+const disciplineItems: Item[] = HOME_DISCIPLINE.items.map((rule) => ({ title: rule }));
+
+const productionItems: Item[] = HOME_PRODUCTION.stages.map((stage) => ({ title: stage }));
+
+const faqItems: Item[] = HOME_FAQ.items.map((item) => ({
+  title: item.question,
+  description: item.answer,
+  callToAction: item.cta ? ({ text: item.cta.label, href: item.cta.href, variant: 'link' } as CallToAction) : undefined,
+}));
+
+const rfqTrustItems = HOME_TRUST_BAR.items.map((item) => item.label);
+
+/**
+ * M15 material table — reuses the dense engineering table widget so the
+ * homepage material data renders as a real <table> (readable by a crawler
+ * and citable by an AI). Rows come from `HOME_MATERIAL_TABLE`.
+ */
+const materialTable = {
+  caption: HOME_MATERIAL_TABLE.title,
+  headers: ['Material', 'Designation', 'Hardness', 'Where it fits', 'Further reading'],
+  rows: HOME_MATERIAL_TABLE.rows.map((row) => [row.material, row.designation, row.hardness, row.use, row.href]),
+  note: HOME_MATERIAL_TABLE.intro,
+};
 ---
 
 <Layout metadata={metadata}>
-  <Hero
-    tagline="Custom Machine Knives"
-    title="Custom Industrial Machine Knives & Blades"
-    subtitle="Looking for a supplier who can quote on your drawing within one business day? Industrial cutting tools for printing, packaging, paper, food, plastics recycling and metalworking lines. Manufactured to your specification from D2, SKD11, M2 HSS and tungsten carbide."
-    actions={[
-      { variant: 'primary', text: 'Request a Quote', href: '/contact', icon: 'tabler:clipboard-text' },
-      { text: 'Send a Worn Blade for Reverse Engineering', href: '/contact?intent=reverse-engineering' },
-    ]}
-    image={heroImage}
+  <!-- M1 · Hero -->
+  <Hero title={HOME_HERO.h1} subtitle={HOME_HERO.intro} actions={heroActions} image={heroImage} />
+
+  <!-- M14 · Entity entry matrix — shape / duty / steel -->
+  <HomeEntityMatrix
+    id="entity-matrix"
+    title={HOME_ENTITY_MATRIX.title}
+    intro={HOME_ENTITY_MATRIX.intro}
+    groups={HOME_ENTITY_MATRIX.groups}
   />
 
-  <!-- Dual-Intent Router — module 01: one routing question, three entries -->
-  <IntentRouter id="intent-router" />
+  <!-- M3 · Two business lines -->
+  <Features id="business-lines" title={HOME_BUSINESS_LINES.title} items={businessItems} columns={2} />
 
-  <Note>
-    <Fragment slot="title">Quality management audited across our manufacturing network. Last reviewed 2026.</Fragment>
-    <Fragment slot="description">Every batch ships with a mill certificate, hardness chart and CMM dimensional report. Critical dimensions are capability-studied before batch release, and a full capability study is issued on request. <a href="/quality" class="font-semibold underline hover:text-primary">See our QC process →</a></Fragment>
-  </Note>
+  <!-- M2 · Capability trust strip -->
+  <Features id="capability-trust" title={HOME_TRUST_BAR.title} items={trustItems} columns={4} />
 
+  <!-- M7 · Deliverable capability matrix -->
+  <CustomEngineeringTable id="capability-matrix" table={HOME_CAPABILITY_TABLE} />
+
+  <!-- M15 · Material, hardness and the duty each grade answers -->
+  <CustomEngineeringTable id="material-matrix" table={materialTable} />
+
+  <!-- M9 · Four blades built to drawings -->
+  <HomeCases
+    id="built-to-drawing"
+    title={HOME_CASES.title}
+    intro={HOME_CASES.intro}
+    items={HOME_CASES.items}
+    callToAction={{ text: HOME_CASES.cta.label, href: HOME_CASES.cta.href }}
+  />
+
+  <!-- M8 · How production is organised -->
+  <Content
+    id="production"
+    title={HOME_PRODUCTION.title}
+    subtitle={HOME_PRODUCTION.intro}
+    items={productionItems}
+    image={productionImage}
+  />
+
+  <!-- M10 · Inspection records -->
   <Features
-    id="categories"
-    tagline="Product Range"
-    title="Six Blade Families for Industrial Cutting"
-    subtitle="Standard SKUs and custom builds, all manufactured under one roof. Click a category for details, or send us a drawing for a quote against your application."
-    items={[
-      { title: 'Circular Blades', description: 'Slitting knives for paper, film, foil and tape. OD 60–600 mm, ground to ≤ 0.01 mm parallel.', callToAction: { text: 'View Circular', href: '/products/circular/', variant: 'link' } },
-      { title: 'Straight Blades', description: 'Top blades for slitting, sheeting and converting lines. Length up to 3 m, single or double-bevel.', callToAction: { text: 'View Straight', href: '/products/straight/', variant: 'link' } },
-      { title: 'Serrated Blades', description: 'Toothed blades for tear-strips, perforations and cut-to-length. 6–32 TPI, custom tooth profiles.', callToAction: { text: 'View Serrated', href: '/products/serrated/', variant: 'link' } },
-      { title: 'Shear Blades', description: 'Industrial shear blades for guillotine, swing-beam and plate cutting up to 12 mm mild / 8 mm SS.', callToAction: { text: 'View Shear', href: '/products/shear/', variant: 'link' } },
-      { title: 'Granulator Knives', description: 'Rotor and stator knives for plastics granulators and shredders. M2 HSS, four-edge reversible.', callToAction: { text: 'View Granulator', href: '/products/granulator/', variant: 'link' } },
-      { title: 'Custom Blades', description: 'Reverse-engineered from your sample or drawing. Co-developed geometry, material and tolerance.', callToAction: { text: 'Discuss Custom', href: '/custom/', variant: 'link' } },
-    ]}
+    id="inspection"
+    title={HOME_INSPECTION.title}
+    subtitle={HOME_INSPECTION.intro}
+    items={inspectionItems}
+    columns={3}
   />
 
-  <!-- Material Decision Matrix -->
-  <section id="materials" class="not-prose">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <p class="text-base text-secondary font-bold tracking-wide uppercase">Material Decision Matrix</p>
-        <h2 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading dark:text-gray-200 mt-2">Pick the right steel before you pick the geometry</h2>
-        <p class="text-lg text-muted dark:text-slate-300 mt-4">Four workhorse grades cover roughly 90% of industrial cutting applications. This is the shortlist our engineering team uses during RFQ review.</p>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-sm border-collapse min-w-[640px]">
-          <caption class="text-left text-base font-semibold mb-3 text-default dark:text-gray-200">
-            Material Decision Matrix — engineering shortlist for ~90% of industrial cutting applications
-          </caption>
-          <thead>
-            <tr class="align-bottom">
-              <th scope="col" class="text-left p-3 font-bold border-b-2 border-slate-300 dark:border-slate-600">Attribute</th>
-              <th scope="col" class="text-left p-3 font-bold border-b-2 border-slate-300 dark:border-slate-600">D2 (1.2379 / SKD11)</th>
-              <th scope="col" class="text-left p-3 font-bold border-b-2 border-slate-300 dark:border-slate-600">SKD11 / DC53</th>
-              <th scope="col" class="text-left p-3 font-bold border-b-2 border-slate-300 dark:border-slate-600">M2 HSS (W6Mo5Cr4V2)</th>
-              <th scope="col" class="text-left p-3 font-bold border-b-2 border-slate-300 dark:border-slate-600">Tungsten Carbide (YG8 / YG6X)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row" class="text-left p-3 font-semibold border-b border-slate-200 dark:border-slate-700 align-top">Typical hardness</th>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">HRC 58–62</td>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">HRC 58–62 (DC53 up to 64)</td>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">HRC 60–65</td>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">HRA 88–92 (carbide body)</td>
-            </tr>
-            <tr>
-              <th scope="row" class="text-left p-3 font-semibold border-b border-slate-200 dark:border-slate-700 align-top">Best for</th>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">paper, film, foil, thin sheet</td>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">slitter, shear, packaging lines</td>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">plastics granulator, wood, abrasive non-woven</td>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">corrugated, battery foil, abrasive non-woven</td>
-            </tr>
-            <tr>
-              <th scope="row" class="text-left p-3 font-semibold border-b border-slate-200 dark:border-slate-700 align-top">Limit / Avoid</th>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">continuous service above 200 °C</td>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">corrosion-sensitive without coating</td>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">cost roughly 2× D2</td>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">brittle — avoid impact loading</td>
-            </tr>
-            <tr>
-              <th scope="row" class="text-left p-3 font-semibold border-b border-slate-200 dark:border-slate-700 align-top">Description</th>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">High-carbon, high-chromium cold-work tool steel. Air-hardening, deep through-hardening to 62 HRC. Workhorse grade for most converting lines.</td>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">Japanese-grade equivalent of D2 with tighter impurity control. DC53 variant offers higher toughness at the same hardness for impact-loaded cutting.</td>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">Molybdenum high-speed steel. Retains hardness at elevated temperatures; standard for granulator rotors running hot against contaminated feedstock.</td>
-              <td class="p-3 border-b border-slate-200 dark:border-slate-700 align-top">Sintered WC-Co tips brazed onto a hardened steel body. For abrasive or high-volume production runs where steel edges fail in hours.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="text-center text-sm text-muted dark:text-slate-400 mt-8">Not sure which grade fits? <a href="/contact" class="text-primary underline">Send a sample and a process description</a> — engineering will recommend within one business day.</p>
-    </div>
-  </section>
-
-  <!-- Failure Diagnostic Atlas -->
-  <section id="failures" class="not-prose">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <p class="text-base text-secondary font-bold tracking-wide uppercase">Failure Diagnostic Atlas</p>
-        <h2 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading dark:text-gray-200 mt-2">Eight failure modes, eight root-cause directions</h2>
-        <p class="text-lg text-muted dark:text-slate-300 mt-4">If your blade is failing prematurely, match the visible failure pattern against this atlas first — roughly half of these fixes do not require a new tool.</p>
-      </div>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <article class="rounded-lg p-5 border border-slate-200 dark:border-slate-700">
-          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-2">Edge chipping</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Looks like:</strong> small notches torn out of the cutting edge, often within the first shift.</p>
-          <p class="text-sm text-default dark:text-slate-200"><strong>Likely cause:</strong> clearance angle too small, shock load on startup, or contaminated feedstock.</p>
-        </article>
-        <article class="rounded-lg p-5 border border-slate-200 dark:border-slate-700">
-          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-2">Abrasive wear</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Looks like:</strong> uniform edge recession, polished contact zone, gradual loss of cut quality.</p>
-          <p class="text-sm text-default dark:text-slate-200"><strong>Likely cause:</strong> glass-fibre, mineral fillers, or recycled feedstock. PVD coating (TiN / TiCN / CrN) or grade upgrade to M2 / carbide.</p>
-        </article>
-        <article class="rounded-lg p-5 border border-slate-200 dark:border-slate-700">
-          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-2">Adhesive build-up</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Looks like:</strong> material welded onto the edge, tearing rather than clean shearing of film or paper.</p>
-          <p class="text-sm text-default dark:text-slate-200"><strong>Likely cause:</strong> low hardness combined with tacky or warm material. DLC coating or higher HRC, plus verify blade temperature.</p>
-        </article>
-        <article class="rounded-lg p-5 border border-slate-200 dark:border-slate-700">
-          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-2">Plastic deformation</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Looks like:</strong> edge rolled or bent over, edge radius increased instead of cut depth.</p>
-          <p class="text-sm text-default dark:text-slate-200"><strong>Likely cause:</strong> cutting temperature exceeded the tempering point of the grade. Reduce RPM, add coolant, or step up to M2 HSS.</p>
-        </article>
-        <article class="rounded-lg p-5 border border-slate-200 dark:border-slate-700">
-          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-2">Cracking (heat-check)</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Looks like:</strong> fine perpendicular cracks across the cutting edge, sometimes hairline, sometimes visible.</p>
-          <p class="text-sm text-default dark:text-slate-200"><strong>Likely cause:</strong> thermal cycling — hot cut, cool cut, hot cut. Stellite overlay or M2 HSS with PVD extends life 3–5×.</p>
-        </article>
-        <article class="rounded-lg p-5 border border-slate-200 dark:border-slate-700">
-          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-2">Corrosion pitting</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Looks like:</strong> orange or dark spots on the blade body, pitting near edges, premature dulling.</p>
-          <p class="text-sm text-default dark:text-slate-200"><strong>Likely cause:</strong> wet environment (food, paper mill, outdoor) combined with insufficient surface protection. CrN or DLC coating is the fix.</p>
-        </article>
-        <article class="rounded-lg p-5 border border-slate-200 dark:border-slate-700">
-          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-2">Edge rounding</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Looks like:</strong> cut quality drifts over weeks, then hours — edge becomes visibly rounded under magnification.</p>
-          <p class="text-sm text-default dark:text-slate-200"><strong>Likely cause:</strong> correct material but insufficient hardness, or micro-chipping masked by re-sharpening. Audit HRC and re-grind schedule.</p>
-        </article>
-        <article class="rounded-lg p-5 border border-slate-200 dark:border-slate-700">
-          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-2">Tooth breakage (serrated)</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Looks like:</strong> one or two missing teeth on an otherwise intact disc, often on the lead tooth.</p>
-          <p class="text-sm text-default dark:text-slate-200"><strong>Likely cause:</strong> TPI too fine for the material, tooth root radius too sharp, or side-load misalignment. Coarser pitch and larger root radius is the fix.</p>
-        </article>
-      </div>
-      <p class="text-center text-sm text-muted dark:text-slate-400 mt-8">Cannot match the failure to a card? <a href="/contact" class="text-primary underline">Send a photo and 50 mm of the failed blade</a> — failure analysis is part of our engineering support.</p>
-    </div>
-  </section>
-
-  <Steps
-    id="process"
-    title="From Drawing to Dispatch"
-    tagline="Manufacturing Process"
-    items={[
-      { title: 'Step 1: RFQ review', description: 'Drawing or sample in, written spec out. Engineering responds within one business day.' },
-      { title: 'Step 2: Quotation', description: 'Material, hardness, tolerance, lead time and tooling cost — no hidden charges.' },
-      { title: 'Step 3: Drawing approval', description: 'For custom parts, 2D / 3D drawing sent for written sign-off before any steel is ordered.' },
-      { title: 'Step 4: Material procurement', description: 'Steel from audited mills with mill certificates. Buffer stock for common grades.' },
-      { title: 'Step 5: Heat treatment', description: 'Vacuum hardening and tempering to specified HRC. Hardness verified per batch.' },
-      { title: 'Step 6: CNC grinding', description: '5-axis CNC profile grinding, surface grinding to Ra 0.2 µm, EDM for carbide.' },
-      { title: 'Step 7: PVD coating', description: 'Optional TiN / TiCN / CrN / DLC coating applied at qualified partner plants, verified per batch. ±2 µm uniformity.' },
-      { title: 'Step 8: Final QA & dispatch', description: 'CMM dimensional report, hardness and surface records shipped with the goods.' },
-    ]}
+  <!-- M16 · Standards, certificates and records -->
+  <Features
+    id="evidence"
+    title={HOME_EVIDENCE.title}
+    subtitle={HOME_EVIDENCE.intro}
+    items={evidenceItems}
+    columns={3}
   />
 
-  <Stats
-    title="By the numbers"
-    stats={[
-      { title: 'Engineering response', amount: '1 day' },
-      { title: 'Production network', amount: 'Maanshan' },
-      { title: 'Quality gates', amount: '5' },
-      { title: 'Documentation', amount: 'Per batch' },
-    ]}
+  <!-- M4 · How an order starts -->
+  <Steps id="order-process" title={HOME_PROCESS.title} items={processItems} />
+
+  <!-- M5 · Technical input you can send -->
+  <Features id="technical-input" title={HOME_INPUTS.title} subtitle={HOME_INPUTS.note} items={inputItems} columns={3} />
+
+  <!-- M6 · Specification discipline -->
+  <Features id="specification-discipline" title={HOME_DISCIPLINE.title} items={disciplineItems} columns={4} />
+
+  <!-- M11 · Delivery and repeat orders -->
+  <Content
+    id="delivery"
+    title={HOME_DELIVERY.title}
+    content={deliveryContent}
+    image={HOME_DELIVERY.image}
+    callToAction={{ text: HOME_DELIVERY.cta.label, href: HOME_DELIVERY.cta.href, variant: 'link' }}
   />
 
-  <!-- Quality & Traceability -->
-  <section id="quality" class="not-prose">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <p class="text-base text-secondary font-bold tracking-wide uppercase">Quality & Traceability</p>
-        <h2 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading dark:text-gray-200 mt-2">Every blade is traceable back to the heat and the mill heat</h2>
-        <p class="text-lg text-muted dark:text-slate-300 mt-4">Five inspection gates between raw stock and dispatch. The records travel with the part.</p>
-      </div>
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
-        <article class="rounded-lg shadow p-5">
-          <div class="text-3xl font-bold text-primary mb-2">01</div>
-          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-2">Incoming steel</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2">Mill certificate (MTC) verified against PO. Grade, heat number, batch dimensions logged.</p>
-          <p class="text-xs text-default dark:text-slate-400"><strong>Tolerance check:</strong> bar OD / width ±0.1 mm vs. nominal.</p>
-        </article>
-        <article class="rounded-lg shadow p-5">
-          <div class="text-3xl font-bold text-primary mb-2">02</div>
-          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-2">Pre-HT machining</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2">Rough CNC profiling in annealed state. Stress-relief between roughing and heat treatment.</p>
-          <p class="text-xs text-default dark:text-slate-400"><strong>Tolerance check:</strong> profile ±0.5 mm before HT.</p>
-        </article>
-        <article class="rounded-lg shadow p-5">
-          <div class="text-3xl font-bold text-primary mb-2">03</div>
-          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-2">Heat treatment</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2">Vacuum furnace, recorded time-temperature curve per batch. Triple temper for D2 / SKD11.</p>
-          <p class="text-xs text-default dark:text-slate-400"><strong>Tolerance check:</strong> HRC ±1 vs. spec, three points per part.</p>
-        </article>
-        <article class="rounded-lg shadow p-5">
-          <div class="text-3xl font-bold text-primary mb-2">04</div>
-          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-2">Finish grinding</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2">5-axis CNC profile and surface grinding. Optional PVD coating (TiN / TiCN / CrN / DLC).</p>
-          <p class="text-xs text-default dark:text-slate-400"><strong>Tolerance check:</strong> flatness ≤0.01 mm, parallelism ≤0.01 mm, Ra 0.2–0.4 µm.</p>
-        </article>
-        <article class="rounded-lg shadow p-5">
-          <div class="text-3xl font-bold text-primary mb-2">05</div>
-          <h3 class="text-lg font-bold font-heading dark:text-gray-200 mb-2">Final QA & dispatch</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2">CMM dimensional report, hardness chart, surface record, visual inspection, serial-number engraving.</p>
-          <p class="text-xs text-default dark:text-slate-400"><strong>Tolerance check:</strong> CMM against signed-off drawing.</p>
-        </article>
-      </div>
-      <p class="text-center text-sm text-muted dark:text-slate-400 mt-8">Full documentation on request: <a href="/quality" class="text-primary underline">QC flowchart, sample CMM report, EN 10204 3.1 mill certificate</a>.</p>
-    </div>
-  </section>
+  <!-- M12 · FAQ -->
+  <FAQs id="faq" title={HOME_FAQ.title} items={faqItems} columns={1} />
 
-  <!-- TCO Framework -->
-  <section id="tco" class="not-prose">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <p class="text-base text-secondary font-bold tracking-wide uppercase">Total Cost of Ownership</p>
-        <h2 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading dark:text-gray-200 mt-2">The cheapest blade is rarely the lowest cost per cut</h2>
-        <p class="text-lg text-muted dark:text-slate-300 mt-4">Three procurement models tailored to your production volume and downtime cost. Choose the structure that maximizes your line uptime.</p>
-      </div>
-      <div class="grid gap-6 md:grid-cols-3">
-        <article class="rounded-lg shadow p-6">
-          <h3 class="text-xl font-bold font-heading dark:text-gray-200 mb-2">Scheme A — Standard Spot Order</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-4">Fixed unit price per batch for standard SKUs or initial custom trial runs.</p>
-          <ul class="text-sm space-y-2 text-default dark:text-slate-200">
-            <li><strong>Best for:</strong> low-volume runs, prototype validation, and emergency spare parts.</li>
-            <li><strong>Trade-off:</strong> lowest upfront commitment, but higher unit cost and standard production lead times.</li>
-            <li><strong>Verdict:</strong> ideal for initial supplier qualification and testing.</li>
-          </ul>
-        </article>
-        <article class="rounded-lg shadow p-6 border-2 border-primary">
-          <div class="text-xs font-bold text-primary uppercase mb-2">Most common</div>
-          <h3 class="text-xl font-bold font-heading dark:text-gray-200 mb-2">Scheme B — Performance Upgrade Program</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-4">Application-engineered grade and PVD coating upgrades to extend blade life by 2×–5×.</p>
-          <ul class="text-sm space-y-2 text-default dark:text-slate-200">
-            <li><strong>Best for:</strong> high-speed converting lines and abrasive materials causing frequent blade changes.</li>
-            <li><strong>Trade-off:</strong> 15%–30% higher blade price upfront, offset by drastically fewer line stoppages.</li>
-            <li><strong>Verdict:</strong> delivers the lowest cost-per-cut in most high-wear operations.</li>
-          </ul>
-        </article>
-        <article class="rounded-lg shadow p-6">
-          <h3 class="text-xl font-bold font-heading dark:text-gray-200 mb-2">Scheme C — Blanket Order &amp; Scheduled Release</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-4">Annual volume pricing locked in with scheduled quarterly dispatches and safety buffer stock.</p>
-          <ul class="text-sm space-y-2 text-default dark:text-slate-200">
-            <li><strong>Best for:</strong> 24/7 continuous plants with predictable monthly blade consumption.</li>
-            <li><strong>Trade-off:</strong> requires a 6-to-12-month forecast commitment; eliminates price spikes and lead-time delays.</li>
-            <li><strong>Verdict:</strong> best when unplanned line downtime costs exceed USD 5 000 per hour.</li>
-          </ul>
-        </article>
-      </div>
-      <p class="text-center text-sm text-muted dark:text-slate-400 mt-8">Numbers above are indicative and vary by application. <strong>vs typical job-shop piece-price schemes:</strong> moving to an application-engineered grade and PVD coating specification usually reduces the total cost per cut once downtime is priced in. <a href="/contact" class="text-primary underline">Ask for a TCO worksheet</a> with your blade specification, line speed, shift pattern and material mix.</p>
-    </div>
-  </section>
-
-  <!-- Industry Case Studies -->
-  <section id="cases" class="not-prose">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <p class="text-base text-secondary font-bold tracking-wide uppercase">Industry Case Studies</p>
-        <h2 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading dark:text-gray-200 mt-2">Four applications, four engineering decisions</h2>
-        <p class="text-lg text-muted dark:text-slate-300 mt-4">Anonymised examples from the field. Customer names and tonnages available under NDA.</p>
-      </div>
-      <div class="grid gap-6 md:grid-cols-2">
-        <article class="rounded-lg shadow p-6">
-          <img src="/homepage/case01_bopp-film-circular-slitter-blade.webp" alt="Film slitting line circular slitter blade" class="rounded mb-4 aspect-video object-cover" width="600" height="338" loading="lazy" />
-          <div class="text-xs font-bold text-primary uppercase mb-2">Case 01 · BOPP film slitting</div>
-          <h3 class="text-xl font-bold font-heading dark:text-gray-200 mb-2">Re-grind interval extended by an order of magnitude</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Problem:</strong> 20 µm BOPP film, line running 600 m/min, customer was re-grinding D2 top blades every 4 hours.</p>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Change:</strong> upgraded to SKD11 with CrN PVD coating, refined clearance angle from 1.5° to 2.5°.</p>
-          <p class="text-sm text-default dark:text-slate-200"><strong>Result:</strong> re-grind interval extended by roughly an order of magnitude, with a corresponding reduction in unplanned stoppages. <strong>Indicative example</strong> — actual life depends on line speed, tension, contamination and reel material.</p>
-        </article>
-        <article class="rounded-lg shadow p-6">
-          <img src="/homepage/case02_plastic-granulator-rotor-knife.webp" alt="Plastics granulator rotor and stator knives" class="rounded mb-4 aspect-video object-cover" width="600" height="338" loading="lazy" />
-          <div class="text-xs font-bold text-primary uppercase mb-2">Case 02 · Plastics granulator</div>
-          <h3 class="text-xl font-bold font-heading dark:text-gray-200 mb-2">Rotor knife life extended on 30 % glass-filled PA</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Problem:</strong> granulator processing 30 % glass-filled polyamide was wearing D2 rotor knives within days.</p>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Change:</strong> stepped up to M2 HSS (62 HRC) plus TiCN coating, reduced clearance angle to optimise bite.</p>
-          <p class="text-sm text-default dark:text-slate-200"><strong>Result:</strong> knife life extended materially and re-grind cost per kg of throughput reduced. <strong>Indicative example</strong> — actual life depends on glass content, throughput and temperature.</p>
-        </article>
-        <article class="rounded-lg shadow p-6">
-          <img src="/homepage/case03_corrugated-slitter-scorer-blade.webp" alt="Corrugated cardboard slitter scorer blade" class="rounded mb-4 aspect-video object-cover" width="600" height="338" loading="lazy" />
-          <div class="text-xs font-bold text-primary uppercase mb-2">Case 03 · Corrugated slitter-scorer</div>
-          <h3 class="text-xl font-bold font-heading dark:text-gray-200 mb-2">Eliminating edge chipping on B-flute cardboard</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Problem:</strong> thin B-flute corrugated was chipping within the first 200 m of every shift.</p>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Change:</strong> replaced straight D2 knives with tungsten-carbide-tipped blades (YG6X), refined grind profile.</p>
-          <p class="text-sm text-default dark:text-slate-200"><strong>Result:</strong> chipping eliminated and blade change interval extended several-fold. <strong>Indicative example</strong> — actual interval depends on flute grade, liner condition and stack height.</p>
-        </article>
-        <article class="rounded-lg shadow p-6">
-          <img src="/homepage/case04_stainless-steel-plate-shear-blade.webp" alt="Stainless steel plate shear blade" class="rounded mb-4 aspect-video object-cover" width="600" height="338" loading="lazy" />
-          <div class="text-xs font-bold text-primary uppercase mb-2">Case 04 · Stainless plate shear</div>
-          <h3 class="text-xl font-bold font-heading dark:text-gray-200 mb-2">6 mm SS304 cut clean over a sustained cycle count</h3>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Problem:</strong> swing-beam shear cutting 6 mm SS304 was showing burr above 0.15 mm after a few thousand cycles.</p>
-          <p class="text-sm text-muted dark:text-slate-300 mb-2"><strong>Change:</strong> replaced standard shear blades with H13 tool-steel pair, hardened to 56 HRC, re-engineered gap.</p>
-          <p class="text-sm text-default dark:text-slate-200"><strong>Result:</strong> burr held below 0.10 mm across a substantially longer campaign, with QC reject rate reduced. <strong>Indicative example</strong> — cycle life depends on material grade, gap setting and cut temperature.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <FAQs
-    title="Frequently Asked Questions"
-    items={[
-      { title: 'What is the minimum order quantity?', description: 'For catalog geometries we ship from 1 piece. For custom builds the MOQ is typically 10 pieces — below that the engineering and setup cost dominates the unit price.' },
-      { title: 'What is the typical lead time?', description: 'We build to order, so lead time is confirmed in the quotation and depends on geometry, material, heat treatment and any PVD coating. We will state a committed date before you approve the order.' },
-      { title: 'How can we reduce our local re-sharpening frequency?', description: 'By upgrading the blade instead of re-cutting it. A tougher substrate (DC53, M2 HSS or carbide tipping), a corrected edge geometry (hone radius and clearance angle) and a PVD coating such as CrN or DLC typically multiply the interval between local re-grinds by 2×–5×. Send us the worn blade, your line speed and the substrate mix and we will specify the upgrade, with a cost-per-cut comparison against your current re-grind cadence.' },
-      { title: 'Can you match an existing blade from another supplier?', description: 'Yes. Send the part or a drawing and we will reverse-engineer the geometry and propose a material upgrade if the original blade is failing prematurely.' },
-      { title: 'What materials can you work in?', description: 'D2, SKD11, DC53, M2 HSS, M4 HSS, H13, 6CrW2Si, tungsten carbide tipped, plus PVD coatings (TiN / TiCN / CrN / DLC). Mill certificates provided on request.' },
-      { title: 'What is the typical payment terms?', description: '30% T/T deposit with order, 70% balance against B/L copy for new customers. Open-account terms available after one year of trading.' },
-    ]}
-  />
-
-  <!-- Precision-engineering CTA closer -->
+  <!-- M13 · RFQ closer -->
   <PrecisionCta
-    id="home-cta"
-    eyebrow="Engineering-Led Supply Chain"
-    title={`<span class="block text-white">Ready to put a real supplier</span><span class="mt-1 block bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 50%, #fbbf24 100%);">on your RFQ list?</span>`}
-    subtitle="Send a drawing, a sample or a written specification. Engineering responds within one business day."
-    primaryAction={{ text: 'Request a Quote', href: '/contact' }}
-    secondaryAction={{ text: 'View Solutions', href: '/solutions', isMailto: false }}
-    trustItems={[
-      'Engineering responds in 1 business day',
-      'CMM-verified, mill-cert shipped',
-      'Quality management audited across our manufacturing network',
-    ]}
-    cardEyebrow="Job #HQ-2026"
-    cardCaption="drawing → DFM review → quote → production → dispatch"
+    id="home-rfq"
+    title={HOME_RFQ.title}
+    subtitle={HOME_RFQ.description}
+    primaryAction={{ text: HOME_RFQ.cta.label, href: HOME_RFQ.cta.href }}
+    secondaryAction={{ text: HOME_HERO.secondaryCta.label, href: HOME_HERO.secondaryCta.href }}
+    trustItems={rfqTrustItems}
+    deliverables={HOME_RFQ.deliverables}
+    specTiles={HOME_RFQ.specTiles}
+    measurement={HOME_RFQ.measurement}
+    dimension={HOME_RFQ.dimension}
+    cardCaption={HOME_RFQ.cardCaption}
   />
-
-  <!-- Neutrality disclaimer: machine and brand names are compatibility references only. -->
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 pb-10">
-    <p class="text-xs text-muted dark:text-slate-400">
-      Custom Machine Knives is an engineering-led supply chain for industrial machine knives. Production runs through a
-      vetted network of specialised blade plants in Maanshan, China. Machine and brand names used on this site identify
-      the equipment a blade fits only; we are not affiliated with, endorsed by or authorised by those manufacturers.
-      Every part is confirmed against your own drawing, part number plus revision, or physical sample before production.
-    </p>
-  </div>
 </Layout>

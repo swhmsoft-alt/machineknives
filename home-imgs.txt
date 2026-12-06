@@ -1,0 +1,6 @@
+case01_bopp-film-circular-slitter-blade.webp
+case02_plastic-granulator-rotor-knife.webp
+case03_corrugated-slitter-scorer-blade.webp
+case04_stainless-steel-plate-shear-blade.webp
+placeholder.svg
+precision-industrial-blade-manufacturing.webp

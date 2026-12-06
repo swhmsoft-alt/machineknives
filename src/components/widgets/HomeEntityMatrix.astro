@@ -1,0 +1,66 @@
+---
+/**
+ * HomeEntityMatrix — the M14 routing block on the homepage.
+ *
+ * Three axes (shape / duty / steel), each a column of real internal links.
+ * This is the module that turns the homepage into a routing layer instead of
+ * a pitch: the buyer leaves through the link that matches what they already
+ * know about their line.
+ *
+ * Data comes from `HOME_ENTITY_MATRIX` in `~/data/_home-page`.
+ */
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import type { HomeEntityGroup } from '~/data/_home-page';
+
+interface Props {
+  id?: string;
+  title: string;
+  intro?: string;
+  groups: ReadonlyArray<HomeEntityGroup>;
+}
+
+const { id, title, intro, groups } = Astro.props;
+---
+
+<WidgetWrapper id={id} containerClass="max-w-7xl mx-auto">
+  <Headline
+    title={title}
+    subtitle={intro}
+    classes={{
+      container: 'max-w-3xl mx-auto sm:text-center',
+      title: 'text-4xl md:text-5xl font-bold tracking-tighter mb-4 font-heading',
+      subtitle: 'max-w-3xl mx-auto sm:text-center text-xl text-muted dark:text-slate-400',
+    }}
+  />
+
+  {
+    groups.length > 0 && (
+      <div class="grid gap-6 md:grid-cols-3 md:gap-8">
+        {groups.map((group) => (
+          <div class="intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade rounded-lg border border-slate-200 p-5 shadow-sm dark:border-slate-700 md:p-6">
+            <h3 class="font-heading text-xl font-bold text-default">{group.title}</h3>
+            <p class="mt-2 text-sm text-muted dark:text-slate-400">{group.description}</p>
+
+            <ul class="mt-4 space-y-2.5 border-t border-slate-200 pt-4 dark:border-slate-700">
+              {group.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="group inline-flex items-center gap-1.5 text-sm font-medium text-default transition-colors hover:text-primary"
+                  >
+                    <span class="inline-block h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                    {link.label}
+                    <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    )
+  }
+</WidgetWrapper>

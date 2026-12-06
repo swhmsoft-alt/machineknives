@@ -18,12 +18,12 @@ export const headerData = {
       groups: PRODUCT_NAV_GROUPS,
     },
     {
-      // /custom/ — the custom blade engineering silo (hub + 5 sub-topics +
-      // 11 engineering specification pages). Independent from the catalogue.
+      // /custom/ — the custom blade guide silo (hub + 5 chapters +
+      // 11 detailed pages). Independent from the catalogue.
       // The `mega` payload turns this entry into the wide desktop panel
-      // (hub band + 5 technical cards); `links` stays as the plain sub-topic
+      // (hub band + 5 technical cards); `links` stays as the plain chapter
       // list used by the footer / other consumers.
-      text: 'Custom Engineering',
+      text: 'Custom Blade Guide',
       href: getPermalink('/custom'),
       mega: CUSTOM_MEGA_MENU,
       links: CUSTOM_SUBTOPICS.map((topic) => ({
@@ -119,10 +119,10 @@ export const footerData = {
       ],
     },
     {
-      // Custom engineering silo — engineering intent, not catalogue SKUs.
-      title: 'Custom Engineering',
+      // Custom blade guide silo — engineering method, not catalogue SKUs.
+      title: 'Custom Blade Guide',
       links: [
-        { text: 'Custom Blade Engineering Hub', href: getPermalink('/custom') },
+        { text: 'Custom Blade Guide Hub', href: getPermalink('/custom') },
         ...CUSTOM_SUBTOPICS.map((topic) => ({
           text: topic.title,
           href: getPermalink(`/custom/${topic.slug}`),
