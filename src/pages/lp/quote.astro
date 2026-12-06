@@ -361,64 +361,7 @@ const specRows = [
         </header>
 
         <div class="lp-form-card">
-          <Contact
-            inputs={[
-              {
-                type: 'text',
-                name: 'fullName',
-                label: 'Full Name *',
-                placeholder: 'Jane Smith',
-                autocomplete: 'name',
-                required: true,
-              },
-              {
-                type: 'email',
-                name: 'email',
-                label: 'Work Email *',
-                placeholder: '[email protected]',
-                autocomplete: 'email',
-                required: true,
-              },
-              {
-                type: 'text',
-                name: 'company',
-                label: 'Company *',
-                placeholder: 'Acme Converting Co.',
-                autocomplete: 'organization',
-                required: true,
-              },
-              {
-                type: 'tel',
-                name: 'phone',
-                label: 'Phone (optional)',
-                placeholder: '+1 555 123 4567',
-                autocomplete: 'tel',
-              },
-              {
-                type: 'text',
-                name: 'productType',
-                label: 'Product / Application *',
-                placeholder: 'e.g. Circular blade for B-flute corrugated',
-                required: true,
-              },
-            ]}
-            textarea={{
-              label: 'What are you cutting? (optional)',
-              name: 'requirements',
-              rows: 3,
-              placeholder: 'Material, current blade, target tolerances, or any deadline we should know.',
-            }}
-            file={{
-              name: 'attachment',
-              label: 'Drawing / spec file (optional)',
-              accept: '.pdf,.png,.jpg,.jpeg,.webp,.dxf,.dwg,.step,.stp,.zip',
-              multiple: true,
-              maxTotalMb: 10,
-              help: 'PDF, DXF, DWG, STEP or a photo of the worn blade — max 10 MB total.',
-            }}
-            button="Send Quote Request"
-            description="We typically reply within 1 business day (Mon–Fri, GMT+8)."
-          />
+          <Contact />
         </div>
       </div>
     </section>

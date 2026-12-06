@@ -183,6 +183,8 @@ export interface Textarea {
   rows?: number;
   /** Render the native `required` attribute (browser-side validation). */
   required?: boolean;
+  /** Pre-filled content (e.g. the enquiry-context prefix). */
+  value?: string;
 }
 
 /**

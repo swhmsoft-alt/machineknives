@@ -10,9 +10,9 @@
  *   DB     → D1 database "inquiry-db" (table: inquiries)
  *   ASSETS → static files from ./dist
  *
- * Field names mirror the `inputs[]`, `textarea`, `disclaimer` props passed
- * to the <Contact> widget in src/pages/contact.astro — keep them in sync
- * if the contact page changes.
+ * Field names mirror the unified inquiry form definition in
+ * src/data/_inquiry-form.ts (rendered by src/components/ui/Form.astro) —
+ * keep them in sync if the form changes.
  */
 
 // ---------- Local type stubs for the Cloudflare Workers runtime ----------
@@ -79,7 +79,6 @@ const REQUIRED_FIELDS = [
   'fullName',
   'company',
   'email',
-  'productType',
   'requirements',
 ] as const;
 

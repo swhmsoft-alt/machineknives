@@ -152,9 +152,10 @@ fields, 10 MB total attachment budget) and then lets the browser post the form n
 
 ### Files in scope
 
-1. **`src/pages/contact.astro`** — defines the form's input `name` attributes (`fullName`, `company`, `email`, `phone`, `productType`, `quantity`, `materialSpec`, `requirements`, `disclaimer`) plus the `attachment` file field. Field names are the contract.
-2. **`src/components/ui/Form.astro`** — renders the FormSubmit control fields (`_subject`, `_template`, `_next`, `_url`, `_captcha`, `_honey` honeypot), the `enctype="multipart/form-data"` form, the optional file input, and the success/error status banner.
-3. **`src/components/widgets/Contact.astro`** — passes `file` and `formSubmit` through to the form.
+1. **`src/data/_inquiry-form.ts`** — the single source of truth for the site-wide inquiry form. Exactly six fields: `fullName`, `company`, `email`, `phone`, `attachment` (file), `requirements` (textarea), plus the `disclaimer` consent checkbox and the hidden `intent` route marker. Every page that shows an inquiry form renders this same set — do not add or remove fields per page.
+2. **`src/components/ui/Form.astro`** — renders the form (FormSubmit control fields `_subject`, `_template`, `_next`, `_url`, `_captcha`, `_honey` honeypot), the `enctype="multipart/form-data"` form, the attachment input, and the success/error status banner. Inputs are laid out two per row.
+3. **`src/components/widgets/Contact.astro`** — section wrapper around the form; all props default to `INQUIRY_FORM`.
+4. **`src/components/widgets/CustomRfqWorkbench.astro`** — RFQ section on `/custom/`, `/applications/` and category pages; reuses the same unified form (no private form).
 
 ### FormSubmit contract
 

@@ -111,11 +111,13 @@ draft: boolean             # 草稿
 
 ## 询盘表单规范
 
-`src/pages/contact.astro` 是 B2B 询盘页，表单字段：
-- 必填：Full Name, Company, Email, Product Type, Requirements
-- 选填：Phone, Quantity, Material/Specification
-- 表单 `action="#"` 是占位，接入后端时改为 Formspree URL 或 Cloudflare Functions 路径
-- **禁止删除字段或改字段名**，询盘数据依赖这些字段名做后续处理
+全站唯一询盘表单，定义在 `src/data/_inquiry-form.ts`，由 `src/components/ui/Form.astro` 渲染：
+
+- 字段（共 6 项）：Full Name*、Company*、Email*、Phone（选填）、附件 Attachment（选填，≤10MB）、Requirements*
+- 布局：同一行两个字段（`sm:grid-cols-2`），减少客户滑动
+- 提交：浏览器原生 POST → `https://formsubmit.co/leo@custommachineknives.com`（`multipart/form-data`），附件随表单上传
+- 所有带询盘表单的页面（`/contact/`、`/lp/quote/`、`/custom/**`、`/applications/**`、分类页）统一使用这一份表单，禁止各页面自定义字段
+- **禁止删除字段或改字段名**
 
 ## 验证流程（强制，每次改完必须执行）
 

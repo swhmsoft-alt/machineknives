@@ -2,20 +2,25 @@
 import FormContainer from '~/components/ui/Form.astro';
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import { INQUIRY_FORM } from '~/data/_inquiry-form';
 import type { Contact as Props } from '~/types';
 
+// The inquiry form is site-wide identical: every page that carries an
+// inquiry form renders this same field set (Full Name, Company, Email,
+// Phone, Attachment, Requirements). Callers may override individual
+// props, but the defaults always come from the shared definition.
 const {
   title = await Astro.slots.render('title'),
   subtitle = await Astro.slots.render('subtitle'),
   tagline = await Astro.slots.render('tagline'),
-  inputs,
+  inputs = INQUIRY_FORM.inputs,
   hiddenInputs,
-  textarea,
-  file,
+  textarea = INQUIRY_FORM.textarea,
+  file = INQUIRY_FORM.file,
   formSubmit,
-  disclaimer,
-  button,
-  description,
+  disclaimer = INQUIRY_FORM.disclaimer,
+  button = INQUIRY_FORM.button,
+  description = INQUIRY_FORM.description,
 
   id,
   isDark = false,
@@ -28,8 +33,8 @@ const {
   <Headline title={title} subtitle={subtitle} tagline={tagline} />
 
   {
-    inputs && (
-      <div class="flex flex-col max-w-xl mx-auto rounded-lg backdrop-blur border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow p-4 sm:p-6 lg:p-8 w-full">
+    inputs && inputs.length > 0 && (
+      <div class="flex flex-col max-w-3xl mx-auto rounded-lg backdrop-blur border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow p-4 sm:p-6 lg:p-8 w-full">
         <FormContainer
           inputs={inputs}
           hiddenInputs={hiddenInputs}

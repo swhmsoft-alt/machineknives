@@ -51,8 +51,14 @@ const checks = {
   inputEmail: html.includes('type="email"') && html.includes('autocomplete="email"'),
   inputCompany: html.includes('name="company"') && html.includes('autocomplete="organization"'),
   inputPhone: html.includes('type="tel"') && html.includes('autocomplete="tel"'),
-  inputProductType: html.includes('name="productType"'),
+  inputAttachment: html.includes('name="attachment"') && html.includes('type="file"'),
   textareaRequirements: html.includes('name="requirements"'),
+  // The site-wide inquiry form has exactly six fields — no productType /
+  // quantity / materialSpec leftovers.
+  noLegacyFields:
+    !html.includes('name="productType"') &&
+    !html.includes('name="quantity"') &&
+    !html.includes('name="materialSpec"'),
   submitButton: html.includes('Send Quote Request'),
 
   // ── Placeholders explicit (B2B LP must show what's still missing) ──

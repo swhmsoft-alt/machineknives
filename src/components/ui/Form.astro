@@ -56,52 +56,40 @@ const maxTotalMb = file?.maxTotalMb ?? 10;
       <input type="hidden" name={hidden.name} id={hidden.id ?? hidden.name} value={hidden.value} />
     ))
   }
+  {/* RFQ route marker — resolved from ?intent= by the script below. */}
+  <input type="hidden" name="intent" id="intent" value="unknown" />
   {
-    inputs &&
-      inputs.map(
-        ({ type = 'text', name, label = '', autocomplete = 'on', placeholder = '', required = false }) =>
-          name && (
-            <div class="mb-6">
-              {label && (
-                <label for={name} class="block text-sm font-medium">
-                  {label}
-                </label>
-              )}
-              <input
-                type={type}
-                name={name}
-                id={name}
-                autocomplete={autocomplete}
-                placeholder={placeholder}
-                required={required}
-                class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
-              />
-            </div>
-          )
-      )
-  }
-
-  {
-    textarea && (
-      <div>
-        <label for="textarea" class="block text-sm font-medium">
-          {textarea.label}
-        </label>
-        <textarea
-          id="textarea"
-          name={textarea.name ? textarea.name : 'message'}
-          rows={textarea.rows ? textarea.rows : 4}
-          placeholder={textarea.placeholder}
-          required={textarea.required}
-          class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
-        />
+    inputs && inputs.length > 0 && (
+      /* Two fields per row on ≥sm so the buyer scrolls less. */
+      <div class="grid grid-cols-1 gap-x-5 sm:grid-cols-2">
+        {inputs.map(
+          ({ type = 'text', name, label = '', autocomplete = 'on', placeholder = '', required = false }) =>
+            name && (
+              <div class="mb-5">
+                {label && (
+                  <label for={name} class="block text-sm font-medium">
+                    {label}
+                  </label>
+                )}
+                <input
+                  type={type}
+                  name={name}
+                  id={name}
+                  autocomplete={autocomplete}
+                  placeholder={placeholder}
+                  required={required}
+                  class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
+                />
+              </div>
+            )
+        )}
       </div>
     )
   }
 
   {
     file && (
-      <div class="mt-6">
+      <div class="mb-5">
         <label for={file.name} class="block text-sm font-medium">
           {file.label ?? 'Attachment'}
         </label>
@@ -114,6 +102,25 @@ const maxTotalMb = file?.maxTotalMb ?? 10;
           class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 file:mr-4 file:rounded file:border-0 file:bg-transparent file:text-sm file:font-medium"
         />
         {file.help && <p class="mt-2 text-xs text-gray-600 dark:text-gray-400">{file.help}</p>}
+      </div>
+    )
+  }
+
+  {
+    textarea && (
+      <div class="mb-1">
+        <label for={textarea.name ? textarea.name : 'message'} class="block text-sm font-medium">
+          {textarea.label}
+        </label>
+        <textarea
+          id={textarea.name ? textarea.name : 'message'}
+          name={textarea.name ? textarea.name : 'message'}
+          rows={textarea.rows ? textarea.rows : 4}
+          placeholder={textarea.placeholder}
+          required={textarea.required}
+          class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
+          set:html={textarea.value ?? ''}
+        />
       </div>
     )
   }
@@ -158,6 +165,17 @@ const maxTotalMb = file?.maxTotalMb ?? 10;
 </form>
 
 <script define:vars={{ maxTotalMb }}>
+  // RFQ route marker. The homepage router links into /contact?intent=... ;
+  // the same hidden field is filled on every page that carries the unified
+  // inquiry form so the intent mix stays measurable.
+  (() => {
+    const field = document.getElementById('intent');
+    if (!field) return;
+    const valid = ['custom', 'reverse-engineering', 'replacement', 'unknown'];
+    const requested = new URLSearchParams(window.location.search).get('intent');
+    field.value = requested && valid.includes(requested) ? requested : 'unknown';
+  })();
+
   // Client-side guard only — the submission itself is a native POST to
   // FormSubmit. The AJAX endpoint cannot carry file bytes, so we must NOT
   // intercept the submit with fetch(); doing so would silently drop every

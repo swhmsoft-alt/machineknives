@@ -343,11 +343,11 @@ export const RFQ_MATERIAL_PLACEHOLDER = 'e.g. D2, HRC 60, 250 × 80 × 5 mm — 
 export const RFQ_REQUIREMENTS_PLACEHOLDER =
   'What are you cutting? What is failing on the current blade? Any geometry, hardness, tolerance or delivery deadline we should plan for.';
 
-/** Attachment channel — files never travel through the form. */
+/** Attachment channel — for files that exceed the 10 MB upload limit. */
 export const RFQ_ATTACHMENT_EMAIL = 'leo@custommachineknives.com';
 
 export const RFQ_ATTACHMENT_NOTE =
-  'Drawings, STEP files and sample photographs cannot be uploaded through this form. Email them directly and quote your company name so we can attach them to the same enquiry record.';
+  'Drawings, STEP files and sample photographs can be attached directly to the enquiry form. For files above the 10 MB limit, email them to us and quote your company name so we can attach them to the same enquiry.';
 
 export interface RfqNextStep {
   title: string;
