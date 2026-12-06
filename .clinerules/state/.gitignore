@@ -1,0 +1,4 @@
+# 会话上下文占用台账（由 scripts/context-usage.mjs 读取）
+# 属于本地运行时状态，不进版本库
+context-ledger*.jsonl
+archive/

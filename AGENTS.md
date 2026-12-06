@@ -134,7 +134,35 @@ When adding new product / post files, ensure they round-trip through `node -e "r
 
 - **Background color**: full-site background is unique and unified. No section/card may define its own background. Only `bg-page` is permitted. Details in `.agents/skills/styling.md` § "Background Color Discipline".
 - **UTF-8 only on Windows**: never write `.md` / `.astro` / `.ts` / `.json` files through PowerShell (`>`, `Out-File`, `Set-Content` without `-Encoding utf8`). On zh-CN Windows the default code page is CP936/GBK, and any character outside GBK's repertoire (`Ø`, `±`, `≤`, `≥`, `–`, `—`, `→`, `µ`, `×`, `°`) gets downgraded to `�?` (U+FFFD + ASCII `?`) and renders as garbage in production. Use Node.js `fs.writeFileSync(path, data, 'utf8')` or any editor that explicitly saves as UTF-8 (no BOM). The `scripts/check-unicode.mjs` lint fails `npm run check` / `npm run build` if any data file contains the signature; `npm run fix:unicode` repairs it.
-- **Adding components**: read `.agents/skills/styling.md` and `.clinerules` first. Reuse existing widgets when possible. Never invent custom backgrounds.
+- **Adding components**: read `.agents/skills/styling.md` and `.clinerules/00-global.md` first. Reuse existing widgets when possible. Never invent custom backgrounds.
+
+## Context Handoff Protocol
+
+The context window is finite. When it fills up, work must be handed over to a
+fresh task instead of being truncated or silently lost.
+
+- **Single source of truth for the threshold**: `scripts/context-usage.mjs`
+  holds the trigger percentage, the character-to-token weights, the nominal
+  byte ceiling, and the context-window resolution logic. This file and
+  `.clinerules/` describe the *semantics* only — do not hardcode percentages
+  or byte counts anywhere else.
+- **Measurement**: `node scripts/context-usage.mjs` prints a JSON report
+  (`usedTokens`, `contextWindow`, `percent`, `trigger`, `source`). The agent
+  maintains the ledger `.clinerules/state/context-ledger.jsonl` (git-ignored);
+  entries are appended with `--append <kind> --file <path>` or
+  `--append <kind> --chars <n>`. If the ledger is missing the report degrades
+  to `source: "fallback-estimate"` — never present an estimate as exact.
+- **Handoff workflow**: run `/newtask.md` (a Cline workflow in
+  `.clinerules/workflows/`). It writes a handoff document to
+  `docs/handoff/YYYY-MM-DD-<topic>.md`, archives the ledger with
+  `--reset`, and tells the user to start a fresh task with the built-in
+  `/newtask` command plus the supplied first-message template.
+- **Write the handoff document as UTF-8 without BOM** — via the Cline editor
+  tool or Node `fs.writeFileSync(..., 'utf8')`, never through PowerShell
+  redirection (`>`, `Out-File`, `Set-Content` without `-Encoding utf8`).
+- **Never fake state**: unfinished work must not be reported as done,
+  unverified work must be labelled unverified, and `[MISSING SPECIFICATION]` /
+  `[MISSING SPEC: ...]` markers must be carried over verbatim.
 
 ## Contact Form Inquiry Pipeline (CRITICAL — DO NOT BREAK)
 
