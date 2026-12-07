@@ -39,3 +39,10 @@ pnpm-workspace.yaml
 # build / framework caches
 .cache/
 .astro
+
+# supplier aggregation: scraped source data, mappings and task documents.
+# Kept local on purpose — contains supplier identity, source URLs and supplier
+# copy that must never reach the repository or the published site.
+src/data/supplier-aggregation/
+docs/data/
+src/data/_axis-content.json
