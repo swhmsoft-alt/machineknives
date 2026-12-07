@@ -126,16 +126,19 @@ export const PRODUCT_NAV_GROUPS: ProductNavGroup[] = [
       },
       {
         text: 'Pointed Tip',
+        href: getPermalink('/products/pointed-tip'),
         spec: 'Point geometry to your drawing',
         glyph: 'pointed',
       },
       {
         text: 'Industrial Razor Blades',
+        href: getPermalink('/products/razor'),
         spec: 'M2 HSS · four-edge reversible',
         glyph: 'razor',
       },
       {
         text: 'Saw Blades',
+        href: getPermalink('/products/saw'),
         spec: '6–32 TPI · custom tooth profiles',
         glyph: 'saw',
       },
@@ -147,6 +150,7 @@ export const PRODUCT_NAV_GROUPS: ProductNavGroup[] = [
       },
       {
         text: 'Carbide Knives',
+        href: getPermalink('/products/carbide'),
         spec: 'YG6X / YG8X · ±0.005 mm',
         glyph: 'carbide',
       },
@@ -168,24 +172,79 @@ export const PRODUCT_NAV_GROUPS: ProductNavGroup[] = [
     kind: 'industry',
     label: 'Blades By Industry',
     entries: [
-      { text: 'Packaging', icon: 'tabler:package' },
-      { text: 'Paper Cutting', icon: 'tabler:file-text' },
-      { text: 'Food Processing', icon: 'tabler:meat' },
-      { text: 'Rubber & Tire', icon: 'tabler:circle-dot' },
-      { text: 'Textile & Non-woven', icon: 'tabler:shirt' },
-      { text: 'Meat & Poultry', icon: 'tabler:meat-off' },
-      { text: 'Plastic Cutting', icon: 'tabler:box' },
+      {
+        text: 'Packaging',
+        href: getPermalink('/products/packaging'),
+        spec: 'Form-fill-seal, pouch and tray knives',
+      },
+      {
+        text: 'Paper Cutting',
+        href: getPermalink('/products/paper-cutting'),
+        spec: 'Sheeter, rewinder and trimmer blades',
+      },
+      {
+        text: 'Food Processing',
+        href: getPermalink('/products/food-processing'),
+        spec: 'Slicing, portioning and dicing knives',
+      },
+      {
+        text: 'Rubber & Tire',
+        href: getPermalink('/products/rubber-tire'),
+        spec: 'Cutting, shredding and recycling blades',
+      },
+      {
+        text: 'Textile & Non-woven',
+        href: getPermalink('/products/textile-nonwoven'),
+        spec: 'Cross-cut and slitting knives',
+      },
+      {
+        text: 'Meat & Poultry',
+        href: getPermalink('/products/meat-poultry'),
+        spec: 'Portioning and deboning blades',
+      },
+      {
+        text: 'Plastic Cutting',
+        href: getPermalink('/products/plastic-cutting'),
+        spec: 'Granulator, shredder and sheet knives',
+      },
       {
         text: 'Metalworking',
-        href: buildCategoryHref('shear'),
-        icon: 'tabler:tools',
+        href: getPermalink('/products/metalworking'),
+        spec: 'Shear, slitting and punching knives',
       },
-      { text: 'Leather Cutting', icon: 'tabler:shoe' },
-      { text: 'Divider Machine Blade', icon: 'tabler:scissors' },
-      { text: 'Carton Cutting', icon: 'tabler:cube' },
-      { text: 'Cardboard', icon: 'tabler:layout-grid' },
-      { text: 'Lithium Electrode', icon: 'tabler:battery' },
+      {
+        text: 'Leather Cutting',
+        href: getPermalink('/products/leather-cutting'),
+        spec: 'Splitting, skiving and trimming knives',
+      },
+      {
+        text: 'Divider Machine Blade',
+        href: getPermalink('/products/divider-machine'),
+        spec: 'Dividing and lane-separating knives',
+      },
+      {
+        text: 'Carton Cutting',
+        href: getPermalink('/products/carton-cutting'),
+        spec: 'Erecting, slotting and cutting knives',
+      },
+      {
+        text: 'Cardboard',
+        href: getPermalink('/products/cardboard'),
+        spec: 'Slitting, scoring and cross-cut blades',
+      },
+      {
+        text: 'Lithium Electrode',
+        href: getPermalink('/products/lithium-electrode'),
+        spec: 'Electrode slitting and splitting blades',
+      },
+      {
+        text: 'Wood & Garden',
+        href: getPermalink('/products/wood-garden'),
+        spec: 'Woodworking, landscaping and garden blades',
+      },
     ],
-    viewAll: { text: 'All Industries', href: getPermalink('/industries') },
+    // `/industries/` is the industry knowledge layer, not the product axis —
+    // the label says "guides" so the two are not confused.
+    viewAll: { text: 'Industry Guides', href: getPermalink('/industries') },
   },
 ];

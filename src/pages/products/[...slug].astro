@@ -99,6 +99,8 @@ import {
   buildArticle,
 } from '~/lib/schema';
 import { getProductFaqs } from '~/data/_product-faqs';
+import { AXIS_CATALOG, AXIS_MATERIALS, AXIS_SPEC_POLICY, type AxisEntry } from '~/data/_axis-catalog';
+import { getAxisSupplyNote } from '~/data/_axis-supply-notes';
 import { statSync } from 'node:fs';
 import { appendCtaIfMissing } from '~/utils/seo-cta.mjs';
 
@@ -116,7 +118,12 @@ interface ProductPathProps {
   subcategories: string[];
 }
 
-type PathProps = CategoryPathProps | ProductPathProps;
+interface AxisPathProps {
+  kind: 'axis';
+  axis: AxisEntry;
+}
+
+type PathProps = CategoryPathProps | ProductPathProps | AxisPathProps;
 
 export async function getStaticPaths() {
   const products = await getCollection('product');
@@ -179,12 +186,27 @@ export async function getStaticPaths() {
     });
   }
 
+  // 3. Axis pages (Blades By Shape / Blades By Industry) from the axis
+  //    catalogue. These are category-level pages only — no product detail
+  //    page exists for them. Slugs already emitted above are skipped so no
+  //    duplicate route is generated.
+  for (const axis of AXIS_CATALOG) {
+    if (seenCategoryPaths.has(axis.slug)) continue;
+    seenCategoryPaths.add(axis.slug);
+    paths.push({ params: { slug: axis.slug }, props: { kind: 'axis', axis } });
+  }
+
   return paths;
 }
 
 let categoryHeroImage = '';
 
 const props = Astro.props as PathProps;
+
+/** Axis landing page record (shape / industry) — null on product & category paths. */
+const axisEntry = props.kind === 'axis' ? props.axis : null;
+/** Supply notes derived from the scraped source records for this axis. */
+const supplyNote = axisEntry ? getAxisSupplyNote(axisEntry.slug) : undefined;
 
 // Aggregated state for either view. Declared up-front so the template can
 // reference them without `var` hoisting tricks.
@@ -236,7 +258,7 @@ if (props.kind === 'product') {
     productSubcategories,
     productEntry.data.title,
   );
-} else {
+} else if (props.kind === 'category') {
   const allProducts = await getCollection('product');
   l1 = props.level1;
   const subs: string[] = props.subcategories;
@@ -362,7 +384,156 @@ if (productEntry) {
 }
 ---
 
-{props.kind === 'category' && categoryLevel1 ? (
+{axisEntry ? (
+  <Layout metadata={{ title: axisEntry.seoTitle, description: axisEntry.seoDescription }}>
+    <Hero
+      tagline={axisEntry.axis === 'shape' ? 'Blades By Shape' : 'Blades By Industry'}
+      title={axisEntry.h1}
+      subtitle={axisEntry.intro}
+      actions={[
+        { variant: 'primary', text: 'Request a Quote', href: '/contact', icon: 'tabler:clipboard-text' },
+        { text: 'All Products', href: '/products' },
+      ]}
+      image={`<img src="${axisEntry.heroImage}" alt="${axisEntry.h1} — category image placeholder" class="mx-auto rounded-md w-full" width="1024" height="576" loading="eager" />`}
+    />
+
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 py-12 md:py-16">
+      <h2 class="text-2xl md:text-3xl font-bold font-heading dark:text-white mb-6">Blade types in this category</h2>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {axisEntry.items.map((item) => (
+          <li class="rounded-lg border border-slate-200 dark:border-slate-700 p-5 shadow-sm">
+            <span class="text-base font-medium dark:text-slate-200">{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      {supplyNote && supplyNote.operations.length > 0 && (
+        <div class="mt-12">
+          <h2 class="text-2xl md:text-3xl font-bold font-heading dark:text-white mb-4">Cutting operations</h2>
+          <ul class="flex flex-wrap gap-2">
+            {supplyNote.operations.map((operation) => (
+              <li class="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full border border-slate-200 dark:border-slate-700">
+                {operation}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {supplyNote && supplyNote.typesOnRecord.length > 0 && (
+        <div class="mt-12">
+          <h2 class="text-2xl md:text-3xl font-bold font-heading dark:text-white mb-4">
+            Blade types and shapes produced for this category
+          </h2>
+          <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {supplyNote.typesOnRecord.map((type) => (
+              <li class="rounded-lg border border-slate-200 dark:border-slate-700 p-5 shadow-sm">
+                <span class="text-base font-medium dark:text-slate-200">{type}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {supplyNote && supplyNote.materialsOnRecord.length > 0 && (
+        <div class="mt-12">
+          <h2 class="text-2xl md:text-3xl font-bold font-heading dark:text-white mb-4">
+            Material grades supplied for this category
+          </h2>
+          <ul class="grid gap-3 sm:grid-cols-2">
+            {supplyNote.materialsOnRecord.map((material) => (
+              <li class="rounded-lg border border-slate-200 dark:border-slate-700 p-4 shadow-sm">
+                <span class="text-sm font-medium dark:text-slate-200">{material}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {supplyNote && (supplyNote.industriesOnRecord.length > 0 || supplyNote.machinesOnRecord.length > 0) && (
+        <div class="mt-12 grid gap-8 lg:grid-cols-2">
+          {supplyNote.industriesOnRecord.length > 0 && (
+            <div>
+              <h2 class="text-2xl md:text-3xl font-bold font-heading dark:text-white mb-4">Materials and webs cut</h2>
+              <ul class="flex flex-wrap gap-2">
+                {supplyNote.industriesOnRecord.map((entry) => (
+                  <li class="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full border border-slate-200 dark:border-slate-700">
+                    {entry}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {supplyNote.machinesOnRecord.length > 0 && (
+            <div>
+              <h2 class="text-2xl md:text-3xl font-bold font-heading dark:text-white mb-4">Machines these blades fit</h2>
+              <ul class="flex flex-wrap gap-2">
+                {supplyNote.machinesOnRecord.map((machine) => (
+                  <li class="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full border border-slate-200 dark:border-slate-700">
+                    {machine}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+
+      {supplyNote && supplyNote.specsOnRecord.length > 0 && (
+        <div class="mt-12">
+          <h2 class="text-2xl md:text-3xl font-bold font-heading dark:text-white mb-4">Specifications on record</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700">
+                  <th class="py-3 pr-6 text-sm font-semibold dark:text-slate-200">Parameter</th>
+                  <th class="py-3 text-sm font-semibold dark:text-slate-200">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                {supplyNote.specsOnRecord.map((spec) => (
+                  <tr class="border-b border-slate-200 dark:border-slate-700">
+                    <td class="py-3 pr-6 text-sm dark:text-slate-300">{spec.label}</td>
+                    <td class="py-3 text-sm font-mono dark:text-slate-200">{spec.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4 text-sm text-muted dark:text-slate-400">
+            These are the values held on our supply records for this category. Your blade is manufactured to your drawing
+            or sample; the final size, angle, hardness and tolerance are confirmed before production.
+          </p>
+        </div>
+      )}
+
+      {supplyNote && supplyNote.basis !== 'category-record' && (
+        <p class="mt-8 text-sm text-muted dark:text-slate-400">
+          No fixed specification is published for this category. Send a drawing, a worn blade or a written specification
+          and we quote material grade, hardness, tolerance and lead time.
+        </p>
+      )}
+
+      <h2 class="mt-12 text-2xl md:text-3xl font-bold font-heading dark:text-white mb-4">Materials</h2>
+      <ul class="flex flex-wrap gap-2">
+        {AXIS_MATERIALS.map((material) => (
+          <li class="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full border border-slate-200 dark:border-slate-700">
+            {material}
+          </li>
+        ))}
+      </ul>
+
+      <p class="mt-8 text-sm text-muted dark:text-slate-400">{AXIS_SPEC_POLICY}</p>
+    </section>
+
+    <CustomRfqWorkbench
+      id="axis-rfq"
+      title={`Request a Quote — ${axisEntry.navLabel}`}
+      subtitle="Send a drawing, a worn blade or a written specification. An engineer replies with material grade, hardness, tolerance and lead time."
+      tagline="Request for quotation"
+    />
+  </Layout>
+) : props.kind === 'category' && categoryLevel1 ? (
   <Layout
     metadata={{
       title: isLevel1 ? LEVEL1_SEO_TITLE[l1] : `${categoryPageTitle} — Custom Machine Knives`,

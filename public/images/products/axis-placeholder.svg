@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576" width="1024" height="576" role="img" aria-label="Placeholder image — category photography pending">
+  <rect width="1024" height="576" fill="none" />
+  <rect x="24" y="24" width="976" height="528" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="10 8" />
+  <g fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="3">
+    <circle cx="512" cy="250" r="96" />
+    <circle cx="512" cy="250" r="22" />
+    <path d="M352 420h320" />
+    <path d="M352 452h220" />
+  </g>
+  <text x="512" y="508" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="currentColor" fill-opacity="0.55">
+    Category photography pending
+  </text>
+</svg>
