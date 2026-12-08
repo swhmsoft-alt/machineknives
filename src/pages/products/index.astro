@@ -8,6 +8,7 @@ import Steps from '~/components/widgets/Steps.astro';
 import Content from '~/components/widgets/Content.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
+import ProductCategories from '~/components/ProductCategories.astro';
 
 import { Icon } from 'astro-icon/components';
 import { getCollection } from 'astro:content';
@@ -57,10 +58,6 @@ const categoryItems = [...categoriesWithProducts]
 
 const familyCount = categoryItems.length;
 const familyWord = familyCount === 1 ? 'Family' : 'Families';
-const subtitle =
-  familyCount > 0
-    ? 'Click into a category to see standard SKUs, or send us a drawing for a custom build.'
-    : 'No product categories have been published yet. Send us a drawing or a worn sample for a custom quote.';
 
 /** Steps for the HowTo schema and the visible Steps widget. */
 const HOWTO_STEPS = [
@@ -199,25 +196,11 @@ const jsonLd = JSON.stringify({
     items={PAIN_POINTS.map((p) => ({ ...p }))}
   />
 
-  {
-    categoryItems.length > 0 && (
-      <Features
-        id="categories"
-        tagline="Categories"
-        title={`${familyCount} Blade ${familyWord}`}
-        subtitle={subtitle}
-        items={categoryItems.map((cat) => ({
-          title: cat.title,
-          description: cat.description,
-          callToAction: {
-            text: `View ${cat.title.replace(/ Blades$| Knives$/, '')}`,
-            href: cat.href,
-            variant: 'link',
-          },
-        }))}
-      />
-    )
-  }
+  <!-- Catalogue routing module: 8 CAD blueprint shape cards + 14 industry
+       nameplates + the Custom OEM banner. Replaces the old generic
+       <Features id="categories"> grid; the JSON-LD ItemList below still
+       describes the six published product families. -->
+  <ProductCategories id="categories" />
 
   <!-- Material & tolerance matrix —real HTML table for the Trinity audit signal. -->
   <section id="material-matrix" class="mx-auto max-w-7xl px-4 md:px-6 py-12 md:py-16 scroll-mt-[72px]">

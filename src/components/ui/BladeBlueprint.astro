@@ -1,0 +1,649 @@
+---
+/**
+ * BladeBlueprint — technical CAD blueprint rendering of one blade geometry.
+ *
+ * Every shape card on /products/ uses the same visual language: an engineering
+ * drawing sheet (faint coordinate grid, corner registration crosshairs) with
+ * the part itself drawn as a shaded, chamfered steel body, dimension lines and
+ * monospace CAD annotation text.
+ *
+ * The drawing is a pure vector: no raster asset, no client-side JavaScript.
+ * The grid + crosshairs + sheet background live inside the <svg> itself, so
+ * the card in the view layer carries no custom CSS background (the site-wide
+ * "single background" rule stays intact).
+ */
+import type { ShapeGlyph } from '~/data/_product-nav';
+
+export interface Props {
+  /** Which geometry to draw. */
+  glyph: ShapeGlyph;
+  /** Extra classes on the <svg> element. */
+  class?: string;
+  /** Accessible label of the drawing. */
+  label: string;
+  /** Unique prefix for the <defs> ids — required when several drawings share a page. */
+  uid: string;
+}
+
+const { glyph, class: className, label, uid } = Astro.props;
+
+/* ── Geometry helpers ──────────────────────────────────────────────────────
+ * The saw blade (curved toothed segment) and the serrated strip (straight
+ * toothed bar) both need regular tooth patterns. They are generated here at
+ * build time so the shipped markup stays a plain, static SVG path — no
+ * client-side JavaScript, no runtime layout cost.
+ * ---------------------------------------------------------------------- */
+
+const toRad = (deg: number) => (deg * Math.PI) / 180;
+
+/** Point on a circle; `deg` is a math angle (counter-clockwise, y-up). */
+function onCircle(cx: number, cy: number, r: number, deg: number): [number, number] {
+  return [cx + r * Math.cos(toRad(deg)), cy - r * Math.sin(toRad(deg))];
+}
+
+const fmt = (n: number) => n.toFixed(1);
+
+/**
+ * Closed outline of an annular segment with a toothed outer edge.
+ * The inner edge is emitted as a polyline so the fill is unambiguous in
+ * every renderer (no arc-flag guessing).
+ */
+function toothedArc(
+  cx: number,
+  cy: number,
+  rTip: number,
+  rRoot: number,
+  a0: number,
+  a1: number,
+  teeth: number
+): string {
+  const step = (a1 - a0) / teeth;
+  let d = '';
+  for (let i = 0; i < teeth; i++) {
+    const aA = a0 + step * i;
+    const aM = a0 + step * (i + 0.5);
+    const aB = a0 + step * (i + 1);
+    const [rx, ry] = onCircle(cx, cy, rRoot, aA);
+    const [tx, ty] = onCircle(cx, cy, rTip, aM);
+    const [nx, ny] = onCircle(cx, cy, rRoot, aB);
+    d += `${i === 0 ? 'M' : 'L'}${fmt(rx)} ${fmt(ry)}L${fmt(tx)} ${fmt(ty)}L${fmt(nx)} ${fmt(ny)}`;
+  }
+  // Return along the inner radius.
+  const segments = 24;
+  for (let i = segments; i >= 0; i--) {
+    const a = a1 - ((a1 - a0) * i) / segments;
+    const [x, y] = onCircle(cx, cy, rRoot, a);
+    d += `L${fmt(x)} ${fmt(y)}`;
+  }
+  return `${d}Z`;
+}
+
+/**
+ * Closed outline of a straight bar whose top edge carries a regular
+ * sawtooth pattern.
+ */
+function toothedBar(x0: number, x1: number, yTop: number, yBase: number, teeth: number): string {
+  const step = (x1 - x0) / teeth;
+  const h = 9;
+  let d = `M${fmt(x0)} ${fmt(yTop)}`;
+  for (let i = 0; i < teeth; i++) {
+    const a = x0 + step * i;
+    const b = a + step / 2;
+    const c = a + step;
+    d += `L${fmt(b)} ${fmt(yTop - h)}L${fmt(c)} ${fmt(yTop)}`;
+  }
+  d += `L${fmt(x1)} ${fmt(yBase)}L${fmt(x0)} ${fmt(yBase)}Z`;
+  return d;
+}
+
+const SAW_PATH = toothedArc(160, 148, 100, 87, 32, 148, 15);
+const SERRATED_PATH = toothedBar(54, 266, 80, 122, 13);
+---
+
+<svg
+  viewBox="0 0 320 200"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label={label}
+  class={className}
+>
+  <defs>
+    <!-- Engineering coordinate grid (very low contrast) -->
+    <pattern id={`${uid}-grid`} width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" stroke="#0F4C81" stroke-opacity="0.07" stroke-width="1"></path>
+    </pattern>
+    <!-- Machined steel body: light top face, darker chamfer, bright cutting edge -->
+    <linearGradient id={`${uid}-steel`} x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#F1F5F9"></stop>
+      <stop offset="38%" stop-color="#D7DFE9"></stop>
+      <stop offset="62%" stop-color="#B7C3D1"></stop>
+      <stop offset="100%" stop-color="#8FA0B4"></stop>
+    </linearGradient>
+    <linearGradient id={`${uid}-edge`} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94A3B8"></stop>
+      <stop offset="45%" stop-color="#E2E8F0"></stop>
+      <stop offset="100%" stop-color="#64748B"></stop>
+    </linearGradient>
+    <linearGradient id={`${uid}-carbide`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475569"></stop>
+      <stop offset="50%" stop-color="#94A3B8"></stop>
+      <stop offset="100%" stop-color="#1E293B"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- Drawing sheet -->
+  <rect width="320" height="200" fill="#F8FAFC"></rect>
+  <rect width="320" height="200" fill={`url(#${uid}-grid)`}></rect>
+
+  <!-- Corner registration crosshairs -->
+  <g stroke="#0F4C81" stroke-opacity="0.45" stroke-width="1">
+    <path d="M6 14h16M14 6v16"></path>
+    <path d="M298 14h16M306 6v16"></path>
+    <path d="M6 186h16M14 178v16"></path>
+    <path d="M298 186h16M306 178v16"></path>
+  </g>
+
+  <!-- CASE_DISC -->
+  {
+    glyph === 'disc' && (
+      <g>
+        {/* centre lines (dash-dot) */}
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M160 12V188" />
+          <path d="M40 100H280" />
+        </g>
+        {/* outer chamfer ring */}
+        <circle cx="160" cy="100" r="66" fill="#E7ECF3" stroke="#0F4C81" stroke-opacity="0.35" stroke-width="0.8" />
+        {/* blade body */}
+        <circle
+          cx="160"
+          cy="100"
+          r="60"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.1"
+        />
+        {/* grinding bevel ring */}
+        <circle
+          cx="160"
+          cy="100"
+          r="53"
+          fill="none"
+          stroke="#0F4C81"
+          stroke-opacity="0.4"
+          stroke-width="0.8"
+          stroke-dasharray="4 3"
+        />
+        <circle cx="160" cy="100" r="49" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.4" />
+        {/* bolt circle */}
+        <g fill="#F1F5F9" stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.9">
+          <circle cx="160" cy="70" r="6" />
+          <circle cx="190" cy="130" r="6" />
+          <circle cx="130" cy="130" r="6" />
+          <circle cx="160" cy="70" r="0.1" />
+        </g>
+        {/* bore */}
+        <circle cx="160" cy="100" r="20" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.6" stroke-width="1.1" />
+        <circle cx="160" cy="100" r="14" fill="none" stroke="#0F4C81" stroke-opacity="0.3" stroke-width="0.7" />
+        {/* dimension line */}
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M100 176H220" />
+          <path d="M100 172v8M220 172v8" />
+        </g>
+        <text
+          x="160"
+          y="190"
+          text-anchor="middle"
+          font-family="ui-monospace, monospace"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.4"
+        >
+          Ø 60–600
+        </text>
+        <text
+          x="160"
+          y="22"
+          text-anchor="middle"
+          font-family="ui-monospace, monospace"
+          font-size="7.5"
+          fill="#0F4C81"
+          fill-opacity="0.7"
+          letter-spacing="0.6"
+        >
+          2× Ø 12 BORE · 4× M8
+        </text>
+      </g>
+    )
+  }
+  <!-- CASE_STRAIGHT -->
+  {
+    glyph === 'straight' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M40 100H280" />
+        </g>
+        {/* blade body with chamfered ends */}
+        <path d="M44 74 H276 L268 66 H52 Z" fill="#CBD5E1" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9" />
+        <path
+          d="M44 74 H276 V126 H44 Z"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.1"
+        />
+        {/* ground cutting bevel */}
+        <path
+          d="M44 126 H276 L268 134 H52 Z"
+          fill={`url(#${uid}-edge)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.45"
+          stroke-width="0.9"
+        />
+        {/* lightening / mounting slots */}
+        <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9">
+          <rect x="70" y="86" width="46" height="12" rx="6" />
+          <rect x="137" y="86" width="46" height="12" rx="6" />
+          <rect x="204" y="86" width="46" height="12" rx="6" />
+        </g>
+        {/* bevel angle annotation */}
+        <g stroke="#0F4C81" stroke-opacity="0.6" stroke-width="0.8">
+          <path d="M96 134 L96 146" />
+          <path d="M96 146 A 12 12 0 0 0 106 140" />
+        </g>
+        <text x="112" y="149" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">
+          30° BEVEL
+        </text>
+        {/* length dimension */}
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M44 176H276" />
+          <path d="M44 172v8M276 172v8" />
+        </g>
+        <text
+          x="160"
+          y="190"
+          text-anchor="middle"
+          font-family="ui-monospace, monospace"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.4"
+        >
+          L ≤ 3000
+        </text>
+      </g>
+    )
+  }
+  <!-- CASE_POINTED -->
+  {
+    glyph === 'pointed' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M30 100H290" />
+        </g>
+        {/* body tapering to a ground point */}
+        <path
+          d="M42 68 H206 L286 100 L206 132 H42 Z"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.1"
+        />
+        {/* upper ground bevel */}
+        <path
+          d="M206 68 L286 100 L206 82 Z"
+          fill={`url(#${uid}-edge)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.4"
+          stroke-width="0.8"
+        />
+        {/* lower ground bevel */}
+        <path
+          d="M206 132 L286 100 L206 118 Z"
+          fill="#C7D2DE"
+          stroke="#0F4C81"
+          stroke-opacity="0.4"
+          stroke-width="0.8"
+        />
+        {/* spine chamfer */}
+        <path d="M42 68 H206 L206 82 H42 Z" fill="#CBD5E1" stroke="#0F4C81" stroke-opacity="0.35" stroke-width="0.8" />
+        {/* mounting slot */}
+        <rect
+          x="70"
+          y="88"
+          width="54"
+          height="14"
+          rx="7"
+          fill="#EEF2F7"
+          stroke="#0F4C81"
+          stroke-opacity="0.45"
+          stroke-width="0.9"
+        />
+        {/* point angle dimension */}
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M286 100 L286 176" />
+          <path d="M282 176h8" />
+          <path d="M250 100 A 36 36 0 0 1 250 140" />
+        </g>
+        <text x="292" y="182" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">
+          R POINT
+        </text>
+        <text
+          x="160"
+          y="22"
+          text-anchor="middle"
+          font-family="ui-monospace, monospace"
+          font-size="7.5"
+          fill="#0F4C81"
+          fill-opacity="0.7"
+          letter-spacing="0.6"
+        >
+          POINT GEOMETRY · TO DRAWING
+        </text>
+      </g>
+    )
+  }
+  <!-- CASE_RAZOR -->
+  {
+    glyph === 'razor' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M40 100H280" />
+        </g>
+        {/* razor plate with corner radius and a central slot */}
+        <rect
+          x="62"
+          y="62"
+          width="196"
+          height="76"
+          rx="6"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.1"
+        />
+        {/* four ground edges highlighted */}
+        <g fill={`url(#${uid}-edge)`} stroke="#0F4C81" stroke-opacity="0.4" stroke-width="0.8">
+          <path d="M62 62 H258 V70 H62 Z" />
+          <path d="M62 130 H258 V138 H62 Z" />
+          <path d="M62 62 H70 V138 H62 Z" />
+          <path d="M250 62 H258 V138 H250 Z" />
+        </g>
+        {/* centre slot */}
+        <rect
+          x="138"
+          y="86"
+          width="44"
+          height="28"
+          rx="14"
+          fill="#EEF2F7"
+          stroke="#0F4C81"
+          stroke-opacity="0.5"
+          stroke-width="0.9"
+        />
+        {/* rotation arrows (4-edge reversible) */}
+        <g stroke="#0F4C81" stroke-opacity="0.55" stroke-width="0.9" fill="none">
+          <path d="M110 96 A 14 14 0 0 1 138 92" />
+          <path d="M138 92 l-1 6 l6 -2 Z" fill="#0F4C81" fill-opacity="0.55" stroke="none" />
+          <path d="M210 108 A 14 14 0 0 1 182 112" />
+          <path d="M182 112 l1 -6 l-6 2 Z" fill="#0F4C81" fill-opacity="0.55" stroke="none" />
+        </g>
+        {/* annotation */}
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M62 160H258" />
+          <path d="M62 156v8M258 156v8" />
+        </g>
+        <text
+          x="160"
+          y="176"
+          text-anchor="middle"
+          font-family="ui-monospace, monospace"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.4"
+        >
+          M2 HSS · 4-EDGE
+        </text>
+      </g>
+    )
+  }
+  <!-- CASE_SAW -->
+  {
+    glyph === 'saw' && (
+      <g>
+        {/* radial centre lines */}
+        <g stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M160 30V190" />
+          <path d="M40 148H280" />
+        </g>
+        {/* toothed arc segment */}
+        <path d={SAW_PATH} fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1" />
+        {/* root / tip reference circle */}
+        <path
+          d={SAW_PATH}
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-opacity="0.5"
+          stroke-width="0.9"
+          transform="translate(0 4)"
+        />
+        {/* radius dimension */}
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M160 148L244 96" />
+          <path d="M158 144h4M240 92l4 4-4 4" />
+        </g>
+        <text x="248" y="94" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">
+          R
+        </text>
+        {/* TPI annotation */}
+        <text
+          x="160"
+          y="186"
+          text-anchor="middle"
+          font-family="ui-monospace, monospace"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.4"
+        >
+          6–32 TPI
+        </text>
+        <text
+          x="160"
+          y="24"
+          text-anchor="middle"
+          font-family="ui-monospace, monospace"
+          font-size="7.5"
+          fill="#0F4C81"
+          fill-opacity="0.7"
+          letter-spacing="0.6"
+        >
+          CUSTOM TOOTH PROFILE
+        </text>
+      </g>
+    )
+  }
+  <!-- CASE_SERRATED -->
+  {
+    glyph === 'serrated' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M40 100H280" />
+        </g>
+        {/* toothed strip body */}
+        <path d={SERRATED_PATH} fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1" />
+        {/* ground edge highlight along the toothed side */}
+        <path d="M54 80H266" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.2" />
+        {/* back edge chamfer */}
+        <path d="M54 122H266L258 128H62Z" fill="#CBD5E1" stroke="#0F4C81" stroke-opacity="0.4" stroke-width="0.8" />
+        {/* relief slots */}
+        <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.4" stroke-width="0.9">
+          <rect x="82" y="92" width="42" height="12" rx="6" />
+          <rect x="139" y="92" width="42" height="12" rx="6" />
+          <rect x="196" y="92" width="42" height="12" rx="6" />
+        </g>
+        {/* pitch dimension */}
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M54 152H266" />
+          <path d="M54 148v8M266 148v8" />
+          <path d="M131 148v8M204 148v8" />
+        </g>
+        <text
+          x="160"
+          y="168"
+          text-anchor="middle"
+          font-family="ui-monospace, monospace"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.4"
+        >
+          TEAR-STRIP
+        </text>
+        <text
+          x="160"
+          y="188"
+          text-anchor="middle"
+          font-family="ui-monospace, monospace"
+          font-size="7.5"
+          fill="#0F4C81"
+          fill-opacity="0.7"
+          letter-spacing="0.6"
+        >
+          PERFORATING / CUT-TO-LENGTH
+        </text>
+      </g>
+    )
+  }
+  <!-- CASE_CARBIDE -->
+  {
+    glyph === 'carbide' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M40 100H280" />
+        </g>
+        {/* steel holder body (isometric block) */}
+        <path
+          d="M62 66 H214 L246 92 V128 L214 154 H62 Z"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.1"
+        />
+        {/* top face chamfer */}
+        <path d="M62 66 H214 L246 92 H96 Z" fill="#DCE3EB" stroke="#0F4C81" stroke-opacity="0.35" stroke-width="0.8" />
+        {/* carbide insert (darker, harder grade) */}
+        <path
+          d="M214 66 L246 92 V128 L214 154 Z"
+          fill={`url(#${uid}-carbide)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.6"
+          stroke-width="1"
+        />
+        {/* insert brazing line */}
+        <path d="M214 66V154" stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="4 3" />
+        {/* mount slots */}
+        <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9">
+          <rect x="86" y="88" width="44" height="13" rx="6" />
+          <rect x="146" y="88" width="44" height="13" rx="6" />
+        </g>
+        {/* hardness / tolerance callout */}
+        <g stroke="#0F4C81" stroke-opacity="0.6" stroke-width="0.8">
+          <path d="M232 110L268 74" />
+          <path d="M264 74h6" />
+        </g>
+        <text
+          x="270"
+          y="72"
+          text-anchor="end"
+          font-family="ui-monospace, monospace"
+          font-size="7.5"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+        >
+          YG6X
+        </text>
+        {/* thickness dimension */}
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M62 172H246" />
+          <path d="M62 168v8M246 168v8" />
+        </g>
+        <text
+          x="154"
+          y="188"
+          text-anchor="middle"
+          font-family="ui-monospace, monospace"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.4"
+        >
+          ±0.005 TOL
+        </text>
+      </g>
+    )
+  }
+  <!-- CASE_ROTOR -->
+  {
+    glyph === 'rotor' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M160 24V186" />
+          <path d="M32 105H288" />
+        </g>
+        {/* heavy block knife */}
+        <path
+          d="M84 62 H236 L252 78 V132 L236 148 H84 L68 132 V78 Z"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.1"
+        />
+        {/* four chamfered cutting edges */}
+        <g fill={`url(#${uid}-edge)`} stroke="#0F4C81" stroke-opacity="0.4" stroke-width="0.8">
+          <path d="M84 62 H236 L228 70 H92 Z" />
+          <path d="M84 148 H236 L228 140 H92 Z" />
+          <path d="M68 78 L84 62 V70 L76 78 V132 L84 140 V148 L68 132 Z" />
+          <path d="M252 78 L236 62 V70 L244 78 V132 L236 140 V148 L252 132 Z" />
+        </g>
+        {/* bolt holes */}
+        <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.9">
+          <circle cx="122" cy="105" r="9" />
+          <circle cx="198" cy="105" r="9" />
+        </g>
+        <g fill="none" stroke="#0F4C81" stroke-opacity="0.3" stroke-width="0.7">
+          <circle cx="122" cy="105" r="13" />
+          <circle cx="198" cy="105" r="13" />
+        </g>
+        {/* rotation arrows */}
+        <g stroke="#0F4C81" stroke-opacity="0.55" stroke-width="0.9" fill="none">
+          <path d="M104 84 A 22 22 0 0 1 140 76" />
+          <path d="M140 76 l-1 7 l7 -2 Z" fill="#0F4C81" fill-opacity="0.55" stroke="none" />
+          <path d="M216 126 A 22 22 0 0 1 180 134" />
+          <path d="M180 134 l1 -7 l-7 2 Z" fill="#0F4C81" fill-opacity="0.55" stroke="none" />
+        </g>
+        {/* thickness dimension */}
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M68 168H252" />
+          <path d="M68 164v8M252 164v8" />
+        </g>
+        <text
+          x="160"
+          y="186"
+          text-anchor="middle"
+          font-family="ui-monospace, monospace"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.4"
+        >
+          ROTOR / STATOR
+        </text>
+      </g>
+    )
+  }
+</svg>
