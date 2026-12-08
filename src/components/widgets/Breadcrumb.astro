@@ -33,12 +33,17 @@ const visible = items.length > 0;
   visible && (
     <nav
       aria-label="Breadcrumb"
-      class:list={['mx-auto max-w-7xl px-4 sm:px-6 pt-4 md:pt-6', className]}
+      class:list={[
+        // Width + inline padding mirror the sticky header inner container
+        // (`max-w-7xl px-3 md:px-6`) so the trail aligns with the logo.
+        'mx-auto max-w-7xl px-3 md:px-6 pt-3 pb-3 md:pt-4 md:pb-4',
+        className,
+      ]}
     >
       <ol
         itemscope
         itemtype="https://schema.org/BreadcrumbList"
-        class="flex flex-wrap items-center gap-1.5 text-sm text-muted dark:text-slate-400"
+        class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted dark:text-slate-400"
       >
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
@@ -48,13 +53,13 @@ const visible = items.length > 0;
               itemprop="itemListElement"
               itemscope
               itemtype="https://schema.org/ListItem"
-              class="flex items-center gap-1.5"
+              class="flex items-center gap-1.5 min-w-0"
             >
               {isLast ? (
                 <span
                   itemprop="name"
                   aria-current="page"
-                  class="font-medium text-slate-700 dark:text-slate-200"
+                  class="font-medium text-slate-700 dark:text-slate-200 break-words"
                 >
                   {item.text}
                 </span>
@@ -62,7 +67,7 @@ const visible = items.length > 0;
                 <a
                   itemprop="item"
                   href={item.href ?? '#'}
-                  class="hover:text-primary"
+                  class="hover:text-primary break-words"
                 >
                   <span itemprop="name">{item.text}</span>
                 </a>

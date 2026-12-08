@@ -103,14 +103,17 @@ const breadcrumbItems: ReadonlyArray<BreadcrumbItem> | null =
   <slot name="header">
     <Header {...filteredHeaderData} isSticky showRssFeed showToggleTheme />
   </slot>
-  <main>
-    <slot />
-  </main>
+  {/* Breadcrumb sits directly under the header and above the page content
+      (Hero). It is intentionally rendered before <main> so every page gets
+      the same top-of-page position. */}
   <slot name="breadcrumb">
     {breadcrumbItems && breadcrumbItems.length > 0 && (
       <Breadcrumb items={breadcrumbItems} />
     )}
   </slot>
+  <main>
+    <slot />
+  </main>
   <slot name="footer">
     <Footer {...filteredFooterData} />
   </slot>
