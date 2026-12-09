@@ -119,7 +119,7 @@ If steps 1–5 all pass, the answer is one of:
 - **Knife design.** A knife that is too thin or has too aggressive a rake.
 - **Coating wear.** A worn PVD coating on a substrate that needed the coating.
 
-For a written burr growth diagnosis, send the worn knife, the line log, and the substrate batch records to [[email protected]](mailto:[email protected]) or use the [request-a-quote form](/contact). Diagnosis within 24 hours.
+For a written burr growth diagnosis, send the worn knife, the line log, and the substrate batch records to [info@custommachineknives.com](mailto:info@custommachineknives.com) or use the [request-a-quote form](/contact). Diagnosis within 24 hours.
 
 For the broader troubleshooting framework, see [Why is my blade wearing out too fast?](/troubleshooting-premature-wear/) and [Burr (glossary entry)](/glossary/burr/).
 

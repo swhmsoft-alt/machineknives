@@ -46,5 +46,5 @@ These pages contain machine-knife technical specifications grounded in productio
 
 ## Contact
 
-- Engineering: [email protected]
+- Engineering: leo@custommachineknives.com
 - Quote requests: https://custommachineknives.com/contact/

@@ -88,7 +88,7 @@ A slitter-scorer is precision-ground and must be re-ground as a set. Mixing worn
 
 For the broader substrate-by-substrate selection, see [How to choose a slitter blade for paper converting](/selection-guide-paper-converting/) and [YG6X vs YG8](/yg6x-vs-yg8-carbide/).
 
-For a written corrugated slitter specification, send the flute type, line speed, substrate batch and current service life to [[email protected]](mailto:[email protected]) or use the [request-a-quote form](/contact). Specification, FOB quote and lead time within one business day.
+For a written corrugated slitter specification, send the flute type, line speed, substrate batch and current service life to [info@custommachineknives.com](mailto:info@custommachineknives.com) or use the [request-a-quote form](/contact). Specification, FOB quote and lead time within one business day.
 
 **About the author**
 

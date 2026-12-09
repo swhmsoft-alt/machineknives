@@ -80,10 +80,16 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
       class:list={[
         'relative header-inner py-3.5 md:py-4 px-3 md:px-6 mx-auto w-full',
         {
+          // Left / right aligned header: logo, nav and actions sit in one row.
           'md:flex md:justify-between': position !== 'center',
         },
         {
-          'md:grid md:grid-cols-3 md:items-center': position === 'center',
+          // Centered header: the nav keeps its own column so it never overlaps
+          // the logo or the action cluster. Between 768px and 1279px the nav is
+          // collapsed into the drawer, so the bar falls back to two columns
+          // (logo+menu button | actions) instead of the three-column grid that
+          // caused the overlap.
+          'md:grid md:grid-cols-[1fr_auto] md:items-center xl:grid xl:grid-cols-3': position === 'center',
         },
         {
           'max-w-7xl': !isFullWidth,
@@ -94,16 +100,16 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
         <a class="flex items-center" href={getHomePermalink()}>
           <Logo />
         </a>
-        <div class="flex items-center md:hidden">
+        <div class="flex items-center xl:hidden">
           <ToggleMenu />
         </div>
       </div>
       <nav
-        class="items-center w-full md:w-auto hidden md:flex md:mx-5 overflow-y-auto overflow-x-hidden md:overflow-visible md:justify-self-center"
+        class="items-center w-full xl:w-auto hidden xl:flex xl:mx-5 overflow-y-auto overflow-x-hidden xl:overflow-visible xl:justify-self-center"
         aria-label="Main navigation"
       >
         <ul
-          class="flex flex-col md:flex-row md:self-center w-full md:w-auto text-xl md:text-[0.9375rem] tracking-[0.01rem] font-medium md:justify-center"
+          class="flex flex-col xl:flex-row xl:self-center w-full xl:w-auto text-xl xl:text-[0.9375rem] tracking-[0.01rem] font-medium xl:justify-center"
         >
           {
             links.map(({ text, href, links, mega, groups }) => (
@@ -150,14 +156,14 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
                         {text}{' '}
                         <Icon
                           name="tabler:chevron-down"
-                          class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden md:inline"
+                          class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden xl:inline"
                         />
                       </button>
                     )}
                     {groups ? (
                       <>
                         {/* Mobile drawer: the two dimensions stacked, group by group. */}
-                        <ul class="md:hidden pl-4 font-medium">
+                        <ul class="xl:hidden pl-4 font-medium">
                           {groups.map((group) => (
                             <li>
                               <p class="px-5 pt-3 pb-1 text-xs font-semibold uppercase tracking-widest text-muted">
@@ -278,7 +284,7 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
                     ) : mega ? (
                       <>
                         {/* Mobile drawer: compact list, no icons, no descriptions. */}
-                        <ul class="mega-mobile-list md:hidden pl-4 font-medium">
+                        <ul class="mega-mobile-list xl:hidden pl-4 font-medium">
                           <li>
                             <a
                               class="hover:text-link dark:hover:text-white py-2 px-5 block whitespace-no-wrap"
@@ -324,12 +330,12 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
                         </div>
                       </>
                     ) : (
-                      <ul class="dropdown-menu md:backdrop-blur-md dark:md:bg-dark rounded md:absolute pl-4 md:pl-0 md:hidden font-medium md:bg-white/90 md:min-w-[200px] drop-shadow-xl">
+                      <ul class="dropdown-menu xl:backdrop-blur-md dark:xl:bg-dark rounded xl:absolute pl-4 xl:pl-0 xl:hidden font-medium xl:bg-white/90 xl:min-w-[200px] drop-shadow-xl">
                         {(links ?? []).map(({ text: text2, href: href2 }) => (
                           <li>
                             <a
                               class:list={[
-                                'first:rounded-t last:rounded-b md:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-no-wrap',
+                                'first:rounded-t last:rounded-b xl:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-no-wrap',
                                 { 'aw-link-active': href2 === currentPath },
                               ]}
                               href={href2}
@@ -403,6 +409,20 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
     display: contents;
   }
 
+  /* === Drawer layout between 768px and 1279px ==============================
+   *
+   * Below 1280px the navigation is collapsed into the drawer. The drawer is
+   * pinned below the (taller) desktop header bar and runs to the bottom of
+   * the viewport, because the action cluster sits inside the header bar at
+   * this width instead of in the mobile bottom bar.
+   */
+  @media (min-width: 768px) and (max-width: 1279px) {
+    :global(#header.expanded nav) {
+      top: 85px;
+      bottom: 0 !important;
+    }
+  }
+
   /* === Header text stays dark regardless of scroll =========================
    * Earlier the header was transparent at top (white text over a dark Hero
    * that extended behind it via `md:-mt-[76px]`) and only flipped to a
@@ -473,7 +493,10 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
     display: block;
   }
 
-  @media (max-width: 767px) {
+  /* The wide panels only exist on the full navigation (>= 1280px). Between
+   * 768px and 1279px the navigation is collapsed into the drawer, so the
+   * panels must stay hidden there as well. */
+  @media (max-width: 1279px) {
     :global(.header-inner) :global(.mega-menu) {
       display: none !important;
     }
@@ -515,7 +538,7 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
     display: block;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 1279px) {
     :global(.header-inner) :global(.product-nav-menu) {
       display: none !important;
     }
@@ -943,8 +966,9 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
       // navigation as well (the nav item may move with the page layout).
       document.addEventListener('astro:page-load', alignProductCaret);
 
-      // Close it when leaving the mobile breakpoint.
-      this.mql = window.matchMedia('(max-width: 767px)');
+      // Close the drawer when leaving the collapsed-navigation range
+      // (< 1280px), i.e. when the full navigation takes over.
+      this.mql = window.matchMedia('(max-width: 1279px)');
       this.onMqlChange = () => closeMenu();
       this.mql.addEventListener('change', this.onMqlChange);
 

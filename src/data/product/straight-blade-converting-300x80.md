@@ -40,4 +40,4 @@ A standard straight top blade for pouch-making, label stock and adhesive tape co
 
 Often paired with a bottom anvil (matching length, softer material). We can supply matched sets on request with calibrated interference.
 
-> TODO —quote this SKU or a custom size by sending a drawing or worn sample to [email protected].
+> TODO —quote this SKU or a custom size by sending a drawing or worn sample to info@custommachineknives.com.

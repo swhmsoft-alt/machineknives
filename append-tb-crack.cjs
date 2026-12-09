@@ -39,7 +39,7 @@ If visual, chamfer, hardness, gap and plate checks all pass, and the knife is st
 - **Knife has been damaged in storage.** Drop, dent, or impact in the tool crib. Inspect every knife on receipt.
 - **Shear frame is misaligned.** The upper or lower blade rail is bent. Check with a dial indicator across the full frame.
 
-For a written diagnosis on a cracked shear blade, send the cracked blade, the line log, the plate batch records and the blade gap measurement to [[email protected]](mailto:[email protected]) or use the [request-a-quote form](/contact). Diagnosis within 24 hours, replacement blade within 3 weeks.
+For a written diagnosis on a cracked shear blade, send the cracked blade, the line log, the plate batch records and the blade gap measurement to [info@custommachineknives.com](mailto:info@custommachineknives.com) or use the [request-a-quote form](/contact). Diagnosis within 24 hours, replacement blade within 3 weeks.
 
 For the broader shear blade selection guidance, see [How to choose a shear blade for plate steel](/selection-guide-shear-blade-plate-steel/) and [Troubleshooting: why is my blade wearing out too fast?](/troubleshooting-premature-wear/).
 

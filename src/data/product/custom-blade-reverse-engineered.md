@@ -34,4 +34,4 @@ If your blade is obsolete, vendor-locked, or simply worn beyond recognition, we 
 
 D2, SKD11, DC53, M2 HSS, M4 HSS, H13, H21, tungsten carbide tipped and solid carbide, plus PVD coatings (TiN / TiCN / CrN / DLC).
 
-> TODO —send your sample or drawing to [email protected] to start a reverse-engineering case. Response within one business day.
+> TODO —send your sample or drawing to info@custommachineknives.com to start a reverse-engineering case. Response within one business day.

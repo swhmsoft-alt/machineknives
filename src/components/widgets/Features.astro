@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import Button from '~/components/ui/Button.astro';
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Image from '~/components/common/Image.astro';
 import type { Features as Props } from '~/types';
 
 const {
@@ -12,6 +13,7 @@ const {
   items = [],
   columns = 2,
   defaultIcon,
+  image,
 
   id,
   isDark = false,
@@ -31,6 +33,25 @@ const columnsClass =
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-5xl features-section ${classes?.container ?? ''}`} bg={bg}>
   <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
+
+  {
+    image && (
+      <div class="mx-auto mb-10 max-w-4xl">
+        {typeof image === 'string' ? (
+          <Fragment set:html={image} />
+        ) : (
+          <Image
+            class="w-full rounded-lg shadow-lg"
+            widths={[400, 768]}
+            sizes="(max-width: 768px) 100vw, 768px"
+            layout="constrained"
+            format="webp"
+            {...image}
+          />
+        )}
+      </div>
+    )
+  }
 
   {
     items.length > 0 && (

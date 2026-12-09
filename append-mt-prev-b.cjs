@@ -53,7 +53,7 @@ For a preventive maintenance SOP:
 
 For the broader re-grind SOP, see [Maintenance: how to extend slitter life](/maintenance-slitting-blade-life/). For the re-sharpening service article, see [Re-sharpening service: how to outsource](/maintenance-resharpening-service/).
 
-For a written PM schedule for your line, send the line layout, the current knife consumption, the current downtime and the current scrap rate to [[email protected]](mailto:[email protected]) or use the [request-a-quote form](/contact). Specification, template forms, and a quarterly audit protocol within one business day.
+For a written PM schedule for your line, send the line layout, the current knife consumption, the current downtime and the current scrap rate to [info@custommachineknives.com](mailto:info@custommachineknives.com) or use the [request-a-quote form](/contact). Specification, template forms, and a quarterly audit protocol within one business day.
 
 **About the author**
 

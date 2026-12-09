@@ -89,7 +89,7 @@ A measured rotation protocol typically doubles the effective life per blade. Cos
 
 For broader impact-loaded blade selection, see [How to choose a granulator knife](/selection-guide-granulator-knife/) and [The Custom Machine Knives 5-Factor Blade Selection Framework](/5-factor-blade-selection-framework/).
 
-For a written crusher blade specification, send the crusher type, substrate, throughput, current blade spec and current service life to [[email protected]](mailto:[email protected]) or use the [request-a-quote form](/contact). Specification, FOB quote and lead time within one business day.
+For a written crusher blade specification, send the crusher type, substrate, throughput, current blade spec and current service life to [info@custommachineknives.com](mailto:info@custommachineknives.com) or use the [request-a-quote form](/contact). Specification, FOB quote and lead time within one business day.
 
 **About the author**
 

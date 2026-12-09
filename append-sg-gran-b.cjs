@@ -35,7 +35,7 @@ For a granulator knife:
 
 For the broader five-factor selection framework, see [The Custom Machine Knives 5-Factor Blade Selection Framework](/5-factor-blade-selection-framework/). For a runnable steel grade cross-reference, see [Material Grade Converter](/material-grade-converter/). For a head-to-head on carbide grades, see [YG6X vs YG8](/yg6x-vs-yg8-carbide/).
 
-For a written granulator-knife specification, send the part drawing, the polymer, the filler content, the contamination profile and the current service life to [[email protected]](mailto:[email protected]) or use the [request-a-quote form](/contact). Specification, FOB quote and lead time within one business day.
+For a written granulator-knife specification, send the part drawing, the polymer, the filler content, the contamination profile and the current service life to [info@custommachineknives.com](mailto:info@custommachineknives.com) or use the [request-a-quote form](/contact). Specification, FOB quote and lead time within one business day.
 
 **About the author**
 

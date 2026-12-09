@@ -14,7 +14,7 @@ const CASES = [
   ['/blog/post/?q=1',   '/blog/post/?q=1'],  // query + trailing slash
   ['/img.png',          '/img.png'],         // asset extension, untouched
   ['https://ext.com',   'https://ext.com'],  // external, untouched (no match)
-  ['mailto:[email protected]', 'mailto:[email protected]'],   // protocol, untouched
+  ['mailto:leo@custommachineknives.com', 'mailto:leo@custommachineknives.com'],   // protocol, untouched
   ['#anchor',           '#anchor'],          // anchor only, untouched
   ['/',                 '/'],                // root, already single slash
 ];

@@ -87,7 +87,7 @@ The savings are real but not dramatic because the line was already operating wit
 
 If your non-woven line is wearing D2 knives faster than 10 days, the answer is usually a coating, not a harder steel.
 
-For a written field audit on a non-woven slitter, send the substrate (gsm, polymer, filler content), line speed, current blade spec and current service life to [[email protected]](mailto:[email protected]) or use the [request-a-quote form](/contact). ROI is typically inside 12 months on lines with > EUR 30k/year knife spend.
+For a written field audit on a non-woven slitter, send the substrate (gsm, polymer, filler content), line speed, current blade spec and current service life to [info@custommachineknives.com](mailto:info@custommachineknives.com) or use the [request-a-quote form](/contact). ROI is typically inside 12 months on lines with > EUR 30k/year knife spend.
 
 **About the author**
 

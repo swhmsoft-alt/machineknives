@@ -107,7 +107,7 @@ If none is true, do not re-grind. Wait for the next weekly check.
 
 For the broader re-grind framework, see [Maintenance: how to extend slitter life](/maintenance-slitting-blade-life/) and [Preventive maintenance schedule](/maintenance-preventive-schedule/).
 
-For a written re-grind frequency study for your line, send the line layout, current re-grind interval, current scrap rate and current re-grind cost to [[email protected]](mailto:[email protected]) or use the [request-a-quote form](/contact). Frequency study, decision rules, and tracking sheet within one business day.
+For a written re-grind frequency study for your line, send the line layout, current re-grind interval, current scrap rate and current re-grind cost to [info@custommachineknives.com](mailto:info@custommachineknives.com) or use the [request-a-quote form](/contact). Frequency study, decision rules, and tracking sheet within one business day.
 
 **About the author**
 

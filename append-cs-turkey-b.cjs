@@ -65,7 +65,7 @@ If your line is chipping shear blades on stainless plate, the chamfer is almost 
 
 ## Want us to audit your line?
 
-For a written field audit on a plate shear line, send the substrate, the plate thickness, the current knife spec and the current service life to [[email protected]](mailto:[email protected]) or use the [request-a-quote form](/contact). A typical audit takes 1 day on site, returns a written diagnosis and a trial protocol, and ships the trial knives within 3 weeks. ROI is typically inside 6 months on lines with > USD 30k/year knife spend.
+For a written field audit on a plate shear line, send the substrate, the plate thickness, the current knife spec and the current service life to [info@custommachineknives.com](mailto:info@custommachineknives.com) or use the [request-a-quote form](/contact). A typical audit takes 1 day on site, returns a written diagnosis and a trial protocol, and ships the trial knives within 3 weeks. ROI is typically inside 6 months on lines with > USD 30k/year knife spend.
 
 **About the author**
 

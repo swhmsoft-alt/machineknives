@@ -144,7 +144,7 @@ export interface HomeProduction {
   /** Typical process stages. */
   stages: ReadonlyArray<string>;
   /** Image slot for the production line. */
-  imageAlt: string;
+  image: HomeImage;
 }
 
 /**
@@ -173,7 +173,7 @@ export interface HomeCase {
   /** The measured outcome on this duty. */
   outcome: string;
   /** Image resource for the case card. */
-  image: { src: string; alt: string };
+  image: HomeImage;
   /** CTA into the matching application page. */
   cta: HomeCta;
 }
@@ -198,8 +198,24 @@ export interface HomeInspection {
   intro: string;
   /** Inspection records shipped with every batch. */
   items: ReadonlyArray<{ title: string; description: string }>;
+  /** Image slot for the inspection section. */
+  image: HomeImage;
   /** CTA linking to the quality process page. */
   cta: HomeCta;
+}
+
+/** An image slot: source path, alt text and intrinsic dimensions. */
+export interface HomeImage {
+  /** Public resource path. */
+  src: string;
+  /** Alt text describing what the picture actually shows. */
+  alt: string;
+  /** Intrinsic width in pixels. */
+  width?: number;
+  /** Intrinsic height in pixels. */
+  height?: number;
+  /** Optional class list applied to the rendered image element. */
+  class?: string;
 }
 
 /** Delivery and repeat orders (M11). */
@@ -215,7 +231,7 @@ export interface HomeDelivery {
   /** What physically travels with the shipment. */
   documents: string;
   /** Image slot for the delivery section. */
-  image: { src: string; alt: string };
+  image: HomeImage;
   /** CTA on record archiving and retrieval. */
   cta: HomeCta;
 }
@@ -270,6 +286,8 @@ export interface HomeEvidence {
   intro: string;
   /** The evidence entries. */
   items: ReadonlyArray<{ title: string; description: string }>;
+  /** Image slot for the evidence section. */
+  image: HomeImage;
   /** CTA into the quality page. */
   cta: HomeCta;
 }
@@ -504,7 +522,12 @@ export const HOME_PRODUCTION: HomeProduction = {
   intro:
     'Typical process stages. The route actually followed is the one your approved definition requires — material, thickness, hardness and geometry decide the sequence.',
   stages: ['Sawing', 'Rough grinding', 'Heat treatment', 'Finish grinding', 'Inspection', 'Edge finishing'],
-  imageAlt: 'Blade production line: sawing, grinding, heat treatment and inspection stages',
+  image: {
+    src: '/images/services/manufacturing-service-operations.webp',
+    alt: 'Production operator in a blue uniform with a clipboard recording inspection data between storage racks and industrial machines',
+    width: 1920,
+    height: 1080,
+  },
 };
 
 /**
@@ -533,7 +556,9 @@ export const HOME_CASES: HomeCases = {
       outcome: 'Run-out held at ≤ 0.01 mm and no ink lifting at the cut edge across a sustained production run.',
       image: {
         src: '/homepage/case01_bopp-film-circular-slitter-blade.webp',
-        alt: 'Circular slitter knife ground for BOPP film, showing the honed cut edge and the bore',
+        alt: 'Circular slitter knife blank clamped in a rotating chuck while a light film web is fed past the cutting edge',
+        width: 1920,
+        height: 1440,
       },
       cta: {
         label: 'See the printing and packaging duty',
@@ -553,7 +578,9 @@ export const HOME_CASES: HomeCases = {
         'Rotor-to-bed clearance held at 0.2 mm on a matched set, and the edge stayed intact through glass-fibre feedstock.',
       image: {
         src: '/homepage/case02_plastic-granulator-rotor-knife.webp',
-        alt: 'Granulator rotor knife with a reversible bevel, shown next to its matching bed knife',
+        alt: 'Rotor knife blank turned on a lathe, with iridescent coated carbide inserts cutting the steel and chips falling below',
+        width: 1920,
+        height: 1440,
       },
       cta: {
         label: 'See the plastics granulating duty',
@@ -572,7 +599,9 @@ export const HOME_CASES: HomeCases = {
       outcome: 'Flatness held within ±0.01 mm so the score line stayed consistent across the flute spacing.',
       image: {
         src: '/homepage/case03_corrugated-slitter-scorer-blade.webp',
-        alt: 'Circular slitter and scoring rule pair for corrugated board, showing the scoring edge',
+        alt: 'Corrugated board sheet running through the steel rollers of a scoring and slitting station',
+        width: 1920,
+        height: 1440,
       },
       cta: {
         label: 'See the paper and tissue duty',
@@ -592,7 +621,9 @@ export const HOME_CASES: HomeCases = {
         'Blade pair assembled to a matched clearance angle, cutting stainless plate up to 6 mm without edge fracture.',
       image: {
         src: '/homepage/case04_stainless-steel-plate-shear-blade.webp',
-        alt: 'Swing-beam shear blade with a ground bevel, shown beside its matched lower blade',
+        alt: 'Rectangular stainless steel plate clamped on a milling machine table while a cut line is machined across it',
+        width: 1920,
+        height: 1440,
       },
       cta: {
         label: 'See the metalworking duty',
@@ -640,9 +671,14 @@ export const HOME_INSPECTION: HomeInspection = {
         'Where the part is a set — a rotor knife with its bed knife, a shear blade pair, a bush and spacer kit — the matching and dynamic balance records are issued with the shipment.',
     },
   ],
+  image: {
+    src: '/images/quality/cmm-inspection-lab.webp',
+    alt: 'Coordinate measuring machine with a red probe measuring a metal gear on a granite table beside the inspection workstation',
+    width: 1920,
+    height: 1080,
+  },
   cta: { label: 'Read the quality process', href: '/quality/' },
 };
-
 /** Delivery and repeat orders (M11). */
 export const HOME_DELIVERY: HomeDelivery = {
   title: 'Delivery and repeat orders',
@@ -655,8 +691,10 @@ export const HOME_DELIVERY: HomeDelivery = {
   documents:
     'The box travels with the CMM report, the hardness map, the EN 10204 3.1 certificate and the packing list, so the evidence arrives with the part rather than in a separate email.',
   image: {
-    src: '/images/quality/cmm-inspection-lab.webp',
-    alt: 'Coordinate measuring machine in the inspection room, with a blade positioned on the measuring table',
+    src: '/images/about/manufacturing-facility-overview.webp',
+    alt: 'CNC machine shop aisle with machining centres on both sides and two workers in blue uniforms at a machine control panel',
+    width: 1920,
+    height: 1080,
   },
   cta: { label: 'Ask how part records are archived and retrieved', href: '/contact/' },
 };
@@ -906,5 +944,12 @@ export const HOME_EVIDENCE: HomeEvidence = {
         'Rotors and matched knife sets are dynamically balanced before dispatch — an out-of-balance assembly is a bearing problem and a safety event, not a sorting job.',
     },
   ],
+  image: {
+    src: '/images/quality/standards-display.webp',
+    alt: 'Three certification badges (ISO 9001, EN 10204 3.1 and ASTM A681) displayed together on a dark surface',
+    width: 640,
+    height: 640,
+    class: 'mx-auto w-full max-w-md! rounded-lg shadow-lg',
+  },
   cta: { label: 'Read the quality process', href: '/quality/' },
 };

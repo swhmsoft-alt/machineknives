@@ -126,7 +126,7 @@
 
 ## How to get a firm quote
 
-1. Send a drawing or worn blade via `/contact/` or `[email protected]`.
+1. Send a drawing or worn blade via `/contact/` or `leo@custommachineknives.com`.
 2. Engineering responds within one business day with material recommendation,
    lead time, and firm price.
 3. Standard PPAP / ISIR documentation available on request.

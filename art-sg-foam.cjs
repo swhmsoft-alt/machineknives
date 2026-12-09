@@ -85,7 +85,7 @@ The wrong lubricant can swell or degrade the substrate.
 
 For broader selection guidance, see [How to choose a slitter blade for paper converting](/selection-guide-paper-converting/) and [The Custom Machine Knives 5-Factor Blade Selection Framework](/5-factor-blade-selection-framework/).
 
-For a written foam or rubber cutting specification, send the substrate family, density, line speed, current blade spec and current service life to [[email protected]](mailto:[email protected]) or use the [request-a-quote form](/contact). Specification, FOB quote and lead time within one business day.
+For a written foam or rubber cutting specification, send the substrate family, density, line speed, current blade spec and current service life to [info@custommachineknives.com](mailto:info@custommachineknives.com) or use the [request-a-quote form](/contact). Specification, FOB quote and lead time within one business day.
 
 **About the author**
 

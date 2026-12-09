@@ -59,7 +59,7 @@ sources:
   - id: cmk-rfq
     type: rfq
     label: 'Custom Machine Knives RFQ / Sales Inquiries'
-    intake_email: '[email protected]'
+    intake_email: 'leo@custommachineknives.com'
     status: 'available'
     capture_method: 'sales_archive_anonymized'
     cadence: 'weekly'

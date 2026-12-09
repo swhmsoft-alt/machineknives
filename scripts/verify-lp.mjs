@@ -67,7 +67,7 @@ const checks = {
   // ── Cross-cutting trust ──────────────────────────────────────
   headerPhone: html.includes('lp-header-phone'),
   footerContact: html.includes('lp-footer-contact'),
-  footerEmail: html.includes('[email protected]'),
+  footerEmail: html.includes('leo@custommachineknives.com'),
 
   // ── Single CTA + nav isolation ────────────────────────────────
   rfqAnchors: (html.match(/href="#rfq"/g) || []).length >= 3,

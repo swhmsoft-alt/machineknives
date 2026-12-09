@@ -155,7 +155,7 @@ The framework assumes a defined production line with measurable parameters. Ther
 
 ## Want Custom Machine Knives to run this for you?
 
-If you have a drawing, a worn blade, or a competitor's part number, send it to [engineering](mailto:[email protected]) or use the [request-a-quote form](/contact). We will run the framework, return a specification within one business day, and ship against a written tolerance guarantee.
+If you have a drawing, a worn blade, or a competitor's part number, send it to [engineering](mailto:info@custommachineknives.com) or use the [request-a-quote form](/contact). We will run the framework, return a specification within one business day, and ship against a written tolerance guarantee.
 
 For the broader material selection guide, see our industry solutions overview. For a step-by-step walkthrough of how a drawing becomes a finished blade, see our engagement process.
 

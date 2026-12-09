@@ -30,7 +30,7 @@ For a re-sharpening service:
 
 For the broader maintenance framework, see [Maintenance: how to extend slitter life](/maintenance-slitting-blade-life/). For a runnable coating comparison, see [Coating Comparison Table](/coatings-comparison/).
 
-For a written re-sharpening specification for your line, send the knife drawing, the current service life, the current re-grind cost and the current reject rate to [[email protected]](mailto:[email protected]) or use the [request-a-quote form](/contact). Specification, partner-shop recommendation and indicative cost within one business day.
+For a written re-sharpening specification for your line, send the knife drawing, the current service life, the current re-grind cost and the current reject rate to [info@custommachineknives.com](mailto:info@custommachineknives.com) or use the [request-a-quote form](/contact). Specification, partner-shop recommendation and indicative cost within one business day.
 
 **About the author**
 
