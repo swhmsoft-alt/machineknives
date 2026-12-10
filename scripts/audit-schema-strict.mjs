@@ -9,7 +9,7 @@ import { glob } from 'glob';
 
 // ─── 路由白名单（基于 src/pages 实际目录）─────────────────────────────────
 const SCHEMA_PERMISSIONS = {
-  '/products/': ['Product', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
+  '/products/': ['Product', 'Service', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
   '/services/': ['Service', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
   '/industries/': ['Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'WebPage', 'ItemList'],
   // /custom/ — the custom blade engineering silo. Content-only: no Product /
@@ -50,6 +50,9 @@ const GLOBAL_TYPES = [
   'OpeningHoursSpecification',
   'PriceSpecification',
   'MonetaryAmount',
+  // PropertyValue — nested spec property (geometry, grade, tolerance) inside
+  // a Service / Product entity. Nested only, never a top-level entity.
+  'PropertyValue',
 ];
 
 // 阈值（基线后调整）

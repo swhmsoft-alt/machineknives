@@ -101,6 +101,15 @@ import {
 import { getProductFaqs } from '~/data/_product-faqs';
 import { AXIS_CATALOG, AXIS_MATERIALS, AXIS_SPEC_POLICY, type AxisEntry } from '~/data/_axis-catalog';
 import { getAxisSupplyNote } from '~/data/_axis-supply-notes';
+import { getSupplierCatalogue } from '~/data/_supplier-catalogue';
+import {
+  SUPPLIER_PRODUCTS,
+  GEOMETRY_NAME,
+  getSupplierProductFaqs,
+  type SupplierProduct,
+} from '~/data/_supplier-products';
+import SupplierBlueprint from '~/components/ui/SupplierBlueprint.astro';
+import { buildAxisTypeList, buildAxisTypeListSummary } from '~/data/_axis-type-list';
 import { statSync } from 'node:fs';
 import { appendCtaIfMissing } from '~/utils/seo-cta.mjs';
 
@@ -123,7 +132,19 @@ interface AxisPathProps {
   axis: AxisEntry;
 }
 
-type PathProps = CategoryPathProps | ProductPathProps | AxisPathProps;
+/**
+ * A supplier-backed blade type published as its own product page.
+ *
+ * The URL is /products/<industry>/<type-slug>/ — the industry comes first so
+ * every product page sits under its industry hub and the hub -> product ->
+ * sibling-product link chain stays unbroken.
+ */
+interface SupplierProductPathProps {
+  kind: 'supplier-product';
+  product: SupplierProduct;
+}
+
+type PathProps = CategoryPathProps | ProductPathProps | AxisPathProps | SupplierProductPathProps;
 
 export async function getStaticPaths() {
   const products = await getCollection('product');
@@ -196,6 +217,22 @@ export async function getStaticPaths() {
     paths.push({ params: { slug: axis.slug }, props: { kind: 'axis', axis } });
   }
 
+  // 4. Supplier-backed product pages — /products/<industry>/<type-slug>/.
+  //
+  //    Each blade type we hold production records for gets its own page.
+  //    The slug is derived from the type label by the generator, so the URL
+  //    and the page title can never drift apart. The industry segment puts
+  //    the page under its industry hub.
+  for (const product of SUPPLIER_PRODUCTS) {
+    const slug = `${product.industry}/${product.slug}`;
+    if (seenCategoryPaths.has(slug)) continue;
+    seenCategoryPaths.add(slug);
+    paths.push({
+      params: { slug },
+      props: { kind: 'supplier-product', product },
+    });
+  }
+
   return paths;
 }
 
@@ -207,6 +244,47 @@ const props = Astro.props as PathProps;
 const axisEntry = props.kind === 'axis' ? props.axis : null;
 /** Supply notes derived from the scraped source records for this axis. */
 const supplyNote = axisEntry ? getAxisSupplyNote(axisEntry.slug) : undefined;
+/** Production catalogue (blade types on record) for this axis. */
+const supplierCatalogue = axisEntry ? getSupplierCatalogue(axisEntry.slug) : undefined;
+
+/**
+ * Supplier-backed product page state — null on every other kind of path.
+ */
+const supplierProduct = props.kind === 'supplier-product' ? props.product : null;
+/** The industry hub this product page sits under. */
+const supplierIndustryHub = supplierProduct ? `/products/${supplierProduct.industry}/` : '';
+/** Sibling product pages in the same industry — the internal-link cluster. */
+const supplierSiblings = supplierProduct
+  ? SUPPLIER_PRODUCTS.filter((p) => p.industry === supplierProduct.industry && p.slug !== supplierProduct.slug)
+  : [];
+/** Visible FAQ for the product page; also the only source of the FAQPage schema. */
+const supplierFaqs = supplierProduct ? getSupplierProductFaqs(supplierProduct) : [];
+/** Human-readable name of the observed geometry class. */
+const supplierGeometryName = supplierProduct ? GEOMETRY_NAME[supplierProduct.geometry] : '';
+
+/**
+ * The single merged blade-type list for an axis page.
+ *
+ * The page used to render three parallel type lists (curated items,
+ * production-record types, raw record terms), which repeated the same blade
+ * two or three times and offered nothing to click. They are now one list:
+ * production-record types first — clickable whenever a production page for
+ * that type exists — followed by the curated types that the records do not
+ * already cover.
+ */
+const axisTypeList = axisEntry
+  ? buildAxisTypeList({
+      axisSlug: axisEntry.slug,
+      axis: axisEntry,
+      catalogue: supplierCatalogue,
+      supplyNote,
+      supplierProducts: SUPPLIER_PRODUCTS,
+    })
+  : [];
+const axisTypeListSummary = buildAxisTypeListSummary({
+  list: axisTypeList,
+  catalogue: supplierCatalogue,
+});
 
 // Aggregated state for either view. Declared up-front so the template can
 // reference them without `var` hoisting tricks.
@@ -382,9 +460,258 @@ if (productEntry) {
     productSchemaJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
   }
 }
+
+// ─── Schema.org JSON-LD for the supplier-backed product pages ──────────────
+//
+// These pages carry no catalogue specification and no price, so the entity is
+// a Service (manufacture of the named geometry), not a Product with an
+// offers block. The geometry is published as an additionalProperty so an AI
+// engine can extract the form of the blade.
+let supplierSchemaJson = '';
+
+if (supplierProduct) {
+  const product = supplierProduct;
+  const productUrl = `${SITE_URL}${product.href}`;
+
+  const graph = generatePageSchema('product-detail', product.href, () => {
+    const entities = [
+      {
+        '@type': 'Service',
+        name: `${product.title} — Custom Machine Knives`,
+        description: `${product.title} manufactured to drawing: ${product.geometryObserved} Geometry, material grade, hardness and tolerance are confirmed from the buyer's drawing or sample before production.`,
+        url: productUrl,
+        provider: { '@id': `${SITE_URL}/#organization` },
+        areaServed: 'Worldwide',
+        serviceType: 'Custom industrial blade manufacturing',
+        additionalProperty: [
+          {
+            '@type': 'PropertyValue',
+            name: 'Geometry',
+            value: supplierGeometryName,
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Blade form',
+            value: product.geometryObserved,
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Industry',
+            value: product.industryLabel,
+          },
+        ],
+      },
+      buildArticle({
+        headline: product.title,
+        description: `${product.title} — ${supplierGeometryName} manufactured to drawing for ${product.industryLabel.toLowerCase()} applications.`,
+        dateModified: new Date().toISOString(),
+        author: { name: 'Custom Machine Knives Engineering', url: `${SITE_URL}/about/` },
+        publisher: { name: 'Custom Machine Knives' },
+        url: productUrl,
+        about: { '@type': 'Service', name: product.title },
+      }),
+      buildBreadcrumb([
+        { name: 'Home', url: `${SITE_URL}/` },
+        { name: 'Products', url: `${SITE_URL}/products/` },
+        { name: product.industryLabel, url: `${SITE_URL}${supplierIndustryHub}` },
+        { name: product.title, url: productUrl },
+      ]),
+    ];
+    if (supplierFaqs.length > 0) {
+      entities.push(buildFaqPage(supplierFaqs.map((f) => ({ q: f.q, a: f.a }))));
+    }
+    return entities;
+  });
+
+  if (graph.length > 0) {
+    supplierSchemaJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  }
+}
 ---
 
-{axisEntry ? (
+{supplierProduct ? (
+  <Layout
+    metadata={{
+      title: `${supplierProduct.title} — Custom ${supplierProduct.industryLabel} Blades`,
+      description: `Custom ${supplierProduct.title.toLowerCase()} for ${supplierProduct.industryLabel.toLowerCase()}. ${supplierGeometryName} manufactured to your drawing — geometry, grade, hardness and tolerance confirmed before production.`,
+    }}
+    breadcrumb={[
+      { text: 'Home', href: '/' },
+      { text: 'Products', href: '/products/' },
+      { text: supplierProduct.industryLabel, href: supplierIndustryHub },
+      { text: supplierProduct.title },
+    ]}
+  >
+    <script type="application/ld+json" set:html={supplierSchemaJson} />
+
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 py-10 md:py-14">
+      <nav aria-label="Breadcrumb" class="mb-6 text-xs text-muted dark:text-slate-400">
+        <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <li><a href="/" class="hover:text-primary">Home</a></li>
+          <li aria-hidden="true">›</li>
+          <li><a href="/products/" class="hover:text-primary">Products</a></li>
+          <li aria-hidden="true">›</li>
+          <li><a href={supplierIndustryHub} class="hover:text-primary">{supplierProduct.industryLabel}</a></li>
+          <li aria-hidden="true">›</li>
+          <li aria-current="page" class="text-slate-500 dark:text-slate-300">{supplierProduct.title}</li>
+        </ol>
+      </nav>
+
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+        {/* ── LEFT: the CAD blueprint of the observed geometry ── */}
+        <div>
+          <div class="rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+            <SupplierBlueprint
+              geometry={supplierProduct.geometry}
+              uid={`bp-${supplierProduct.industry}-${supplierProduct.slug}`}
+              label={`Technical CAD blueprint of the ${supplierGeometryName.toLowerCase()} form used for ${supplierProduct.title}`}
+              class="w-full h-auto"
+            />
+          </div>
+          <p class="mt-3 text-xs text-muted dark:text-slate-400">
+            Technical blueprint of the blade form, drawn from the original production geometry. Dimensions are set
+            from your drawing — this sheet shows the form, not a stock size.
+          </p>
+        </div>
+
+        {/* ── RIGHT: the specification-of-record ── */}
+        <div>
+          <p class="text-secondary dark:text-blue-200 font-bold uppercase tracking-wide text-sm">{supplierProduct.industryLabel}</p>
+          <h1 class="mt-2 text-3xl md:text-4xl font-bold font-heading dark:text-white">{supplierProduct.title}</h1>
+          <p class="mt-4 text-muted dark:text-slate-300">
+            {supplierProduct.title} are manufactured to your drawing, CAD file or a worn sample. The form shown
+            above is the geometry in production for this type — {supplierProduct.geometryObserved.charAt(0).toLowerCase()}{supplierProduct.geometryObserved.slice(1)}
+          </p>
+
+          <div class="mt-6 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
+            <dl class="divide-y divide-slate-200 dark:divide-slate-700">
+              <div class="flex justify-between gap-4 px-5 py-3">
+                <dt class="text-sm text-muted dark:text-slate-400">Geometry</dt>
+                <dd class="text-sm font-medium text-right dark:text-slate-200">{supplierGeometryName}</dd>
+              </div>
+              <div class="flex justify-between gap-4 px-5 py-3">
+                <dt class="text-sm text-muted dark:text-slate-400">Production records on file</dt>
+                <dd class="text-sm font-medium text-right dark:text-slate-200">{supplierProduct.recordCount}</dd>
+              </div>
+              <div class="flex justify-between gap-4 px-5 py-3">
+                <dt class="text-sm text-muted dark:text-slate-400">Material grade</dt>
+                <dd class="text-sm font-medium text-right dark:text-slate-200">To your specification</dd>
+              </div>
+              <div class="flex justify-between gap-4 px-5 py-3">
+                <dt class="text-sm text-muted dark:text-slate-400">Hardness &amp; tolerance</dt>
+                <dd class="text-sm font-medium text-right dark:text-slate-200">Confirmed before production</dd>
+              </div>
+              <div class="flex justify-between gap-4 px-5 py-3">
+                <dt class="text-sm text-muted dark:text-slate-400">Lead time</dt>
+                <dd class="text-sm font-medium text-right dark:text-slate-200">Quoted with the specification</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href={`/contact/?product=${encodeURIComponent(supplierProduct.title)}`}
+              class="inline-flex items-center rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+            >
+              <Icon name="tabler:clipboard-text" class="w-5 h-5 mr-2" />
+              Request a Quote
+            </a>
+            <a
+              href={supplierIndustryHub}
+              class="inline-flex items-center rounded-md border border-slate-300 dark:border-slate-700 px-5 py-3 text-sm font-semibold dark:text-slate-200 transition hover:border-primary"
+            >
+              All {supplierProduct.industryLabel} Blades
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* ── How it is made ─────────────────────────────────────────────── */}
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 pb-10 md:pb-14">
+      <h2 class="text-2xl md:text-3xl font-bold font-heading dark:text-white mb-4">How these are made</h2>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          {
+            step: '01',
+            title: 'Drawing or sample',
+            text: 'Send a 2D drawing, a STEP file or the worn blade you want replaced. A photograph with a scale reference is enough to start.',
+          },
+          {
+            step: '02',
+            title: 'Geometry confirmed',
+            text: 'Engineering reads the form, the mount and the edge preparation, and flags anything that would not survive your application.',
+          },
+          {
+            step: '03',
+            title: 'Grade and treatment',
+            text: 'Material grade and hardness are chosen against the material being cut, the web speed and the duty cycle — then quoted.',
+          },
+          {
+            step: '04',
+            title: 'Manufactured and inspected',
+            text: 'Profile cut, heat treated, ground to your edge prep and finished to your tolerance, with the inspection record linked to the heat number.',
+          },
+        ].map((item) => (
+          <div class="rounded-lg border border-slate-200 dark:border-slate-700 p-5 shadow-sm">
+            <span class="font-mono text-xs text-secondary dark:text-blue-200">{item.step}</span>
+            <h3 class="mt-2 text-base font-bold dark:text-white">{item.title}</h3>
+            <p class="mt-2 text-sm text-muted dark:text-slate-400">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {/* ── Visible FAQ (the only source of the FAQPage schema) ───────── */}
+    {supplierFaqs.length > 0 && (
+      <section class="mx-auto max-w-7xl px-4 sm:px-6 pb-10 md:pb-14">
+        <h2 class="text-2xl md:text-3xl font-bold font-heading dark:text-white mb-6">Frequently asked questions</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          {supplierFaqs.map((faq) => (
+            <div class="rounded-lg border border-slate-200 dark:border-slate-700 p-5 shadow-sm">
+              <h3 class="text-base font-bold dark:text-white">{faq.q}</h3>
+              <p class="mt-2 text-sm text-muted dark:text-slate-400">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {/* ── Sibling product pages — the internal-link cluster ─────────── */}
+    {supplierSiblings.length > 0 && (
+      <section class="mx-auto max-w-7xl px-4 sm:px-6 pb-10 md:pb-14">
+        <h2 class="text-2xl md:text-3xl font-bold font-heading dark:text-white mb-2">
+          More {supplierProduct.industryLabel} blades
+        </h2>
+        <p class="mb-6 text-sm text-muted dark:text-slate-400">
+          Other blade types we hold production records for in {supplierProduct.industryLabel.toLowerCase()}.
+        </p>
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {supplierSiblings.map((sibling) => (
+            <li>
+              <a
+                href={sibling.href}
+                class="group flex items-center justify-between gap-3 rounded-lg border border-slate-200 dark:border-slate-700 p-5 shadow-sm transition hover:border-primary"
+              >
+                <span class="text-base font-medium dark:text-slate-200 group-hover:text-primary transition-colors">
+                  {sibling.title}
+                </span>
+                <Icon name="tabler:arrow-right" class="w-5 h-5 text-primary" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <CustomRfqWorkbench
+      id="supplier-product-rfq"
+      title={`Request a Quote — ${supplierProduct.title}`}
+      subtitle={`Send the drawing, the CAD file or a worn sample for your ${supplierProduct.title.toLowerCase()}. An engineer replies within one business day with material grade, hardness, tolerance and lead time. Attachments go straight to leo@custommachineknives.com.`}
+      tagline="Request for quotation"
+    />
+  </Layout>
+) : axisEntry ? (
   <Layout metadata={{ title: axisEntry.seoTitle, description: axisEntry.seoDescription }}>
     <Hero
       tagline={axisEntry.axis === 'shape' ? 'Blades By Shape' : 'Blades By Industry'}
@@ -398,11 +725,37 @@ if (productEntry) {
     />
 
     <section class="mx-auto max-w-7xl px-4 sm:px-6 py-12 md:py-16">
-      <h2 class="text-2xl md:text-3xl font-bold font-heading dark:text-white mb-6">Blade types in this category</h2>
+      <h2 class="text-2xl md:text-3xl font-bold font-heading dark:text-white mb-4">Blade types in this category</h2>
+      <p class="mb-6 max-w-3xl text-sm text-muted dark:text-slate-400">{axisTypeListSummary}</p>
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {axisEntry.items.map((item) => (
+        {axisTypeList.map((type) => (
           <li class="rounded-lg border border-slate-200 dark:border-slate-700 p-5 shadow-sm">
-            <span class="text-base font-medium dark:text-slate-200">{item}</span>
+            {type.href ? (
+              <a
+                href={type.href}
+                class="group flex items-start justify-between gap-3 text-base font-medium dark:text-slate-200 transition-colors hover:text-primary"
+              >
+                <span>{type.label}</span>
+                <Icon name="tabler:arrow-right" class="w-5 h-5 shrink-0 text-primary" />
+              </a>
+            ) : (
+              <span class="text-base font-medium dark:text-slate-200">{type.label}</span>
+            )}
+            {type.geometryName && (
+              <p class="mt-1 text-xs text-muted dark:text-slate-400">{type.geometryName}</p>
+            )}
+            {(type.recordCount !== null || type.ownerIndustryLabel) && (
+              <p class="mt-1 text-xs text-muted dark:text-slate-400">
+                {type.recordCount !== null && (
+                  <span>
+                    {type.recordCount} production record{type.recordCount === 1 ? '' : 's'}
+                  </span>
+                )}
+                {type.ownerIndustryLabel && (
+                  <span> — page published under {type.ownerIndustryLabel}</span>
+                )}
+              </p>
+            )}
           </li>
         ))}
       </ul>
@@ -414,21 +767,6 @@ if (productEntry) {
             {supplyNote.operations.map((operation) => (
               <li class="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full border border-slate-200 dark:border-slate-700">
                 {operation}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {supplyNote && supplyNote.typesOnRecord.length > 0 && (
-        <div class="mt-12">
-          <h2 class="text-2xl md:text-3xl font-bold font-heading dark:text-white mb-4">
-            Blade types and shapes produced for this category
-          </h2>
-          <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {supplyNote.typesOnRecord.map((type) => (
-              <li class="rounded-lg border border-slate-200 dark:border-slate-700 p-5 shadow-sm">
-                <span class="text-base font-medium dark:text-slate-200">{type}</span>
               </li>
             ))}
           </ul>

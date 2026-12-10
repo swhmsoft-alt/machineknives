@@ -1,0 +1,465 @@
+---
+/**
+ * SupplierBlueprint — technical CAD blueprint of one observed blade geometry.
+ *
+ * Companion to BladeBlueprint.astro, but driven by the geometry classes that
+ * were read off the original product photographs for the supplier-backed
+ * product pages (disc, annular, segmented, toothed disc, straight, serrated
+ * strip, hooked comb, coiled band, rotor, helical, plate, perforated).
+ *
+ * Every drawing shows the FORM of the blade only. No dimension is printed
+ * unless it belongs to the record, so the sheet carries form annotations
+ * ("BOLT CIRCLE", "HUB", "FLUTE") rather than measurements. A buyer cannot
+ * read a size off this drawing and be misled — the size comes from the
+ * drawing they send.
+ *
+ * Pure vector: no raster asset, no client-side JavaScript, no custom CSS
+ * background outside the <svg> itself.
+ */
+import type { SupplierGeometry } from '~/data/_supplier-products';
+
+export interface Props {
+  /** Which observed geometry to draw. */
+  geometry: SupplierGeometry;
+  /** Extra classes on the <svg> element. */
+  class?: string;
+  /** Accessible label of the drawing. */
+  label: string;
+  /** Unique prefix for the <defs> ids — required when several drawings share a page. */
+  uid: string;
+}
+
+const { geometry, class: className, label, uid } = Astro.props;
+
+/* ── geometry helpers (build-time, static output) ───────────────────────── */
+
+const toRad = (deg: number) => (deg * Math.PI) / 180;
+
+function onCircle(cx: number, cy: number, r: number, deg: number): [number, number] {
+  return [cx + r * Math.cos(toRad(deg)), cy - r * Math.sin(toRad(deg))];
+}
+
+const fmt = (n: number) => n.toFixed(1);
+
+/** Closed outline of a toothed rim: teeth between rTip and rRoot over a span. */
+function toothedRim(cx: number, cy: number, rTip: number, rRoot: number, teeth: number): string {
+  const step = 360 / teeth;
+  let d = '';
+  for (let i = 0; i < teeth; i++) {
+    const aA = i * step;
+    const aM = aA + step / 2;
+    const aB = aA + step;
+    const [rx, ry] = onCircle(cx, cy, rRoot, aA);
+    const [tx, ty] = onCircle(cx, cy, rTip, aM);
+    const [nx, ny] = onCircle(cx, cy, rRoot, aB);
+    d += `${i === 0 ? 'M' : 'L'}${fmt(rx)} ${fmt(ry)}L${fmt(tx)} ${fmt(ty)}L${fmt(nx)} ${fmt(ny)}`;
+  }
+  return `${d}Z`;
+}
+
+/** Closed outline of a strip whose lower edge carries a hook / comb pattern. */
+function hookBar(x0: number, x1: number, yTop: number, yBase: number, hooks: number): string {
+  const step = (x1 - x0) / hooks;
+  const h = 16;
+  let d = `M${fmt(x0)} ${fmt(yTop)}`;
+  for (let i = 0; i < hooks; i++) {
+    const a = x0 + step * i;
+    const b = a + step * 2;
+    const c = a + step * 3;
+    const x = Math.min(c, x1);
+    d += `L${fmt(b)} ${fmt(yTop + h)}L${fmt(x)} ${fmt(yTop)}`;
+  }
+  d += `L${fmt(x1)} ${fmt(yBase)}L${fmt(x0)} ${fmt(yBase)}Z`;
+  return d;
+}
+
+/** Closed outline of a straight strip whose top edge carries saw teeth. */
+function serratedBar(x0: number, x1: number, yTop: number, yBase: number, teeth: number): string {
+  const step = (x1 - x0) / teeth;
+  const h = 9;
+  let d = `M${fmt(x0)} ${fmt(yTop)}`;
+  for (let i = 0; i < teeth; i++) {
+    const a = x0 + step * i;
+    const b = a + step / 2;
+    const c = a + step;
+    d += `L${fmt(b)} ${fmt(yTop - h)}L${fmt(c)} ${fmt(yTop)}`;
+  }
+  d += `L${fmt(x1)} ${fmt(yBase)}L${fmt(x0)} ${fmt(yBase)}Z`;
+  return d;
+}
+
+const TOOTHED_RIM = toothedRim(160, 100, 68, 58, 32);
+const HOOK_BAR = hookBar(46, 274, 72, 128, 7);
+const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
+---
+
+<svg
+  viewBox="0 0 320 200"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label={label}
+  class={className}
+>
+  <defs>
+    <pattern id={`${uid}-grid`} width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" stroke="#0F4C81" stroke-opacity="0.07" stroke-width="1"></path>
+    </pattern>
+    <linearGradient id={`${uid}-steel`} x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#F1F5F9"></stop>
+      <stop offset="38%" stop-color="#D7DFE9"></stop>
+      <stop offset="62%" stop-color="#B7C3D1"></stop>
+      <stop offset="100%" stop-color="#8FA0B4"></stop>
+    </linearGradient>
+    <linearGradient id={`${uid}-edge`} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94A3B8"></stop>
+      <stop offset="45%" stop-color="#E2E8F0"></stop>
+      <stop offset="100%" stop-color="#64748B"></stop>
+    </linearGradient>
+    <linearGradient id={`${uid}-carbide`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475569"></stop>
+      <stop offset="50%" stop-color="#94A3B8"></stop>
+      <stop offset="100%" stop-color="#1E293B"></stop>
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="200" fill="#F8FAFC"></rect>
+  <rect width="320" height="200" fill={`url(#${uid}-grid)`}></rect>
+
+  <g stroke="#0F4C81" stroke-opacity="0.45" stroke-width="1">
+    <path d="M6 14h16M14 6v16"></path>
+    <path d="M298 14h16M306 6v16"></path>
+    <path d="M6 186h16M14 178v16"></path>
+    <path d="M298 186h16M306 178v16"></path>
+  </g>
+
+  {/* ── DISC ─────────────────────────────────────────────────────────── */}
+  {
+    geometry === 'disc' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M160 18V182" />
+          <path d="M52 100H268" />
+        </g>
+        <circle cx="160" cy="100" r="70" fill="#E7ECF3" stroke="#0F4C81" stroke-opacity="0.35" stroke-width="0.8" />
+        <circle cx="160" cy="100" r="64" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1.1" />
+        <circle cx="160" cy="100" r="57" fill="none" stroke="#0F4C81" stroke-opacity="0.4" stroke-width="0.8" stroke-dasharray="4 3" />
+        <circle cx="160" cy="100" r="53" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.4" />
+        <g fill="#F1F5F9" stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.9">
+          <circle cx="160" cy="72" r="6" />
+          <circle cx="188" cy="128" r="6" />
+          <circle cx="132" cy="128" r="6" />
+        </g>
+        <circle cx="160" cy="100" r="22" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.6" stroke-width="1.1" />
+        <circle cx="160" cy="100" r="15" fill="none" stroke="#0F4C81" stroke-opacity="0.3" stroke-width="0.7" />
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M100 176H220" />
+          <path d="M100 172v8M220 172v8" />
+        </g>
+        <text x="160" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">DISC KNIFE · BOLT CIRCLE</text>
+        <text x="160" y="26" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.7" letter-spacing="0.6">CENTRE BORE · TO DRAWING</text>
+      </g>
+    )
+  }
+
+  {/* ── ANNULAR ─────────────────────────────────────────────────────── */}
+  {
+    geometry === 'annular' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M160 18V182" />
+          <path d="M52 100H268" />
+        </g>
+        <circle cx="160" cy="100" r="72" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1.1" />
+        <circle cx="160" cy="100" r="44" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.6" stroke-width="1.1" />
+        <circle cx="160" cy="100" r="56" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.3" />
+        <circle cx="160" cy="100" r="38" fill="none" stroke="#0F4C81" stroke-opacity="0.3" stroke-width="0.7" stroke-dasharray="3 3" />
+        <g fill="#F1F5F9" stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.9">
+          <circle cx="160" cy="42" r="6" />
+          <circle cx="218" cy="100" r="6" />
+          <circle cx="160" cy="158" r="6" />
+          <circle cx="102" cy="100" r="6" />
+        </g>
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M160 28V14" />
+          <path d="M156 14h8" />
+          <path d="M160 186V172" />
+          <path d="M156 172h8" />
+        </g>
+        <text x="172" y="22" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">OUTER Ø</text>
+        <text x="172" y="180" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">BORE Ø</text>
+        <text x="160" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">RING KNIFE · OPEN CENTRE</text>
+      </g>
+    )
+  }
+
+  {/* ── SEGMENTED ───────────────────────────────────────────────────── */}
+  {
+    geometry === 'segmented' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M160 14V186" />
+          <path d="M46 100H274" />
+        </g>
+        <circle cx="160" cy="100" r="74" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1.1" />
+        <g stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9">
+          {Array.from({ length: 24 }, (_, i) => {
+            const a = i * 15;
+            const [x1, y1] = onCircle(160, 100, 44, a);
+            const [x2, y2] = onCircle(160, 100, 70, a);
+            return <path d={`M${fmt(x1)} ${fmt(y1)}L${fmt(x2)} ${fmt(y2)}`} />;
+          })}
+        </g>
+        <circle cx="160" cy="100" r="44" fill="#E2E8F0" stroke="#0F4C81" stroke-opacity="0.6" stroke-width="1.1" />
+        <circle cx="160" cy="100" r="24" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.6" stroke-width="1.1" />
+        <circle cx="160" cy="100" r="17" fill="none" stroke="#0F4C81" stroke-opacity="0.3" stroke-width="0.7" />
+        <g fill="#F1F5F9" stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8">
+          {Array.from({ length: 12 }, (_, i) => {
+            const [x, y] = onCircle(160, 100, 64, i * 30 + 15);
+            return <circle cx={x} cy={y} r="4.5" />;
+          })}
+        </g>
+        <text x="160" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">SEGMENTED DISC · HUB + BOLT RING</text>
+      </g>
+    )
+  }
+
+  {/* ── TOOTHED DISC ────────────────────────────────────────────────── */}
+  {
+    geometry === 'toothed-disc' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M160 14V186" />
+          <path d="M46 100H274" />
+        </g>
+        <path d={TOOTHED_RIM} fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1" />
+        <circle cx="160" cy="100" r="58" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="0.9" />
+        <circle cx="160" cy="100" r="20" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.6" stroke-width="1.1" />
+        <circle cx="160" cy="100" r="13" fill="none" stroke="#0F4C81" stroke-opacity="0.3" stroke-width="0.7" />
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M160 100L224 52" />
+          <path d="M158 96h4M220 48l4 4-4 4" />
+        </g>
+        <text x="230" y="50" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">R</text>
+        <text x="160" y="186" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">TOOTHED RIM · CUSTOM PROFILE</text>
+        <text x="160" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.7" letter-spacing="0.6">TOOTH COUNT TO DRAWING</text>
+      </g>
+    )
+  }
+
+  {/* ── STRAIGHT ────────────────────────────────────────────────────── */}
+  {
+    geometry === 'straight' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M40 100H280" />
+        </g>
+        <path d="M44 72 H276 L268 64 H52 Z" fill="#CBD5E1" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9" />
+        <path d="M44 72 H276 V128 H44 Z" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1.1" />
+        <path d="M44 128 H276 L268 136 H52 Z" fill={`url(#${uid}-edge)`} stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9" />
+        <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9">
+          <rect x="70" y="86" width="46" height="12" rx="6" />
+          <rect x="137" y="86" width="46" height="12" rx="6" />
+          <rect x="204" y="86" width="46" height="12" rx="6" />
+        </g>
+        <g stroke="#0F4C81" stroke-opacity="0.6" stroke-width="0.8">
+          <path d="M96 136 L96 150" />
+          <path d="M96 150 A 14 14 0 0 0 106 144" />
+        </g>
+        <text x="112" y="152" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">BEVEL ANGLE</text>
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M44 176H276" />
+          <path d="M44 172v8M276 172v8" />
+        </g>
+        <text x="160" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">STRIP BLADE · MOUNTING SLOTS</text>
+      </g>
+    )
+  }
+
+  {/* ── SERRATED STRIP ──────────────────────────────────────────────── */}
+  {
+    geometry === 'serrated-strip' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M40 100H280" />
+        </g>
+        <path d={SERRATED_BAR} fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1" />
+        <path d="M46 78H274" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.2" />
+        <path d="M46 126H274L266 132H54Z" fill="#CBD5E1" stroke="#0F4C81" stroke-opacity="0.4" stroke-width="0.8" />
+        <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.4" stroke-width="0.9">
+          <rect x="78" y="94" width="42" height="12" rx="6" />
+          <rect x="139" y="94" width="42" height="12" rx="6" />
+          <rect x="200" y="94" width="42" height="12" rx="6" />
+        </g>
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M46 152H274" />
+          <path d="M46 148v8M274 148v8" />
+        </g>
+        <text x="160" y="168" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">SERRATED STRIP</text>
+        <text x="160" y="188" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.7" letter-spacing="0.6">TOOTH PITCH TO DRAWING</text>
+      </g>
+    )
+  }
+
+  {/* ── HOOKED COMB ─────────────────────────────────────────────────── */}
+  {
+    geometry === 'hook' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M40 100H280" />
+        </g>
+        <path d={HOOK_BAR} fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1" />
+        <path d="M46 128H274L266 134H54Z" fill={`url(#${uid}-edge)`} stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9" />
+        <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9">
+          <rect x="74" y="84" width="44" height="12" rx="6" />
+          <rect x="138" y="84" width="44" height="12" rx="6" />
+          <rect x="202" y="84" width="44" height="12" rx="6" />
+        </g>
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M96 134L96 152" />
+          <path d="M92 152h8" />
+        </g>
+        <text x="102" y="156" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">HOOK DEPTH</text>
+        <text x="160" y="186" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">HOOKED / COMB PROFILE</text>
+      </g>
+    )
+  }
+
+  {/* ── COILED BAND ─────────────────────────────────────────────────── */}
+  {
+    geometry === 'coiled-band' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M160 18V182" />
+        </g>
+        <circle cx="150" cy="100" r="58" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1.1" />
+        <circle cx="150" cy="100" r="46" fill="#F8FAFC" stroke="#0F4C81" stroke-opacity="0.5" stroke-width="1" />
+        <circle cx="150" cy="100" r="38" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.4" stroke-width="0.9" />
+        <circle cx="150" cy="100" r="30" fill="#F8FAFC" stroke="#0F4C81" stroke-opacity="0.35" stroke-width="0.8" />
+        <circle cx="150" cy="100" r="22" fill={`url(#${uid}-edge)`} stroke="#0F4C81" stroke-opacity="0.35" stroke-width="0.8" />
+        <path d="M198 76 L286 52 L286 68 L204 86 Z" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1" />
+        <path d="M204 86 L286 68 L286 74 L205 92 Z" fill={`url(#${uid}-edge)`} stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.8" />
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M96 176H204" />
+          <path d="M96 172v8M204 172v8" />
+        </g>
+        <text x="150" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">BAND KNIFE · COILED SUPPLY</text>
+      </g>
+    )
+  }
+
+  {/* ── ROTOR ───────────────────────────────────────────────────────── */}
+  {
+    geometry === 'rotor' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M160 14V186" />
+          <path d="M34 100H286" />
+        </g>
+        <g fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1">
+          <path d="M160 62 L196 88 L176 140 L144 140 L124 88 Z" />
+          <path d="M198 92 L246 104 L232 148 L186 138 Z" />
+          <path d="M122 92 L74 104 L88 148 L134 138 Z" />
+        </g>
+        <circle cx="160" cy="104" r="30" fill="#E2E8F0" stroke="#0F4C81" stroke-opacity="0.6" stroke-width="1.1" />
+        <circle cx="160" cy="104" r="16" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.6" stroke-width="1.1" />
+        <g fill={`url(#${uid}-edge)`} stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.8">
+          <path d="M196 88 L204 94 L180 142 L172 139 Z" />
+          <path d="M246 104 L246 112 L228 149 L228 141 Z" />
+          <path d="M74 104 L74 112 L92 149 L92 141 Z" />
+        </g>
+        <g stroke="#0F4C81" stroke-opacity="0.55" stroke-width="0.9" fill="none">
+          <path d="M120 62 A 46 46 0 0 1 168 56" />
+          <path d="M168 56 l-1 7 l7 -2 Z" fill="#0F4C81" fill-opacity="0.55" stroke="none" />
+        </g>
+        <text x="60" y="172" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">ROTOR · CENTRAL BORE</text>
+      </g>
+    )
+  }
+
+  {/* ── HELICAL ─────────────────────────────────────────────────────── */}
+  {
+    geometry === 'helical' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M40 100H280" />
+        </g>
+        <path d="M60 84 H232 L256 100 L232 116 H60 Z" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1.1" />
+        <g stroke="#0F4C81" stroke-opacity="0.4" stroke-width="0.9">
+          <path d="M84 86 L110 114" />
+          <path d="M112 86 L138 114" />
+          <path d="M140 86 L166 114" />
+          <path d="M168 86 L194 114" />
+          <path d="M196 86 L222 114" />
+        </g>
+        <path d="M256 88 L282 88 L282 112 L256 112 Z" fill="#CBD5E1" stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.9" />
+        <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9">
+          <rect x="76" y="92" width="44" height="12" rx="6" />
+          <rect x="140" y="92" width="44" height="12" rx="6" />
+        </g>
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M60 176H256" />
+          <path d="M60 172v8M256 172v8" />
+        </g>
+        <text x="158" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">HELICAL CUTTER · FLUTED BODY</text>
+        <text x="158" y="26" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.7" letter-spacing="0.6">SHANK Ø · FLUTE COUNT TO DRAWING</text>
+      </g>
+    )
+  }
+
+  {/* ── PLATE ───────────────────────────────────────────────────────── */}
+  {
+    geometry === 'plate' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M160 24V182" />
+          <path d="M52 100H268" />
+        </g>
+        <path
+          d="M160 40 L232 72 L232 128 L160 160 L88 128 L88 72 Z"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.1"
+        />
+        <path d="M160 40 L232 72 L160 104 L88 72 Z" fill="#DCE3EB" stroke="#0F4C81" stroke-opacity="0.35" stroke-width="0.8" />
+        <circle cx="160" cy="100" r="24" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.6" stroke-width="1.1" />
+        <rect x="152" y="90" width="16" height="20" rx="3" fill="#F1F5F9" stroke="#0F4C81" stroke-opacity="0.55" stroke-width="0.9" />
+        <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9">
+          <circle cx="124" cy="72" r="5" />
+          <circle cx="196" cy="72" r="5" />
+        </g>
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M88 176H232" />
+          <path d="M88 172v8M232 172v8" />
+        </g>
+        <text x="160" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">FLAT PLATE · KEYED BORE</text>
+      </g>
+    )
+  }
+
+  {/* ── PERFORATED ──────────────────────────────────────────────────── */}
+  {
+    geometry === 'perforated' && (
+      <g>
+        <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
+          <path d="M40 100H280" />
+        </g>
+        <path d="M44 76 H276 L268 68 H52 Z" fill="#CBD5E1" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9" />
+        <path d="M44 76 H276 V124 H44 Z" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1.1" />
+        <path d="M44 124 H276 L268 132 H52 Z" fill={`url(#${uid}-edge)`} stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9" />
+        <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.9">
+          {Array.from({ length: 10 }, (_, i) => (
+            <circle cx={62 + i * 21} cy="100" r="4.5" />
+          ))}
+        </g>
+        <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
+          <path d="M44 176H276" />
+          <path d="M44 172v8M276 172v8" />
+        </g>
+        <text x="160" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">PERFORATED STRIP · ROW OF HOLES</text>
+      </g>
+    )
+  }
+</svg>
+

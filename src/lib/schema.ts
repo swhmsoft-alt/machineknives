@@ -12,7 +12,7 @@
 // 元数据（headline / author / dateModified）。Article schema 不替换主实体，
 // 只是给 AI 引擎一个可直接抽取的、带作者和时间戳的"知识条目"。
 export const SCHEMA_PERMISSIONS = {
-  '/products/': ['Product', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
+  '/products/': ['Product', 'Service', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
   '/services/': ['Service', 'Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'HowTo', 'WebPage', 'ItemList'],
   '/industries/': ['Article', 'CollectionPage', 'BreadcrumbList', 'FAQPage', 'WebPage', 'ItemList'],
   // /custom/ — the custom blade engineering silo (hub + 5 sub-topics + 11
@@ -61,6 +61,11 @@ export const GLOBAL_TYPES = [
   // Added alongside Offer so the audit script accepts it as a nested type.
   'PriceSpecification',
   'MonetaryAmount',
+  // PropertyValue — the nested spec-property form used by
+  // Service / Product entities (e.g. the blade geometry published on the
+  // supplier-backed product pages). It is a nested type, never a top-level
+  // entity, so it belongs to the global allow-list.
+  'PropertyValue',
 ] as const;
 
 // ─── 类型定义 ──────────────────────────────────────────────────────────────

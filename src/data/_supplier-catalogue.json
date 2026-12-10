@@ -1,0 +1,234 @@
+{
+  "generated_at": "2026-12-07T14:42:06.459Z",
+  "policy": {
+    "published_axis": "industry",
+    "industry_evidence_order": [
+      "the supplier category page a record is listed on (single-industry categories)",
+      "the record name (supplier product title)"
+    ],
+    "excludes": [
+      "sitemap_only_possible_historical — the product page exists but the record is not in the current category listing, so it cannot be claimed as in production",
+      "non-blade records (machine parts, dies, moulds, equipment)",
+      "consumer / hobby records (household, DIY) — this is an industrial catalogue",
+      "records whose name names no industry of a multi-industry category",
+      "record descriptions are not used as industry evidence: they are supplier marketing copy that names several materials at once"
+    ],
+    "never_published": ["supplier name", "brand", "model number", "MOQ", "source URL", "source image"],
+    "specification_source": "quoted verbatim from a record field; absent when the record carries none",
+    "deduplication": "no records are merged: the candidate pairs carry no exact-match evidence, so every published record is counted as it stands in the source data"
+  },
+  "summary": {
+    "published_pages": 9,
+    "published_records": 102,
+    "axis_placements": 109,
+    "source_records": 130,
+    "withheld_axes": ["shape"]
+  },
+  "withheld": [
+    {
+      "slug": "carbide",
+      "axis": "shape",
+      "recordCount": 3,
+      "reason": "shape assignment needs supplier-side evidence: of 130 records, 2 product names state a shape word at all, 2 state exactly one, and 0 are free of a contradicting shape word in the record's own description; the remaining shape buckets would be keyword guesses, so the axis is withheld rather than published with wrong statements"
+    },
+    {
+      "slug": "circular",
+      "axis": "shape",
+      "recordCount": 12,
+      "reason": "shape assignment needs supplier-side evidence: of 130 records, 2 product names state a shape word at all, 2 state exactly one, and 0 are free of a contradicting shape word in the record's own description; the remaining shape buckets would be keyword guesses, so the axis is withheld rather than published with wrong statements"
+    },
+    {
+      "slug": "saw",
+      "axis": "shape",
+      "recordCount": 2,
+      "reason": "shape assignment needs supplier-side evidence: of 130 records, 2 product names state a shape word at all, 2 state exactly one, and 0 are free of a contradicting shape word in the record's own description; the remaining shape buckets would be keyword guesses, so the axis is withheld rather than published with wrong statements"
+    },
+    {
+      "slug": "straight",
+      "axis": "shape",
+      "recordCount": 6,
+      "reason": "shape assignment needs supplier-side evidence: of 130 records, 2 product names state a shape word at all, 2 state exactly one, and 0 are free of a contradicting shape word in the record's own description; the remaining shape buckets would be keyword guesses, so the axis is withheld rather than published with wrong statements"
+    },
+    {
+      "slug": "serrated",
+      "axis": "shape",
+      "recordCount": 11,
+      "reason": "shape assignment needs supplier-side evidence: of 130 records, 2 product names state a shape word at all, 2 state exactly one, and 0 are free of a contradicting shape word in the record's own description; the remaining shape buckets would be keyword guesses, so the axis is withheld rather than published with wrong statements"
+    }
+  ],
+  "pages": {
+    "food-processing": {
+      "slug": "food-processing",
+      "axis": "industry",
+      "canonical": "Food Processing Blades",
+      "navLabel": "Food Processing",
+      "recordCount": 10,
+      "typeCount": 3,
+      "typeLabels": [
+        { "label": "Food Blades", "recordCount": 4 },
+        { "label": "Food Packaging Blades", "recordCount": 4 },
+        { "label": "Food Slicing Blades", "recordCount": 2 }
+      ],
+      "specValues": {},
+      "hasSpecs": false,
+      "excluded": { "sitemapOnly": 2, "notABlade": 0, "consumerOnly": 0, "otherIndustry": 0 },
+      "evidence": { "name-both": 4, "name": 6 },
+      "note": "Derived from production records held for this category. Type labels are source names with marketing wording removed; specification values are quoted from the records."
+    },
+    "leather-cutting": {
+      "slug": "leather-cutting",
+      "axis": "industry",
+      "canonical": "Leather Cutting Knives and Blades",
+      "navLabel": "Leather Cutting",
+      "recordCount": 8,
+      "typeCount": 3,
+      "typeLabels": [
+        { "label": "Leather Blades", "recordCount": 6 },
+        { "label": "Leather Fabric Cutting Blades", "recordCount": 1 },
+        { "label": "Leather Sewing Blades", "recordCount": 1 }
+      ],
+      "specValues": {},
+      "hasSpecs": false,
+      "excluded": { "sitemapOnly": 0, "notABlade": 0, "consumerOnly": 0, "otherIndustry": 5 },
+      "evidence": { "name": 7, "name-both": 1 },
+      "note": "Derived from production records held for this category. Type labels are source names with marketing wording removed; specification values are quoted from the records."
+    },
+    "metalworking": {
+      "slug": "metalworking",
+      "axis": "industry",
+      "canonical": "Metal Shear Knives, Metalworking Blades",
+      "navLabel": "Metalworking",
+      "recordCount": 30,
+      "typeCount": 9,
+      "typeLabels": [
+        { "label": "Copper Aluminum Tin Blades", "recordCount": 9 },
+        { "label": "Metal Blades", "recordCount": 8 },
+        { "label": "Longitudinal Blades", "recordCount": 4 },
+        { "label": "Punching Blades", "recordCount": 4 },
+        { "label": "Foil Blades", "recordCount": 1 },
+        { "label": "Metal Fabrication Saw Blades", "recordCount": 1 },
+        { "label": "Metal Rolling Mill Blades", "recordCount": 1 },
+        { "label": "Metal Saw Blades", "recordCount": 1 },
+        { "label": "Metallurgical Rolling Mill Cutting Blades", "recordCount": 1 }
+      ],
+      "specValues": {},
+      "hasSpecs": false,
+      "excluded": { "sitemapOnly": 1, "notABlade": 8, "consumerOnly": 0, "otherIndustry": 0 },
+      "evidence": { "category": 30 },
+      "note": "Derived from production records held for this category. Type labels are source names with marketing wording removed; specification values are quoted from the records."
+    },
+    "packaging": {
+      "slug": "packaging",
+      "axis": "industry",
+      "canonical": "Packaging Blades",
+      "navLabel": "Packaging",
+      "recordCount": 4,
+      "typeCount": 1,
+      "typeLabels": [{ "label": "Food Packaging Blades", "recordCount": 4 }],
+      "specValues": {},
+      "hasSpecs": false,
+      "excluded": { "sitemapOnly": 2, "notABlade": 0, "consumerOnly": 0, "otherIndustry": 6 },
+      "evidence": { "name-both": 4 },
+      "note": "Derived from production records held for this category. Type labels are source names with marketing wording removed; specification values are quoted from the records."
+    },
+    "paper-cutting": {
+      "slug": "paper-cutting",
+      "axis": "industry",
+      "canonical": "Paper Cutting Blades",
+      "navLabel": "Paper Cutting",
+      "recordCount": 21,
+      "typeCount": 8,
+      "typeLabels": [
+        { "label": "Rewinder Paper Blades", "recordCount": 8 },
+        { "label": "Paper Blades", "recordCount": 3 },
+        { "label": "Edge Trimming Paper Blades", "recordCount": 2 },
+        { "label": "Paper Packaging Blades", "recordCount": 2 },
+        { "label": "Paper Pulp Blades", "recordCount": 2 },
+        { "label": "Paper Pulp Slicing Blades", "recordCount": 2 },
+        { "label": "Alloy Steel Shredder Blades", "recordCount": 1 },
+        { "label": "Paper Trimming Blades", "recordCount": 1 }
+      ],
+      "specValues": {},
+      "hasSpecs": false,
+      "excluded": { "sitemapOnly": 1, "notABlade": 1, "consumerOnly": 6, "otherIndustry": 0 },
+      "evidence": { "category": 21 },
+      "note": "Derived from production records held for this category. Type labels are source names with marketing wording removed; specification values are quoted from the records."
+    },
+    "plastic-cutting": {
+      "slug": "plastic-cutting",
+      "axis": "industry",
+      "canonical": "Plastic Cutting Blades",
+      "navLabel": "Plastic Cutting",
+      "recordCount": 4,
+      "typeCount": 3,
+      "typeLabels": [
+        { "label": "Plastic Blades", "recordCount": 2 },
+        { "label": "Rubber Plastic Blades", "recordCount": 1 },
+        { "label": "Rubber Plastic Chemical Blades", "recordCount": 1 }
+      ],
+      "specValues": {},
+      "hasSpecs": false,
+      "excluded": { "sitemapOnly": 4, "notABlade": 0, "consumerOnly": 0, "otherIndustry": 14 },
+      "evidence": { "name-both": 2, "name": 2 },
+      "note": "Derived from production records held for this category. Type labels are source names with marketing wording removed; specification values are quoted from the records."
+    },
+    "rubber-tire": {
+      "slug": "rubber-tire",
+      "axis": "industry",
+      "canonical": "Rubber and Tire Blades",
+      "navLabel": "Rubber & Tire",
+      "recordCount": 12,
+      "typeCount": 5,
+      "typeLabels": [
+        { "label": "Rubber Blades", "recordCount": 5 },
+        { "label": "Rubber Tire Blades", "recordCount": 4 },
+        { "label": "Heavy Tire Blades", "recordCount": 1 },
+        { "label": "Rubber Plastic Blades", "recordCount": 1 },
+        { "label": "Rubber Plastic Chemical Blades", "recordCount": 1 }
+      ],
+      "specValues": {},
+      "hasSpecs": false,
+      "excluded": { "sitemapOnly": 4, "notABlade": 0, "consumerOnly": 0, "otherIndustry": 6 },
+      "evidence": { "name-both": 2, "name": 10 },
+      "note": "Derived from production records held for this category. Type labels are source names with marketing wording removed; specification values are quoted from the records."
+    },
+    "textile-nonwoven": {
+      "slug": "textile-nonwoven",
+      "axis": "industry",
+      "canonical": "Textile Blades and Non-woven Cutting Knives",
+      "navLabel": "Textile & Non-woven",
+      "recordCount": 6,
+      "typeCount": 3,
+      "typeLabels": [
+        { "label": "Fabric Blades", "recordCount": 4 },
+        { "label": "Leather Fabric Cutting Blades", "recordCount": 1 },
+        { "label": "Textile Cutting Blades", "recordCount": 1 }
+      ],
+      "specValues": {},
+      "hasSpecs": false,
+      "excluded": { "sitemapOnly": 0, "notABlade": 0, "consumerOnly": 0, "otherIndustry": 7 },
+      "evidence": { "name": 5, "name-both": 1 },
+      "note": "Derived from production records held for this category. Type labels are source names with marketing wording removed; specification values are quoted from the records."
+    },
+    "wood-garden": {
+      "slug": "wood-garden",
+      "axis": "industry",
+      "canonical": "Wood and Garden Processing Blades",
+      "navLabel": "Wood & Garden",
+      "recordCount": 14,
+      "typeCount": 5,
+      "typeLabels": [
+        { "label": "Garden Blades", "recordCount": 4 },
+        { "label": "Landscaping Blades", "recordCount": 4 },
+        { "label": "Landscaping Garden Blades", "recordCount": 3 },
+        { "label": "Woodwork Blades", "recordCount": 2 },
+        { "label": "Wood Slicing Blades", "recordCount": 1 }
+      ],
+      "specValues": {},
+      "hasSpecs": false,
+      "excluded": { "sitemapOnly": 1, "notABlade": 0, "consumerOnly": 0, "otherIndustry": 0 },
+      "evidence": { "category": 14 },
+      "note": "Derived from production records held for this category. Type labels are source names with marketing wording removed; specification values are quoted from the records."
+    }
+  }
+}

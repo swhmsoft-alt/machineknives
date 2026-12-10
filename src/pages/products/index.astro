@@ -9,6 +9,9 @@ import Content from '~/components/widgets/Content.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
 import ProductCategories from '~/components/ProductCategories.astro';
+import SupplierBlueprint from '~/components/ui/SupplierBlueprint.astro';
+
+import { SUPPLIER_PRODUCTS, GEOMETRY_NAME } from '~/data/_supplier-products';
 
 import { Icon } from 'astro-icon/components';
 import { getCollection } from 'astro:content';
@@ -58,6 +61,25 @@ const categoryItems = [...categoriesWithProducts]
 
 const familyCount = categoryItems.length;
 const familyWord = familyCount === 1 ? 'Family' : 'Families';
+
+/**
+ * The supplier-backed blade types grouped by the industry they run in.
+ *
+ * The grouping order follows the first appearance of each industry in the
+ * generated product file, so the catalogue section stays stable between
+ * builds instead of being re-sorted alphabetically on every run.
+ */
+const supplierIndustries = SUPPLIER_PRODUCTS.reduce<
+  { industry: string; label: string; products: typeof SUPPLIER_PRODUCTS }[]
+>((groups, p) => {
+  const existing = groups.find((g) => g.industry === p.industry);
+  if (existing) {
+    existing.products.push(p);
+  } else {
+    groups.push({ industry: p.industry, label: p.industryLabel, products: [p] });
+  }
+  return groups;
+}, []);
 
 /** Steps for the HowTo schema and the visible Steps widget. */
 const HOWTO_STEPS = [
@@ -201,6 +223,66 @@ const jsonLd = JSON.stringify({
        <Features id="categories"> grid; the JSON-LD ItemList below still
        describes the six published product families. -->
   <ProductCategories id="categories" />
+
+  <!-- Supplier-backed blade types: 36 published product pages grouped by
+       industry, each with its own page carrying the production geometry
+       drawn as a technical blueprint. This is the catalogue-level entry
+       point into the product pages. -->
+  <section id="production-types" class="mx-auto max-w-7xl px-4 md:px-6 py-12 md:py-16 scroll-mt-[72px]">
+    <div class="mb-8 max-w-3xl">
+      <p class="text-sm font-semibold uppercase tracking-widest text-primary">In Production</p>
+      <h2 class="mt-2 text-3xl md:text-4xl font-bold font-heading">Blade types we manufacture today</h2>
+      <p class="mt-3 text-muted">
+        {SUPPLIER_PRODUCTS.length} blade types are in production, grouped by the industry they run in. Each type has
+        its own page with the geometry drawn as a technical blueprint. No catalogue dimensions are published — the
+        final diameter, length, bore, thickness and edge preparation are set from your drawing, your CAD file or a
+        worn sample, and confirmed in the quotation.
+      </p>
+    </div>
+
+    <div class="space-y-12">
+      {
+        supplierIndustries.map((group) => (
+          <div>
+            <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-3">
+              <h3 class="text-xl md:text-2xl font-bold font-heading dark:text-white">{group.label}</h3>
+              <a
+                href={`/products/${group.industry}/`}
+                class="text-sm font-medium text-primary hover:underline"
+              >
+                All {group.label.toLowerCase()} blades →
+              </a>
+            </div>
+            <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {group.products.map((p) => (
+                <li class="group relative flex flex-col overflow-hidden rounded-lg border border-slate-200 shadow-sm transition-colors duration-200 hover:border-primary focus-within:border-primary dark:border-slate-700">
+                  <a href={p.href} class="flex h-full flex-col focus:outline-none">
+                    <div class="relative aspect-[16/10] overflow-hidden border-b border-slate-200 dark:border-slate-700">
+                      <SupplierBlueprint
+                        geometry={p.geometry}
+                        uid={`bp-sup-${p.industry}-${p.slug}`}
+                        label={`Technical CAD blueprint of the ${GEOMETRY_NAME[p.geometry].toLowerCase()} form used for ${p.title}`}
+                        class="h-full w-full"
+                      />
+                    </div>
+                    <div class="flex flex-1 flex-col p-5">
+                      <span class="text-base font-medium dark:text-slate-200 group-hover:text-primary transition-colors">
+                        {p.title}
+                      </span>
+                      <span class="mt-2 text-xs text-muted dark:text-slate-400">
+                        {GEOMETRY_NAME[p.geometry]} — {p.recordCount}{' '}
+                        {p.recordCount === 1 ? 'production record' : 'production records'}
+                      </span>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
 
   <!-- Material & tolerance matrix —real HTML table for the Trinity audit signal. -->
   <section id="material-matrix" class="mx-auto max-w-7xl px-4 md:px-6 py-12 md:py-16 scroll-mt-[72px]">
