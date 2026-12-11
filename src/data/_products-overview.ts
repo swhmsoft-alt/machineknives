@@ -163,54 +163,77 @@ export const COMPARISON: ReadonlyArray<{
   },
 ];
 
-/** "BEST FOR …" pattern — one sentence per category, AI-citation friendly. */
+/**
+ * "BEST FOR …" pattern — one sentence per geometry family, AI-citation
+ * friendly.
+ *
+ * The eight entries map one-to-one onto the eight geometry families of the
+ * "Blades by Shape" module (see src/data/blades.ts): Circular, Straight,
+ * Pointed Tip, Industrial Razor, Saw, Toothed & Serrated, Carbide and
+ * Granulator. `title` is the card heading — it must never be dropped, or
+ * the card renders body copy without a name.
+ */
 export const BEST_FOR_PATTERN: ReadonlyArray<{
   slug: string;
-  category: string;
+  title: string;
   description: string;
   icon: string;
 }> = [
   {
     slug: 'circular',
-    category: 'Circular Blades',
+    title: 'Circular Blades',
     description:
       'BEST FOR centre-surface and centreless winders, slitter-rewinders for label stock, and tape / foil / paper sheeters running film and laminate under 1 mm thick.',
     icon: 'tabler:circle',
   },
   {
     slug: 'straight',
-    category: 'Straight Blades',
+    title: 'Straight Blades',
     description:
       'BEST FOR pouch-making and label-stock converting lines, top-anvil slitting, and adhesive-tape cut-to-length where straightness and edge parallelism drive cut quality.',
     icon: 'tabler:rectangle',
   },
   {
+    slug: 'pointed-tip',
+    title: 'Pointed Tip',
+    description:
+      'BEST FOR cut-off, trimming and specialty stations that need a defined point — pocket cutters, notch blades and corner-cut tooling made to your drawing.',
+    icon: 'tabler:pointer',
+  },
+  {
+    slug: 'razor',
+    title: 'Industrial Razor Blades',
+    description:
+      'BEST FOR high-volume slitting and trimming duty where a four-edge reversible razor cuts changeover time and consumable cost.',
+    icon: 'tabler:cut',
+  },
+  {
+    slug: 'saw',
+    title: 'Saw Blades',
+    description:
+      'BEST FOR board, timber and non-woven cutting where a custom tooth profile and pitch (6–32 TPI) match the material being cross-cut.',
+    icon: 'tabler:tool',
+  },
+  {
     slug: 'serrated',
-    category: 'Serrated Blades',
+    title: 'Toothed & Serrated',
     description:
       'BEST FOR tear-strip perforation on shrink film and lidding foil, easy-open packaging, and decorative cuts on laminated paper products (6–32 TPI selectable).',
     icon: 'tabler:wave-saw-tool',
   },
   {
-    slug: 'shear',
-    category: 'Shear Blades',
+    slug: 'carbide',
+    title: 'Carbide Knives',
     description:
-      'BEST FOR guillotine and swing-beam cutting of mild and stainless plate up to 12 mm, scrap shear rotors, and high-cycle service centres running more than eight shifts per week.',
-    icon: 'tabler:scissors',
+      'BEST FOR abrasive, high-wear cutting of film, board and composite — solid or tipped tungsten carbide where edge life beats unit price (YG6X / YG8X, ±0.005 mm).',
+    icon: 'tabler:bolt',
   },
   {
     slug: 'granulator',
-    category: 'Granulator Knives',
+    title: 'Granulator Blades',
     description:
       'BEST FOR plastics granulators cutting filled, glass-fibre reinforced or recycled feedstock — rotor / stator matched sets, bevel re-grindable four times.',
     icon: 'tabler:rotate',
-  },
-  {
-    slug: 'custom',
-    category: 'Custom Blades',
-    description:
-      'BEST FOR obsolete parts, vendor-locked geometries, and second-source qualification — reverse-engineered from your worn sample or STEP / IGES / DXF drawing.',
-    icon: 'tabler:tool',
   },
 ];
 

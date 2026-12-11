@@ -14,9 +14,8 @@ import SupplierBlueprint from '~/components/ui/SupplierBlueprint.astro';
 import { SUPPLIER_PRODUCTS, GEOMETRY_NAME } from '~/data/_supplier-products';
 
 import { Icon } from 'astro-icon/components';
-import { getCollection } from 'astro:content';
 
-import { buildCategoryHref, getActiveProductCount, getCategoriesWithProducts, getCategoryMeta } from '~/utils/products';
+import { bladesByShape } from '~/data/blades';
 
 import {
   BEST_FOR_PATTERN,
@@ -42,31 +41,33 @@ const PAGE_URL = `${SITE_URL}/products/`;
 const metadata = {
   title: 'Industrial Machine Knives & Blades',
   description:
-    'Six industrial machine knife families — circular, straight, serrated, shear, granulator and custom reverse-engineered blades. D2, SKD11, M2 HSS and tungsten carbide grades.',
+    'Eight industrial blade geometries — circular, straight, pointed tip, industrial razor, saw, toothed and serrated, carbide and granulator blades — plus custom reverse-engineered blades. D2, SKD11, M2 HSS and tungsten carbide grades.',
 };
 
-const heroImage = { src: "/images/products/catalog-overview.webp", alt: "Industrial blade families —six product categories" };
+const heroImage = {
+  src: "/images/products/catalog-overview.webp",
+  alt: "Industrial blade families — eight geometry categories",
+};
 
-const products = await getCollection('product');
-const categoriesWithProducts = getCategoriesWithProducts(products);
-const activeProductCount = getActiveProductCount(products);
+/**
+ * Catalogue size, rendered from the live data sources so the copy can never
+ * drift from the catalogue again:
+ *   • shapeCount    — the 8 geometry families of the "Blades by Shape" axis.
+ *   • productionCount — the supplier-backed blade types currently in production.
+ */
+const shapeCount = bladesByShape.length;
+const productionCount = SUPPLIER_PRODUCTS.length;
 
-const categoryItems = [...categoriesWithProducts]
-  .map((slug) => {
-    const meta = getCategoryMeta(slug);
-    return {
-      slug,
-      title: meta.title,
-      description:
-        meta.description ||
-        `Browse ${meta.title.toLowerCase()} engineered and manufactured to your geometry, material and tolerance.`,
-      href: buildCategoryHref(slug),
-    };
-  })
-  .sort((a, b) => a.title.localeCompare(b.title));
-
-const familyCount = categoryItems.length;
-const familyWord = familyCount === 1 ? 'Family' : 'Families';
+/**
+ * The ItemList mirrors the eight "Blades by Shape" cards that are actually
+ * rendered on the page — the structured data must describe what the visitor
+ * can see, not a legacy category taxonomy.
+ */
+const shapeItems = bladesByShape.map((b) => ({
+  title: b.title,
+  description: b.description,
+  href: b.url,
+}));
 
 /**
  * The supplier-backed blade types grouped by the industry they run in.
@@ -151,21 +152,14 @@ const jsonLd = JSON.stringify({
       description: metadata.description,
       dateModified: PAGE_LAST_REVIEWED,
       isPartOf: { '@id': `${SITE_URL}#website` },
-      about: [
-        { '@type': 'Product', name: 'Industrial circular blades' },
-        { '@type': 'Product', name: 'Industrial straight blades' },
-        { '@type': 'Product', name: 'Industrial serrated blades' },
-        { '@type': 'Product', name: 'Industrial shear blades' },
-        { '@type': 'Product', name: 'Granulator knives' },
-        { '@type': 'Product', name: 'Custom reverse-engineered blades' },
-      ],
+      about: bladesByShape.map((b) => ({ '@type': 'Product', name: b.title })),
       provider: { '@id': `${SITE_URL}#organization` },
     },
     {
       '@type': 'ItemList',
-      name: 'Industrial Blade Categories',
-      numberOfItems: familyCount,
-      itemListElement: categoryItems.map((cat, idx) => ({
+      name: 'Industrial Blade Geometries',
+      numberOfItems: shapeItems.length,
+      itemListElement: shapeItems.map((cat, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
         name: cat.title,
@@ -201,7 +195,7 @@ const jsonLd = JSON.stringify({
   <Hero
     tagline="Product Catalog"
     title="Industrial Machine Knives & Blades"
-    subtitle={`${familyCount} product ${familyWord.toLowerCase()} covering the most common industrial cutting applications. Every item is engineered and manufactured to your geometry, material and tolerance. Last reviewed ${PAGE_LAST_REVIEWED}.`}
+    subtitle={`Covers ${shapeCount} core blade geometries and ${productionCount} in-production industry models, built to your 2D / 3D drawing, material specification or worn sample rather than forced onto a standard stock size.`}
     actions={[
       { variant: 'primary', text: 'Request a Quote', href: '/contact', icon: 'tabler:clipboard-text' },
       { text: 'View Services', href: '/services' },
@@ -212,7 +206,7 @@ const jsonLd = JSON.stringify({
   <Stats
     id="by-the-numbers"
     title="By the Numbers"
-    subtitle={`Custom Machine Knives engineers industrial blades to your specification. ${activeProductCount} standard SKU${activeProductCount === 1 ? '' : 's'} are currently published across ${familyCount} product families.`}
+    subtitle={`Custom Machine Knives engineers industrial blades to your specification. ${shapeCount} core blade geometries and ${productionCount} in-production industry models are published today, all specified against your drawing, material and tolerance.`}
     stats={OVERVIEW_STATS.map((s) => ({ ...s }))}
     variant="spec-grid"
   />
@@ -227,8 +221,8 @@ const jsonLd = JSON.stringify({
 
   <!-- Catalogue routing module: 8 CAD blueprint shape cards + 14 industry
        nameplates + the Custom OEM banner. Replaces the old generic
-       <Features id="categories"> grid; the JSON-LD ItemList below still
-       describes the six published product families. -->
+       <Features id="categories"> grid; the JSON-LD ItemList below describes
+       the same eight geometry families. -->
   <ProductCategories id="categories" />
 
   <!-- Supplier-backed blade types: 36 published product pages grouped by
@@ -428,9 +422,9 @@ const jsonLd = JSON.stringify({
 
   <Features
     id="best-for"
-    tagline="Match the Family to the Application"
-    title="Which Blade Family Is Right for Your Application"
-    subtitle="One sentence per family, written so you can quote it directly in an internal email or RFQ."
+    tagline="Match the Geometry to the Application"
+    title="Which Blade Geometry Is Right for Your Application"
+    subtitle={`One sentence per geometry family — all ${BEST_FOR_PATTERN.length} of them — written so you can quote it directly in an internal email or RFQ.`}
     items={BEST_FOR_PATTERN.map((p) => ({ ...p }))}
   />
 

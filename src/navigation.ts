@@ -1,5 +1,4 @@
 import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
-import { buildCategoryHref } from './utils/products';
 import { TOPICS, topicHrefFor, topicsIndexHref } from './data/topics';
 import { CUSTOM_SUBTOPICS } from './data/_custom-cluster';
 import { CUSTOM_MEGA_MENU } from './data/_custom-mega-menu';
@@ -76,15 +75,13 @@ export const footerData = {
   links: [
     {
       title: 'Products',
-      links: [
-        { text: 'Circular Blades', href: buildCategoryHref('circular') },
-        { text: 'Straight Blades', href: buildCategoryHref('straight') },
-        { text: 'Serrated Blades', href: buildCategoryHref('serrated') },
-        { text: 'Shear Blades', href: buildCategoryHref('shear') },
-        { text: 'Granulator Blades', href: buildCategoryHref('granulator') },
-        // See the header note: the custom category lives at /custom/, which is
-        // listed under "Custom Engineering" below.
-      ],
+      // Mirrors the "Blades By Shape" axis of the header mega-panel
+      // (PRODUCT_NAV_GROUPS) so the footer never advertises a blade type the
+      // main menu does not, and never links a category that is not published.
+      links: PRODUCT_NAV_GROUPS.find((g) => g.kind === 'shape')!.entries.map((e) => ({
+        text: e.text,
+        href: e.href!,
+      })),
     },
     {
       title: 'Industries',
