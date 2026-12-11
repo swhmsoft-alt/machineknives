@@ -65,19 +65,9 @@ export const headerData = {
       text: 'About',
       href: getPermalink('/about'),
     },
-    {
-      text: 'Blog',
-      href: getBlogPermalink(),
-      // 9-topic dropdown menu wired to the centralized topic registry.
-      // The first link is a high-level "All posts" entry; the second is the
-      // sitemap-style /blog/topics/ index; the rest go straight to the
-      // individual topic category pages.
-      links: [
-        { text: 'All Posts', href: getBlogPermalink() },
-        { text: 'Browse All Topics', href: topicsIndexHref() },
-        ...TOPICS.map((t) => ({ text: t.title, href: topicHrefFor(t) })),
-      ],
-    },
+    // NOTE: the "Blog" entry (and its 9-topic dropdown) used to live here.
+    // It has been moved to the footer as a dedicated "Blog" column, so the
+    // top navigation stays focused on the buying journey.
   ],
   actions: [{ text: 'Request a Quote', href: getPermalink('/contact'), icon: 'tabler:mail' }],
 };
@@ -130,12 +120,24 @@ export const footerData = {
       ],
     },
     {
+      // Blog column — moved here from the main navigation, together with the
+      // 9-topic dropdown it used to own. The first link is a high-level
+      // "All posts" entry; the second is the sitemap-style /blog/topics/
+      // index; the rest go straight to the individual topic category pages.
+      title: 'Blog',
+      links: [
+        { text: 'All Posts', href: getBlogPermalink() },
+        { text: 'Browse All Topics', href: topicsIndexHref() },
+        ...TOPICS.map((t) => ({ text: t.title, href: topicHrefFor(t) })),
+      ],
+    },
+    {
       title: 'Company',
       links: [
         { text: 'About', href: getPermalink('/about') },
         { text: 'Services', href: getPermalink('/services') },
         { text: 'Solutions', href: getPermalink('/solutions') },
-        { text: 'Blog', href: getBlogPermalink() },
+        // The "Blog" link moved to its own footer column (see below).
         { text: 'Contact', href: getPermalink('/contact') },
       ],
     },

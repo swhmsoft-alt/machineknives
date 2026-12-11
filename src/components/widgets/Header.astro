@@ -7,7 +7,7 @@ import Button from '~/components/ui/Button.astro';
 import BladeGlyph from '~/components/ui/BladeGlyph.astro';
 
 import { getHomePermalink } from '~/utils/permalinks';
-import { trimSlash, getAsset } from '~/utils/permalinks';
+import { trimSlash } from '~/utils/permalinks';
 import type { CallToAction } from '~/types';
 import type { MegaMenuData } from '~/data/_custom-mega-menu';
 import type { ProductNavGroup } from '~/data/_product-nav';
@@ -44,7 +44,6 @@ export interface Props {
   isDark?: boolean;
   isFullWidth?: boolean;
   showToggleTheme?: boolean;
-  showRssFeed?: boolean;
   position?: string;
 }
 
@@ -56,7 +55,6 @@ const {
   isDark = false,
   isFullWidth = false,
   showToggleTheme = false,
-  showRssFeed = false,
   position = 'center',
 } = Astro.props;
 
@@ -375,17 +373,6 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
         <div class="items-center flex justify-between w-full md:w-auto">
           <div class="flex">
             {showToggleTheme && <ToggleTheme iconClass="w-6 h-6 md:w-5 md:h-5 md:inline-block" />}
-            {
-              showRssFeed && (
-                <a
-                  class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
-                  aria-label="RSS Feed"
-                  href={getAsset('/rss.xml')}
-                >
-                  <Icon name="tabler:rss" class="w-5 h-5" />
-                </a>
-              )
-            }
           </div>
           {
             actions?.length ? (
@@ -817,13 +804,12 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
     transform: translateX(0.125rem);
   }
 
-  /* Logo (`text-gray-900` baked into Logo.astro) and theme-toggle / RSS
-   * icons (`text-muted` baked into ToggleTheme.astro + the RSS <a>) all
-   * default to dark text. Now that the header always sits on a solid
-   * backdrop, no scroll-state override is needed. */
+  /* Logo (`text-gray-900` baked into Logo.astro) and the theme-toggle icon
+   * (`text-muted` baked into ToggleTheme.astro) both default to dark text.
+   * Now that the header always sits on a solid backdrop, no scroll-state
+   * override is needed. */
   :global(.header-inner .self-center),
-  :global(.header-inner [data-aw-toggle-color-scheme]),
-  :global(.header-inner a[aria-label='RSS Feed']) {
+  :global(.header-inner [data-aw-toggle-color-scheme]) {
     color: var(--aw-color-text-default) !important;
   }
 </style>
