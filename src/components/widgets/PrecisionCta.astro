@@ -74,15 +74,15 @@ const {
       <!-- LEFT COLUMN — copy + CTAs (7/12) -->
       <div class="md:col-span-7 text-left">
         <p
-          class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs uppercase tracking-[0.18em] text-orange-300 backdrop-blur-sm"
+          class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs uppercase tracking-[0.18em] text-[color:var(--aw-color-text-on-dark-muted)] backdrop-blur-sm"
         >
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-orange-400"></span>
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-[color:var(--aw-color-accent)]"></span>
           {eyebrow}
         </p>
 
         <h2
           id={`${id}-heading`}
-          class="font-heading text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl lg:text-[3.75rem]"
+          class="font-heading text-4xl font-bold leading-[1.05] tracking-tight text-white md:text-5xl lg:text-[3.75rem]"
         >
           <Fragment set:html={title} />
         </h2>
@@ -92,11 +92,10 @@ const {
         </p>
 
         <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
-          <!-- Primary CTA: solid orange, hard shadow, no outer glow, right arrow -->
+          <!-- Primary CTA: solid accent fill, hard shadow, no outer glow, right arrow -->
           <a
             href={primaryAction.href}
-            class="group inline-flex items-center justify-center gap-2 rounded-lg px-7 py-3.5 text-base font-semibold text-white shadow-md shadow-orange-950/40 ring-1 ring-inset ring-orange-700/30 transition-all duration-200 hover:shadow-lg hover:shadow-orange-950/50 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-            style="background-image: linear-gradient(180deg, #f97316 0%, #ea580c 100%);"
+            class="group inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--aw-color-accent)] px-7 py-3.5 text-base font-semibold text-[color:var(--aw-color-text-on-accent)] shadow-cta ring-1 ring-inset ring-white/15 transition-all duration-200 hover:bg-[color:var(--aw-color-accent-hover)] hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
           >
             <span>{primaryAction.text}</span>
             <svg
@@ -151,7 +150,7 @@ const {
                   <li class="flex items-start gap-2.5 text-sm leading-relaxed text-slate-300">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      class="mt-0.5 h-4 w-4 shrink-0 text-orange-400"
+                      class="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--aw-color-text-on-dark-muted)]"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -177,7 +176,7 @@ const {
                 <li class="inline-flex items-center gap-1.5">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    class="h-4 w-4 text-orange-400"
+                    class="h-4 w-4 text-[color:var(--aw-color-text-on-dark-muted)]"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -200,22 +199,20 @@ const {
         <div
           class="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-2xl shadow-slate-950/60 backdrop-blur-md md:p-6"
         >
-          <!-- CAD corner registration ticks (orange) -->
-          <span class="absolute left-3 top-3 h-3 w-3 border-l border-t border-orange-400/70" aria-hidden="true"></span>
-          <span class="absolute right-3 top-3 h-3 w-3 border-r border-t border-orange-400/70" aria-hidden="true"></span>
-          <span class="absolute left-3 bottom-3 h-3 w-3 border-l border-b border-orange-400/70" aria-hidden="true"
-          ></span>
-          <span class="absolute right-3 bottom-3 h-3 w-3 border-r border-b border-orange-400/70" aria-hidden="true"
-          ></span>
+          <!-- CAD corner registration ticks -->
+          <span class="absolute left-3 top-3 h-3 w-3 border-l border-t border-white/25" aria-hidden="true"></span>
+          <span class="absolute right-3 top-3 h-3 w-3 border-r border-t border-white/25" aria-hidden="true"></span>
+          <span class="absolute left-3 bottom-3 h-3 w-3 border-l border-b border-white/25" aria-hidden="true"></span>
+          <span class="absolute right-3 bottom-3 h-3 w-3 border-r border-b border-white/25" aria-hidden="true"></span>
 
           <!-- Card header — CAD inspector toolbar -->
           <div class="mb-4 flex items-center justify-between">
             <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-slate-300">
-              <span class="inline-block h-1.5 w-1.5 rounded-full bg-orange-400"></span>
+              <span class="inline-block h-1.5 w-1.5 rounded-full bg-[color:var(--aw-color-accent)]"></span>
               {cardEyebrow}
             </div>
             <span
-              class="rounded-sm border border-orange-400/30 bg-orange-500/10 px-1.5 py-0.5 font-mono text-xs uppercase tracking-[0.2em] text-orange-300"
+              class="rounded-sm border border-white/15 bg-white/[0.04] px-1.5 py-0.5 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--aw-color-text-on-dark-muted)]"
             >
               scan mode
             </span>
@@ -275,19 +272,11 @@ const {
               <line x1="56" y1="20" x2="144" y2="20" stroke="rgba(148,163,184,0.55)" stroke-width="0.4"></line>
               <line x1="56" y1="17" x2="56" y2="23" stroke="rgba(148,163,184,0.55)" stroke-width="0.4"></line>
               <line x1="144" y1="17" x2="144" y2="23" stroke="rgba(148,163,184,0.55)" stroke-width="0.4"></line>
-              <text
-                x="100"
-                y="14"
-                font-size="6"
-                fill="rgba(203,213,225,0.95)"
-                text-anchor="middle">{dimension}</text
-              >
+              <text x="100" y="14" font-size="6" fill="rgba(203,213,225,0.95)" text-anchor="middle">{dimension}</text>
 
               <path d="M 144 75 A 44 44 0 0 0 134.4 49.5" stroke="rgba(96,165,250,0.55)" stroke-width="0.4" fill="none"
               ></path>
-              <text x="150" y="65" font-size="5" fill="rgba(147,197,253,0.95)"
-                >R44</text
-              >
+              <text x="150" y="65" font-size="5" fill="rgba(147,197,253,0.95)">R44</text>
 
               <line
                 x1="22"
@@ -310,7 +299,7 @@ const {
 
             <!-- HUD overlay: bottom-right measurement chip -->
             <div
-              class="absolute bottom-2 right-2 rounded border border-orange-400/20 bg-slate-950/70 px-2 py-0.5 font-mono text-[11px] text-orange-300 backdrop-blur-sm"
+              class="absolute bottom-2 right-2 rounded border border-white/15 bg-slate-950/70 px-2 py-0.5 font-mono text-[11px] text-[color:var(--aw-color-text-on-dark-muted)] backdrop-blur-sm"
             >
               {measurement}
             </div>

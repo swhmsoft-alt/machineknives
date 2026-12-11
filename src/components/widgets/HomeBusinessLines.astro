@@ -1,0 +1,426 @@
+---
+/**
+ * HomeBusinessLines — the M3 business-split block on the homepage.
+ *
+ * Two business lines, one asymmetric comparison: the primary line (custom
+ * manufacturing) is a dark engineering card, the secondary line (standard
+ * blades) a light catalogue card. The strong light/dark contrast does the
+ * routing work a buyer needs at a glance.
+ *
+ * Every card is a vertical flex box (justify-content: space-between) so the
+ * monospace spec bar and the bottom CTA land on one horizontal line across
+ * both cards. Pure static HTML/CSS + inline SVG — zero client JS.
+ */
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import Button from '~/components/ui/Button.astro';
+import type { HomeBusinessLine } from '~/data/_home-page';
+
+interface Props {
+  id?: string;
+  title: string;
+  lines: ReadonlyArray<HomeBusinessLine>;
+}
+
+const { id, title, lines } = Astro.props;
+
+const [primary, secondary] = lines;
+---
+
+<WidgetWrapper id={id} containerClass="max-w-7xl mx-auto">
+  <Headline
+    title={title}
+    classes={{
+      container: 'max-w-3xl mx-auto sm:text-center',
+      title: 'text-4xl md:text-5xl font-bold tracking-tighter mb-4 font-heading',
+    }}
+  />
+
+  {
+    primary && secondary && (
+      <div class="bizlines mt-10 lg:grid lg:gap-6">
+        {/* ── Primary card · dark engineering ─────────────────────── */}
+        <article class="bizlines__card bizlines__card--primary">
+          {/* Engineering line-work of an industrial blade (CAD section with
+              bore, crosshair and tolerance callouts) — drafting texture. */}
+          <svg
+            class="bizlines__blueprint"
+            viewBox="0 0 340 210"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.2"
+            aria-hidden="true"
+            focusable="false"
+          >
+            {/* circular blade section with bore and crosshair */}
+            <circle cx="132" cy="100" r="74" />
+            <circle cx="132" cy="100" r="62" stroke-dasharray="3 4" />
+            <circle cx="132" cy="100" r="20" />
+            <circle cx="132" cy="100" r="8" />
+            <path d="M132 26 v148 M58 100 h148" stroke-dasharray="5 4" />
+            {/* bore callout */}
+            <path d="M132 92 v-14 M128 92 h8 M128 78 h8" />
+            {/* outer diameter dimension */}
+            <path d="M206 26 h40 M206 174 h40 M246 26 v148" />
+            <path d="M242 32 l4 -6 4 6 M242 168 l4 6 4 -6" />
+            {/* radius leader */}
+            <path d="M180 62 L206 46 h28" stroke-dasharray="2 3" />
+            {/* tolerance datum */}
+            <rect x="206" y="126" width="56" height="17" />
+            <path d="M225 126 v-12 M206 108 h28" stroke-dasharray="2 3" />
+            {/* engineering annotations */}
+            <text class="bizlines__blueprint-text" x="250" y="22">
+              Ø 250 mm
+            </text>
+            <text class="bizlines__blueprint-text" x="238" y="56">
+              R 125
+            </text>
+            <text class="bizlines__blueprint-text" x="238" y="140">
+              ±0.01 mm
+            </text>
+            <text class="bizlines__blueprint-text" x="212" y="160">
+              SECTION A-A
+            </text>
+          </svg>
+
+          <div class="bizlines__body">
+            <p class="bizlines__eyebrow">
+              <span class="bizlines__eyebrow-label">Core capability</span>
+              <span class="bizlines__eyebrow-dot" aria-hidden="true">
+                ·
+              </span>
+              <span class="bizlines__eyebrow-label">Made to print</span>
+            </p>
+            <h3 class="bizlines__title bizlines__title--dark">{primary.title}</h3>
+            <p class="bizlines__text bizlines__text--dark">{primary.description}</p>
+            <p class="bizlines__text bizlines__text--dark">{primary.working}</p>
+          </div>
+
+          <dl class="bizlines__specs bizlines__specs--dark">
+            {primary.metrics.map((metric) => (
+              <div class="bizlines__spec">
+                <dt class="sr-only">{metric}</dt>
+                <dd class="bizlines__spec-item">
+                  <span class="bizlines__badge bizlines__badge--dark">{metric}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <Button
+            variant="primary"
+            text={`${primary.cta.label} →`}
+            href={primary.cta.href}
+            class="bizlines__cta bizlines__cta--primary"
+          />
+        </article>
+
+        {/* ── Secondary card · light catalogue ───────────────────── */}
+        <article class="bizlines__card bizlines__card--secondary">
+          {/* Plain standard-blade outline — the catalogue echo of the CAD
+              line-work on the primary card. */}
+          <svg
+            class="bizlines__blueprint bizlines__blueprint--light"
+            viewBox="0 0 300 130"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.1"
+            aria-hidden="true"
+            focusable="false"
+          >
+            {/* straight blade profile */}
+            <path d="M8 44 h72 l24 10 -24 10 H8 Z" />
+            <path d="M8 44 v-8 h72 v8" />
+            {/* shaped / irregular blade profile */}
+            <path d="M118 36 h58 l20 12 8 12 -8 12 -20 12 h-58 Z" />
+            <path d="M118 36 v44" stroke-dasharray="4 4" />
+            {/* toothed blade profile */}
+            <path d="M212 40 h60 l8 8 -4 8 4 8 -8 8 h-60 Z" />
+            <path d="M224 40 v32 M236 40 v32 M248 40 v32 M260 40 v32" stroke-dasharray="2 4" />
+            {/* baseline dimension rules */}
+            <path d="M8 74 h72 M118 74 h66 M212 74 h68" stroke-dasharray="4 4" />
+            <path d="M8 82 h72 M118 82 h66 M212 82 h68" stroke-dasharray="2 4" />
+          </svg>
+
+          <div class="bizlines__body">
+            <p class="bizlines__eyebrow">
+              <span class="bizlines__eyebrow-label">In-production specs</span>
+              <span class="bizlines__eyebrow-dot" aria-hidden="true">
+                ·
+              </span>
+              <span class="bizlines__eyebrow-label">Catalog</span>
+            </p>
+            <h3 class="bizlines__title">{secondary.title}</h3>
+            <p class="bizlines__text">{secondary.description}</p>
+            <p class="bizlines__text">{secondary.working}</p>
+          </div>
+
+          <dl class="bizlines__specs">
+            {secondary.metrics.map((metric) => (
+              <div class="bizlines__spec">
+                <dt class="sr-only">{metric}</dt>
+                <dd class="bizlines__spec-item">
+                  <span class="bizlines__badge">{metric}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <Button
+            variant="secondary"
+            text={`${secondary.cta.label} →`}
+            href={secondary.cta.href}
+            class="bizlines__cta bizlines__cta--secondary"
+          />
+        </article>
+      </div>
+    )
+  }
+</WidgetWrapper>
+
+<style>
+  /* === Business split: asymmetric primary / secondary ================= */
+  /* Golden-ratio split on desktop: the content-rich custom-manufacturing
+     card carries the wider visual weight, the catalogue card stays compact.
+     Below `lg` the grid collapses to a single stacked column. */
+  @media (min-width: 1024px) {
+    .bizlines {
+      grid-template-columns: 1.35fr 1fr;
+    }
+  }
+
+  .bizlines__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 2.25rem;
+    border-radius: var(--aw-radius-card);
+    box-shadow: var(--aw-shadow-card);
+    overflow: hidden;
+  }
+
+  /* The primary line is the hero of this section — lift it off the page
+     with a soft, deep shadow so the pairing reads as depth, not flatness. */
+  .bizlines__card--primary {
+    box-shadow:
+      0 12px 28px -8px rgba(15, 23, 42, 0.25),
+      var(--aw-shadow-card);
+  }
+
+  /* Primary card — deep steel blue. The site has no token for this exact
+     shade (`--aw-color-surface-dark` is a near-black graphite), so the
+     brand-consistent steel-blue is written literally. Never pure black. */
+  .bizlines__card--primary {
+    background-color: #131c2e;
+    background-image:
+      linear-gradient(160deg, #131c2e 0%, #1a2639 100%),
+      repeating-linear-gradient(to right, rgb(96 165 250 / 5%) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(to bottom, rgb(96 165 250 / 5%) 0 1px, transparent 1px 44px);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+  }
+
+  /* Secondary card — warm engineering paper, never pure white. */
+  .bizlines__card--secondary {
+    background-color: #f8f7f4;
+    background-image:
+      repeating-linear-gradient(to right, rgb(15 76 129 / 4%) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(to bottom, rgb(15 76 129 / 4%) 0 1px, transparent 1px 44px);
+    border: 1px solid #dcdad3;
+  }
+
+  /* Engineering line-work of an industrial blade — a drafting texture. */
+  .bizlines__blueprint {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 21rem;
+    max-width: 72%;
+    height: auto;
+    stroke: #60a5fa;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  /* Annotation text inside the CAD drawing — inherits the site font, never
+     a hardcoded monospace stack. */
+  .bizlines__blueprint-text {
+    stroke: none;
+    fill: currentColor;
+    font-family: var(--font-sans, inherit);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The catalogue card answers with plain blade outlines — same drafting
+     language, one step quieter. */
+  .bizlines__blueprint--light {
+    stroke: #475569;
+    opacity: 0.14;
+    width: 17rem;
+  }
+
+  /* The body block carries a shared minimum height so the spec bar and the
+     CTA of both cards start on the same horizontal line. */
+  .bizlines__body {
+    flex: 1 1 auto;
+    min-height: 12rem;
+    position: relative;
+  }
+
+  .bizlines__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--aw-radius-pill);
+    font-family: var(--aw-font-mono, ui-monospace, monospace);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Pill badge on the light catalogue card — warm paper chip. */
+  .bizlines__card--secondary .bizlines__eyebrow {
+    background-color: #efede8;
+    border: 1px solid #dcdad3;
+    color: #475569;
+  }
+
+  /* Pill badge on the dark engineering card — cold luminous chip. */
+  .bizlines__card--primary .bizlines__eyebrow {
+    background-color: rgba(96, 165, 250, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    color: #93c5fd;
+  }
+
+  .bizlines__eyebrow-dot {
+    opacity: 0.6;
+  }
+
+  .bizlines__title {
+    margin-top: 1rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: #111827;
+  }
+
+  .bizlines__title--dark {
+    color: #f8fafc;
+  }
+
+  .bizlines__text {
+    margin-top: 0.9rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #475569;
+  }
+
+  .bizlines__text--dark {
+    color: #cbd5e1;
+  }
+
+  /* === Monospace engineering spec bar =============================== */
+  .bizlines__specs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.7rem 0.9rem;
+    border-top: 1px solid #dcdad3;
+    border-bottom: 1px solid #dcdad3;
+    border-radius: var(--aw-radius-sm);
+    background-color: transparent;
+  }
+
+  .bizlines__specs--dark {
+    border-top-color: rgba(148, 163, 184, 0.25);
+    border-bottom-color: rgba(148, 163, 184, 0.25);
+    background-color: transparent;
+  }
+
+  .bizlines__spec-item {
+    display: inline-flex;
+    align-items: baseline;
+    margin: 0;
+  }
+
+  /* Engineering nameplate badge — a spec chip, not a bracketed string. */
+  .bizlines__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background-color: rgba(15, 23, 42, 0.04);
+    border: 1px solid rgba(100, 116, 139, 0.25);
+    font-family: var(--aw-font-mono, ui-monospace, monospace);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  /* On the dark card the badge must be explicitly light — it would
+     otherwise inherit the dark page text colour and disappear. */
+  .bizlines__badge--dark {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: #e2e8f0;
+  }
+
+  /* === Bottom actions ============================================== */
+  .bizlines__cta {
+    display: inline-flex;
+    align-self: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--aw-radius-sm);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .bizlines__cta--primary {
+    background-color: var(--aw-color-accent);
+    border-color: var(--aw-color-accent);
+    color: var(--aw-color-text-on-accent);
+  }
+
+  .bizlines__cta--primary:hover {
+    background-color: var(--aw-color-accent-hover);
+    border-color: var(--aw-color-accent-hover);
+    color: var(--aw-color-text-on-accent);
+  }
+
+  .bizlines__cta--secondary {
+    background-color: transparent;
+    border-color: #111827;
+    color: #111827;
+  }
+
+  .bizlines__cta--secondary:hover {
+    background-color: #e9e7e1;
+    border-color: #111827;
+    color: #111827;
+  }
+
+  @media (max-width: 1023px) {
+    .bizlines__body {
+      min-height: 0;
+    }
+  }
+</style>

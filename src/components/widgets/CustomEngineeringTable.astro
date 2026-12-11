@@ -24,14 +24,18 @@ const { table, id } = Astro.props;
     </h2>
   </div>
 
-  <div class="overflow-x-auto rounded-lg border border-slate-200 shadow-sm dark:border-slate-700">
+  {
+    /* Wide engineering tables scroll horizontally on narrow viewports. The
+      first column stays pinned so the reader never loses the row label. */
+  }
+  <div class="spec-table-scroll overflow-x-auto rounded-lg border border-slate-200 shadow-sm dark:border-slate-700">
     <table class="w-full text-left text-sm md:text-base">
       <caption class="sr-only">{table.caption}</caption>
-      <thead class="bg-slate-50 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+      <thead class="border-b border-slate-200 text-muted dark:border-slate-700">
         <tr>
           {
-            table.headers.map((header) => (
-              <th scope="col" class="px-4 py-3 font-semibold">
+            table.headers.map((header, index) => (
+              <th scope="col" class:list={['px-4 py-3 font-semibold', index === 0 && 'spec-table-sticky-col']}>
                 {header}
               </th>
             ))
@@ -44,11 +48,21 @@ const { table, id } = Astro.props;
             <tr class="border-t border-slate-200 align-top dark:border-slate-700">
               {row.map((cell, index) =>
                 index === 0 ? (
-                  <th scope="row" class="px-4 py-4 font-semibold text-slate-900 dark:text-white">
+                  <th scope="row" class:list={['px-4 py-4 font-semibold text-default', 'spec-table-sticky-col']}>
                     {cell}
                   </th>
-                ) : (
+                ) : typeof cell === 'string' ? (
                   <td class="px-4 py-4 text-muted dark:text-slate-300">{cell}</td>
+                ) : (
+                  <td class="px-4 py-4">
+                    <a
+                      href={cell.href}
+                      class="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-primary hover:underline"
+                    >
+                      {cell.text}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </td>
                 )
               )}
             </tr>
@@ -57,6 +71,12 @@ const { table, id } = Astro.props;
       </tbody>
     </table>
   </div>
+
+  {/* Scroll affordance — only meaningful while the table overflows. */}
+  <p class="spec-table-hint mt-2 flex items-center gap-1 text-xs text-muted md:hidden">
+    <span aria-hidden="true">→</span>
+    <span>Scroll the table sideways to read every column.</span>
+  </p>
 
   {
     table.note && (
@@ -83,5 +103,35 @@ const { table, id } = Astro.props;
 
   .spec-table-section tbody th {
     min-width: 11rem;
+  }
+
+  /* The row-label column stays pinned while the table scrolls sideways.
+   * It carries its own opaque background so the zebra stripe does not show
+   * through the pinned cell. */
+  .spec-table-sticky-col {
+    position: sticky;
+    left: 0;
+    background-color: var(--aw-color-bg-page);
+  }
+
+  .spec-table-section tbody tr:nth-child(even) .spec-table-sticky-col {
+    background-color: var(--aw-color-surface-alt);
+  }
+
+  /* Right-edge fade: signals that more columns exist off-screen. The two
+   * layers use `local` / `scroll` attachment so the fade only shows while
+   * there is still content to the right. */
+  .spec-table-scroll {
+    background-image:
+      linear-gradient(to left, var(--aw-color-bg-page), transparent 2.5rem),
+      linear-gradient(to left, var(--aw-color-bg-page) 30%, transparent);
+    background-position:
+      right center,
+      right center;
+    background-repeat: no-repeat;
+    background-size:
+      2.5rem 100%,
+      1.5rem 100%;
+    background-attachment: scroll, local;
   }
 </style>

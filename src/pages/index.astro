@@ -10,12 +10,14 @@ import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features from '~/components/widgets/Features.astro';
 import Steps from '~/components/widgets/Steps.astro';
-import Content from '~/components/widgets/Content.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CustomEngineeringTable from '~/components/widgets/CustomEngineeringTable.astro';
 import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
 import HomeCases from '~/components/widgets/HomeCases.astro';
 import HomeEntityMatrix from '~/components/widgets/HomeEntityMatrix.astro';
+import HomeProduction from '~/components/widgets/HomeProduction.astro';
+import HomeBusinessLines from '~/components/widgets/HomeBusinessLines.astro';
+import HomeDelivery from '~/components/widgets/HomeDelivery.astro';
 
 import {
   HOME_HERO,
@@ -51,9 +53,8 @@ const heroImage = {
   alt: 'CNC cutting head over a flat steel sheet, sparks thrown from the cut line',
 };
 
-const productionImage = HOME_PRODUCTION.image;
-
 const inspectionItems: Item[] = HOME_INSPECTION.items.map((item) => ({
+  number: item.number,
   title: item.title,
   description: item.description,
 }));
@@ -62,10 +63,6 @@ const evidenceItems: Item[] = HOME_EVIDENCE.items.map((item) => ({
   title: item.title,
   description: item.description,
 }));
-
-const deliveryContent = [HOME_DELIVERY.packing, HOME_DELIVERY.documents, HOME_DELIVERY.archive, HOME_DELIVERY.repeat]
-  .map((paragraph) => `<p>${paragraph}</p>`)
-  .join('');
 
 // ─── Shape adapters (no new copy — every string comes from ~/data/_home-page) ─
 const heroActions: CallToAction[] = [
@@ -87,22 +84,24 @@ const trustItems: Item[] = HOME_TRUST_BAR.items.map((item) => ({
   },
 }));
 
-const businessItems: Item[] = HOME_BUSINESS_LINES.lines.map((line) => ({
-  title: line.title,
-  description: `${line.description} ${line.working}`,
-  callToAction: { text: line.cta.label, href: line.cta.href, variant: 'link' },
-}));
-
 const processItems: Item[] = HOME_PROCESS.steps.map((step) => ({
   title: step.title,
   description: step.description,
 }));
 
-const inputItems: Item[] = HOME_INPUTS.items.map((input) => ({ title: input }));
+const inputItems: Item[] = HOME_INPUTS.items.map((input) => ({
+  title: input.title,
+  description: input.description,
+}));
 
-const disciplineItems: Item[] = HOME_DISCIPLINE.items.map((rule) => ({ title: rule }));
-
-const productionItems: Item[] = HOME_PRODUCTION.stages.map((stage) => ({ title: stage }));
+// M6 · The discipline rules are split into a numbered plate: the short
+// leading clause becomes the heading, the remainder of the original
+// sentence the body. Heading + body reproduce the original rule verbatim.
+const disciplineItems: Item[] = HOME_DISCIPLINE.items.map((rule) => ({
+  number: rule.number,
+  title: rule.title,
+  description: rule.sentence,
+}));
 
 const faqItems: Item[] = HOME_FAQ.items.map((item) => ({
   title: item.question,
@@ -120,7 +119,14 @@ const rfqTrustItems = HOME_TRUST_BAR.items.map((item) => item.label);
 const materialTable = {
   caption: HOME_MATERIAL_TABLE.title,
   headers: ['Material', 'Designation', 'Hardness', 'Where it fits', 'Further reading'],
-  rows: HOME_MATERIAL_TABLE.rows.map((row) => [row.material, row.designation, row.hardness, row.use, row.href]),
+  rows: HOME_MATERIAL_TABLE.rows.map((row) => [
+    row.material,
+    row.designation,
+    row.hardness,
+    row.use,
+    // The last column is a link, not the raw path.
+    { text: row.linkLabel, href: row.href },
+  ]),
   note: HOME_MATERIAL_TABLE.intro,
 };
 ---
@@ -137,11 +143,15 @@ const materialTable = {
     groups={HOME_ENTITY_MATRIX.groups}
   />
 
-  <!-- M3 · Two business lines -->
-  <Features id="business-lines" title={HOME_BUSINESS_LINES.title} items={businessItems} columns={2} />
+  <!-- M3 · Two business lines — asymmetric primary / secondary split -->
+  <HomeBusinessLines
+    id="business-lines"
+    title={HOME_BUSINESS_LINES.title}
+    lines={HOME_BUSINESS_LINES.lines}
+  />
 
-  <!-- M2 · Capability trust strip -->
-  <Features id="capability-trust" title={HOME_TRUST_BAR.title} items={trustItems} columns={4} />
+  <!-- M2 · Capability trust strip — five claims, five columns, one row. -->
+  <Features id="capability-trust" title={HOME_TRUST_BAR.title} items={trustItems} columns={5} />
 
   <!-- M7 · Deliverable capability matrix -->
   <CustomEngineeringTable id="capability-matrix" table={HOME_CAPABILITY_TABLE} />
@@ -158,13 +168,13 @@ const materialTable = {
     callToAction={{ text: HOME_CASES.cta.label, href: HOME_CASES.cta.href }}
   />
 
-  <!-- M8 · How production is organised -->
-  <Content
+  <!-- M8 · How production is organised — numbered process timeline -->
+  <HomeProduction
     id="production"
     title={HOME_PRODUCTION.title}
-    subtitle={HOME_PRODUCTION.intro}
-    items={productionItems}
-    image={productionImage}
+    intro={HOME_PRODUCTION.intro}
+    stages={HOME_PRODUCTION.stages}
+    image={HOME_PRODUCTION.image}
   />
 
   <!-- M10 · Inspection records -->
@@ -175,6 +185,7 @@ const materialTable = {
     items={inspectionItems}
     columns={3}
     image={HOME_INSPECTION.image}
+    recordCards
   />
 
   <!-- M16 · Standards, certificates and records -->
@@ -185,28 +196,36 @@ const materialTable = {
     items={evidenceItems}
     columns={3}
     image={HOME_EVIDENCE.image}
+    split
   />
 
   <!-- M4 · How an order starts -->
   <Steps id="order-process" title={HOME_PROCESS.title} items={processItems} />
 
   <!-- M5 · Technical input you can send -->
-  <Features id="technical-input" title={HOME_INPUTS.title} subtitle={HOME_INPUTS.note} items={inputItems} columns={3} />
+  <Features
+    id="technical-input"
+    title={HOME_INPUTS.title}
+    subtitle={HOME_INPUTS.note}
+    items={inputItems}
+    columns={3}
+    stackCards
+  />
 
   <!-- M6 · Specification discipline -->
   <Features id="specification-discipline" title={HOME_DISCIPLINE.title} items={disciplineItems} columns={4} />
 
-  <!-- M11 · Delivery and repeat orders -->
-  <Content
+  <!-- M11 · Delivery and repeat orders — scannable list + workshop image -->
+  <HomeDelivery
     id="delivery"
     title={HOME_DELIVERY.title}
-    content={deliveryContent}
+    points={HOME_DELIVERY.points}
     image={HOME_DELIVERY.image}
-    callToAction={{ text: HOME_DELIVERY.cta.label, href: HOME_DELIVERY.cta.href, variant: 'link' }}
+    cta={HOME_DELIVERY.cta}
   />
 
-  <!-- M12 · FAQ -->
-  <FAQs id="faq" title={HOME_FAQ.title} items={faqItems} columns={1} />
+  <!-- M12 · FAQ — native <details> accordion (zero client JS), first 2 open -->
+  <FAQs id="faq" title={HOME_FAQ.title} items={faqItems} columns={1} collapsible openFirst={2} />
 
   <!-- M13 · RFQ closer -->
   <PrecisionCta

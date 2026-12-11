@@ -209,7 +209,10 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
                           <div class="product-nav-inner">
                             {groups.map((group) => (
                               <section class="product-nav-section" data-kind={group.kind}>
-                                <h2 class="product-nav-heading">{group.label}</h2>
+                                {/* A panel label, not a document heading — it must
+                                    not enter the h1 → h2 outline, which starts
+                                    with the page H1. */}
+                                <p class="product-nav-heading">{group.label}</p>
 
                                 {group.kind === 'shape' ? (
                                   <>

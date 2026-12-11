@@ -52,6 +52,13 @@ export const getPermalink = (slug = '', type = 'page'): string => {
     return slug;
   }
 
+  // A hash fragment must never take part in the trailing-slash logic: the
+  // slash belongs to the path, the fragment stays at the very end
+  // (`/solutions/#printing-packaging`, never `/solutions#printing-packaging/`).
+  const hashIndex = slug.indexOf('#');
+  const hash = hashIndex >= 0 ? slug.slice(hashIndex) : '';
+  const path = hashIndex >= 0 ? slug.slice(0, hashIndex) : slug;
+
   switch (type) {
     case 'home':
       permalink = getHomePermalink();
@@ -62,28 +69,28 @@ export const getPermalink = (slug = '', type = 'page'): string => {
       break;
 
     case 'asset':
-      permalink = getAsset(slug);
+      permalink = getAsset(path);
       break;
 
     case 'category':
-      permalink = createPath(CATEGORY_BASE, trimSlash(slug));
+      permalink = createPath(CATEGORY_BASE, trimSlash(path));
       break;
 
     case 'tag':
-      permalink = createPath(TAG_BASE, trimSlash(slug));
+      permalink = createPath(TAG_BASE, trimSlash(path));
       break;
 
     case 'post':
-      permalink = createPath(trimSlash(slug));
+      permalink = createPath(trimSlash(path));
       break;
 
     case 'page':
     default:
-      permalink = createPath(slug);
+      permalink = createPath(path);
       break;
   }
 
-  return definitivePermalink(permalink);
+  return definitivePermalink(permalink) + hash;
 };
 
 /** */

@@ -32,12 +32,24 @@ export interface ClusterFaq {
   description: string;
 }
 
+/**
+ * A table cell that carries a link. The renderer draws it as a clickable
+ * label instead of plain text, so a table column can act as the call to
+ * action without repeating the URL as visible copy.
+ */
+export interface ClusterTableLink {
+  /** Visible label. */
+  text: string;
+  /** Target path. */
+  href: string;
+}
+
 /** A dense engineering table (headers + rows). */
 export interface ClusterTable {
   /** Visible table title, also used as the screen-reader caption. */
   caption: string;
   headers: ReadonlyArray<string>;
-  rows: ReadonlyArray<ReadonlyArray<string>>;
+  rows: ReadonlyArray<ReadonlyArray<string | ClusterTableLink>>;
   /**
    * Optional note rendered under the table. Used to qualify the figures in it —
    * the tolerance and surface-finish values are typical engineering references,

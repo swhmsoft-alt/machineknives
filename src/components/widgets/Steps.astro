@@ -26,7 +26,12 @@ const hasBgSlot = Astro.slots.has('bg');
 const effectiveBg = hasBgSlot ? bg : defaultBg;
 ---
 
-<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-5xl steps-section ${classes?.container ?? ''}`} bg={effectiveBg}>
+<WidgetWrapper
+  id={id}
+  isDark={isDark}
+  containerClass={`max-w-7xl steps-section ${classes?.container ?? ''}`}
+  bg={effectiveBg}
+>
   <div class:list={['flex flex-col gap-8 md:gap-12', { 'md:flex-row-reverse': isReversed }, { 'md:flex-row': image }]}>
     <div class:list={['md:py-4 md:self-center', { 'md:basis-1/2': image }, { 'w-full': !image }]}>
       <Headline
@@ -71,13 +76,36 @@ const effectiveBg = hasBgSlot ? bg : defaultBg;
    * itself paints dark and any text that the wrapper doesn't auto-flip
    * (Tagline, etc.) reads against the navy.
    */
-  .steps-bg {
+  /* Injected via WidgetWrapper's `bg` slot with `set:html` — no scope
+   * attribute, so the rule must be global. */
+  :global(.steps-bg) {
     background: var(--aw-gradient-deep);
   }
 
-  .steps-section :global(.text-default),
-  .steps-section :global(.text-muted) {
+  /* `steps-section` is passed as a container class into WidgetWrapper, so it
+   * lives in the wrapper's scope, not this component's.
+
+   * The container carries BOTH `steps-section` and the `text-default`
+   * utility, so the colour flip must target the element itself — a
+   * descendant selector (`.steps-section .text-default`) never matches it.
+   * That mismatch was why the section title and the step headings kept the
+   * light-background text token and vanished against the navy background. */
+  :global(.steps-section.text-default),
+  :global(.steps-section) {
     color: var(--aw-color-text-on-dark);
-    opacity: 0.88;
+  }
+
+  /* Secondary copy stays clearly readable on navy: muted white at full
+   * opacity (no extra fade), which keeps every line above WCAG AA. */
+  :global(.steps-section) :global(.text-muted) {
+    color: var(--aw-color-text-on-dark-muted);
+    opacity: 1;
+  }
+
+  /* Section title and every step heading read in full-contrast white. */
+  :global(.steps-section) :global(.text-heading),
+  :global(.steps-section) :global(.steps-item__title) {
+    color: var(--aw-color-text-on-dark);
+    opacity: 1;
   }
 </style>

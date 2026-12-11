@@ -65,6 +65,8 @@ export interface HomeBusinessLine {
   description: string;
   /** How the line is executed. */
   working: string;
+  /** Compact engineering metrics shown in the card's monospace spec bar. */
+  metrics: ReadonlyArray<string>;
   /** CTA into the line. */
   cta: HomeCta;
 }
@@ -93,14 +95,32 @@ export interface HomeProcess {
   steps: ReadonlyArray<HomeProcessStep>;
 }
 
+/** One accepted technical input (M5). */
+export interface HomeInputItem {
+  /** Short, equal-length card heading. */
+  title: string;
+  /** Minimum information set the buyer has to submit. */
+  description: string;
+}
+
 /** Accepted technical input (M5). */
 export interface HomeInputs {
   /** Section heading (H2). */
   title: string;
   /** Accepted input types. */
-  items: ReadonlyArray<string>;
+  items: ReadonlyArray<HomeInputItem>;
   /** Note covering the case where the original drawing is unavailable. */
   note: string;
+}
+
+/** One specification-discipline rule (M6). */
+export interface HomeDisciplineRule {
+  /** Ordinal marker (01 / 02 / …) shown as a spec-plate index. */
+  number: string;
+  /** Short leading clause of the rule — an exact prefix of `sentence`. */
+  title: string;
+  /** The complete rule, word for word. */
+  sentence: string;
 }
 
 /** Specification discipline (M6). */
@@ -108,7 +128,7 @@ export interface HomeDiscipline {
   /** Section heading (H2). */
   title: string;
   /** The discipline rules. */
-  items: ReadonlyArray<string>;
+  items: ReadonlyArray<HomeDisciplineRule>;
 }
 
 /** One row of the deliverable capability matrix (M7). */
@@ -135,14 +155,28 @@ export interface HomeCapabilityMatrix {
   rows: ReadonlyArray<HomeCapabilityRow>;
 }
 
+/**
+ * One production stage (M8).
+ *
+ * `title` is the stage name shown in the timeline badge row; `description`
+ * is the short engineering note that explains what the stage actually does
+ * on the shop floor.
+ */
+export interface HomeProductionStage {
+  /** Stage name (H3). */
+  title: string;
+  /** One-line engineering description of the stage. */
+  description: string;
+}
+
 /** Typical production stages (M8). */
 export interface HomeProduction {
   /** Section heading (H2). */
   title: string;
   /** Note that the real route follows the approved definition. */
   intro: string;
-  /** Typical process stages. */
-  stages: ReadonlyArray<string>;
+  /** Typical process stages, in route order. */
+  stages: ReadonlyArray<HomeProductionStage>;
   /** Image slot for the production line. */
   image: HomeImage;
 }
@@ -197,7 +231,7 @@ export interface HomeInspection {
   /** Intro line stating what the records prove. */
   intro: string;
   /** Inspection records shipped with every batch. */
-  items: ReadonlyArray<{ title: string; description: string }>;
+  items: ReadonlyArray<{ number: string; title: string; description: string }>;
   /** Image slot for the inspection section. */
   image: HomeImage;
   /** CTA linking to the quality process page. */
@@ -218,10 +252,24 @@ export interface HomeImage {
   class?: string;
 }
 
+/** One delivery statement: a short scannable heading plus the body text. */
+export interface HomeDeliveryPoint {
+  /** Scannable sub-heading (H3). */
+  heading: string;
+  /** Body paragraph — the original wording, unchanged. */
+  text: string;
+}
+
 /** Delivery and repeat orders (M11). */
 export interface HomeDelivery {
   /** Section heading (H2). */
   title: string;
+  /**
+   * The four statements in presentation order: packing, documents, archive,
+   * repeat. Single source of truth for both the flat fields below and the
+   * structured list rendered by the delivery widget.
+   */
+  points: ReadonlyArray<HomeDeliveryPoint>;
   /** Packing statement. */
   packing: string;
   /** What is archived against an order. */
@@ -275,6 +323,8 @@ export interface HomeMaterialTable {
     hardness: string;
     use: string;
     href: string;
+    /** Readable label for the "Further reading" link. */
+    linkLabel: string;
   }>;
 }
 
@@ -390,12 +440,14 @@ export const HOME_BUSINESS_LINES: HomeBusinessLines = {
         'Non-standard geometry, special materials, special tolerances, prototypes, and discontinued parts rebuilt to an approved definition.',
       working:
         'We propose the manufacturing definition, you approve it, and production follows it — with the inspection records that prove it.',
+      metrics: ['MOQ: 1 PC', 'DFM Definition', 'CMM & 3.1 MTC'],
       cta: { label: 'Send Your Drawing', href: '/contact/' },
     },
     {
       title: 'Standard blades',
       description: 'Existing specifications in production: 7 blade shapes, 13 industry applications.',
       working: 'Identify the blade by specification, then repeat the order by part number without describing it again.',
+      metrics: ['7 Blade Shapes', '13 Industries', 'Part-No. Reorder'],
       cta: { label: 'Browse Standard Blades', href: '/products/' },
     },
   ],
@@ -435,18 +487,58 @@ export const HOME_PROCESS: HomeProcess = {
 /** Accepted technical input (M5). */
 export const HOME_INPUTS: HomeInputs = {
   title: 'What technical input you can send',
-  items: ['A complete drawing', 'An incomplete drawing', 'A part number with available technical documentation'],
+  items: [
+    {
+      title: 'Complete drawing',
+      description:
+        'PDF, DWG, or STEP files with full dimensions, material grade, hardness, and tolerances — ready for direct DFM review and quoting.',
+    },
+    {
+      title: 'Incomplete drawing',
+      description:
+        'Sketches or legacy prints missing tolerances or heat-treatment specs. We propose the missing manufacturing parameters for your sign-off.',
+    },
+    {
+      title: 'Part number or sample',
+      description:
+        'OEM part numbers, machine model info, or a worn physical blade. We recover the profile and dimensions to issue a buildable drawing.',
+    },
+  ],
   note: 'If the original drawing is unavailable, we first assess whether sufficient technical information exists to establish a manufacturing definition. Production only proceeds after your approval.',
 };
 
-/** Specification discipline (M6). */
+/**
+ * Specification discipline (M6).
+ *
+ * Each rule is split into a short leading clause (the heading) and the
+ * remainder of the original sentence (the body). Read together, heading +
+ * body reproduce the original rule word for word — nothing was reworded,
+ * reordered or removed; the sentence was only re-layered so the heading is
+ * not a full paragraph.
+ */
 export const HOME_DISCIPLINE: HomeDiscipline = {
   title: 'Specification discipline',
   items: [
-    'We do not change your specification without your written approval.',
-    'We do not substitute a different material or hardness to hit a price.',
-    'We do not enter production before the definition is approved.',
-    'We do not provide your blade design — your drawing remains the functional design.',
+    {
+      number: '01',
+      title: 'We do not change your specification',
+      sentence: 'without your written approval.',
+    },
+    {
+      number: '02',
+      title: 'We do not substitute a different material or hardness',
+      sentence: 'to hit a price.',
+    },
+    {
+      number: '03',
+      title: 'We do not enter production',
+      sentence: 'before the definition is approved.',
+    },
+    {
+      number: '04',
+      title: 'We do not provide your blade design',
+      sentence: 'your drawing remains the functional design.',
+    },
   ],
 };
 
@@ -510,7 +602,10 @@ export const HOME_CAPABILITY_TABLE: ClusterTable = {
       row.condition,
       row.evidence,
       row.value ?? 'Confirmed on request',
-      row.cta.label,
+      // The Action column is the table's conversion path — it must be
+      // clickable, not plain text. Label and href both come from the
+      // matrix row itself, so no copy is introduced here.
+      { text: row.cta.label, href: row.cta.href },
     ]),
     ['Basis of the listed ranges', HOME_CAPABILITY_MATRIX.intro, '', '', ''],
   ],
@@ -521,7 +616,32 @@ export const HOME_PRODUCTION: HomeProduction = {
   title: 'How production is organised',
   intro:
     'Typical process stages. The route actually followed is the one your approved definition requires — material, thickness, hardness and geometry decide the sequence.',
-  stages: ['Sawing', 'Rough grinding', 'Heat treatment', 'Finish grinding', 'Inspection', 'Edge finishing'],
+  stages: [
+    {
+      title: 'Sawing',
+      description: 'Blanking tool steel bar or plate stock to rough dimensional allowance.',
+    },
+    {
+      title: 'Rough grinding',
+      description: 'Establishing parallel reference faces and removing mill scale prior to hardening.',
+    },
+    {
+      title: 'Heat treatment',
+      description: 'Controlled vacuum quenching, cryogenic hold, and tempering to target HRC.',
+    },
+    {
+      title: 'Finish grinding',
+      description: 'Precision CNC grinding of OD, bore, flatness, and bevel geometry.',
+    },
+    {
+      title: 'Inspection',
+      description: 'In-process and final CMM dimensional verification plus Rockwell hardness mapping.',
+    },
+    {
+      title: 'Edge finishing',
+      description: 'Micro-honing, deburring, and optional PVD/DLC surface coating before packing.',
+    },
+  ],
   image: {
     src: '/images/services/manufacturing-service-operations.webp',
     alt: 'Production operator in a blue uniform with a clipboard recording inspection data between storage racks and industrial machines',
@@ -641,31 +761,37 @@ export const HOME_INSPECTION: HomeInspection = {
     'The inspection record is what separates a supplier who made a part from a supplier who made the right part. These documents are issued per batch and describe the same individual blades that ship in the box.',
   items: [
     {
+      number: 'RECORD 01',
       title: 'CMM dimensional report',
       description:
         'Every dimension written on the approved drawing is measured on a coordinate measuring machine and reported against the approved tolerance — flatness, parallelism, bore position, run-out and thickness, not only the dimensions that were convenient to check.',
     },
     {
+      number: 'RECORD 02',
       title: 'Rockwell hardness map',
       description:
         'Readings are taken across the section rather than at a single point, and logged against the same traveller as the dimensional report, so the hardness map and the CMM report describe the same individual blade.',
     },
     {
+      number: 'RECORD 03',
       title: 'EN 10204 3.1 mill certificate',
       description:
         'Material certification is issued per heat and shipped with the batch, identifying the grade and the chemical composition that was actually used for your parts.',
     },
     {
+      number: 'RECORD 04',
       title: 'Coating adhesion record',
       description:
         'PVD and DLC coating thickness and adhesion are verified to VDI 3198 before the batch is released. A coating that cannot pass that test is stripped and re-deposited, or the batch is held.',
     },
     {
+      number: 'RECORD 05',
       title: 'Approved manufacturing definition',
       description:
         'The signed drawing, the DFM note and the heat treatment programme are archived against the order, so a repeat order is built against the same controlled documents rather than re-engineered from scratch.',
     },
     {
+      number: 'RECORD 06',
       title: 'Assembly and balance records',
       description:
         'Where the part is a set — a rotor knife with its bed knife, a shear blade pair, a bush and spacer kit — the matching and dynamic balance records are issued with the shipment.',
@@ -690,6 +816,26 @@ export const HOME_DELIVERY: HomeDelivery = {
     'Order again by part number — the definition, the quotation history and the inspection records are on file, so you do not describe the part again.',
   documents:
     'The box travels with the CMM report, the hardness map, the EN 10204 3.1 certificate and the packing list, so the evidence arrives with the part rather than in a separate email.',
+  // Presentation order: packing → documents → archive → repeat. Each body text
+  // is the wording above, verbatim; only the scannable headings are added.
+  points: [
+    {
+      heading: 'Edge-protected individual packing',
+      text: 'Each blade is packed in its own sleeve with the edge protected, and the set is boxed and labelled with the part number and the batch reference. Nothing is stacked edge-to-edge.',
+    },
+    {
+      heading: 'Inspection records shipped in the box',
+      text: 'The box travels with the CMM report, the hardness map, the EN 10204 3.1 certificate and the packing list, so the evidence arrives with the part rather than in a separate email.',
+    },
+    {
+      heading: 'Controlled revision & process archiving',
+      text: 'Repeat orders are archived against the approved manufacturing definition, its revision, the material and heat treatment requirements, the inspection record and the part number.',
+    },
+    {
+      heading: 'One-step reorder by part number',
+      text: 'Order again by part number — the definition, the quotation history and the inspection records are on file, so you do not describe the part again.',
+    },
+  ],
   image: {
     src: '/images/about/manufacturing-facility-overview.webp',
     alt: 'CNC machine shop aisle with machining centres on both sides and two workers in blue uniforms at a machine control panel',
@@ -868,6 +1014,7 @@ export const HOME_MATERIAL_TABLE: HomeMaterialTable = {
       hardness: 'HRC 58–62',
       use: 'Default grade for paper, film and foil slitting — balanced wear resistance and toughness.',
       href: '/custom/materials-metallurgy/d2-vs-dc53-vs-m2/',
+      linkLabel: 'Compare D2, DC53 and M2',
     },
     {
       material: 'SKD11 / DC53',
@@ -875,6 +1022,7 @@ export const HOME_MATERIAL_TABLE: HomeMaterialTable = {
       hardness: 'HRC 58–62',
       use: 'Thin gauges below 1 mm — the finer carbide distribution reduces chipping risk.',
       href: '/custom/materials-metallurgy/d2-vs-dc53-vs-m2/',
+      linkLabel: 'Compare D2, DC53 and M2',
     },
     {
       material: 'M2 HSS',
@@ -882,6 +1030,7 @@ export const HOME_MATERIAL_TABLE: HomeMaterialTable = {
       hardness: 'HRC 60–64',
       use: 'Hot edges and abrasive feedstock — granulator rotors and high-speed slitting.',
       href: '/custom/materials-metallurgy/d2-vs-dc53-vs-m2/',
+      linkLabel: 'Compare D2, DC53 and M2',
     },
     {
       material: 'H13',
@@ -889,6 +1038,7 @@ export const HOME_MATERIAL_TABLE: HomeMaterialTable = {
       hardness: 'HRC 50–54',
       use: 'Where shear heat builds up — high-speed guillotines and abrasive plate cutting.',
       href: '/custom/materials-metallurgy/d2-vs-dc53-vs-m2/',
+      linkLabel: 'Compare D2, DC53 and M2',
     },
     {
       material: '6CrW2Si',
@@ -896,6 +1046,7 @@ export const HOME_MATERIAL_TABLE: HomeMaterialTable = {
       hardness: 'HRC 54–58',
       use: 'Shock-resistant grade for swing-beam shears cutting thicker mild-steel and stainless plate.',
       href: '/custom/materials-metallurgy/d2-vs-dc53-vs-m2/',
+      linkLabel: 'Compare D2, DC53 and M2',
     },
     {
       material: 'Tungsten carbide',
@@ -903,6 +1054,7 @@ export const HOME_MATERIAL_TABLE: HomeMaterialTable = {
       hardness: 'HRA 89–92',
       use: 'The most abrasive feedstocks — typically 8–10× the edge life of HSS.',
       href: '/custom/materials-metallurgy/tungsten-carbide-blades/',
+      linkLabel: 'Tungsten carbide blades',
     },
   ],
 };
@@ -911,37 +1063,27 @@ export const HOME_MATERIAL_TABLE: HomeMaterialTable = {
 export const HOME_EVIDENCE: HomeEvidence = {
   title: 'Standards, certificates and records',
   intro:
-    'The commitments below are written into the manufacturing definition and the inspection record. They are checked against the batch before it is released, not promised in a brochure.',
+    'The standards below define how the work is governed: the quality system, the steel grades, the traceability type and the verification methods. Each one is written into the manufacturing definition and the inspection record.',
   items: [
     {
-      title: 'EN 10204 3.1 material certificates',
+      title: 'ISO 9001 quality management',
       description:
-        'Issued per heat and shipped with the batch, identifying the grade and the composition of the steel actually used for your parts.',
+        'Contract review, heat-treatment routing, calibration, and non-conformance holds are governed under controlled quality procedures.',
     },
     {
-      title: 'ASTM A681 / ISO 4957 tool steel grades',
+      title: 'ASTM A681 & ISO 4957 steels',
       description:
-        'D2, SKD11, M2 and H13 are sourced and certified against the international tool-steel standards, so a grade on the certificate means the same thing in your receiving inspection.',
+        'Tool steel grades are sourced and verified against international metallurgical standards so chemical and mechanical baselines match your receiving specs.',
     },
     {
-      title: 'VDI 3198 coating adhesion verification',
+      title: 'EN 10204 3.1 traceability',
       description:
-        'PVD and DLC coating adhesion and thickness are verified per batch. A coating that cannot pass the test is stripped and re-deposited, or the batch is held.',
+        'Every batch links back to its specific melt heat number, providing verified chemical composition and mill test records upon delivery.',
     },
     {
-      title: 'CMM report on every specified dimension',
+      title: 'VDI 3198 & ISO 1940 verification',
       description:
-        'Flatness, parallelism, bore position, run-out and thickness are measured and reported against the approved drawing, with the report issued alongside the parts.',
-    },
-    {
-      title: 'Rockwell hardness mapping',
-      description:
-        'Readings across the section, not a single point, so the record shows whether the part was hardened through or only at the edge.',
-    },
-    {
-      title: 'Dynamic balancing for rotor and knife sets',
-      description:
-        'Rotors and matched knife sets are dynamically balanced before dispatch — an out-of-balance assembly is a bearing problem and a safety event, not a sorting job.',
+        'PVD/DLC coating adhesion is tested to VDI 3198 standards, while high-speed rotor sets are balanced to ISO 1940 grades prior to release.',
     },
   ],
   image: {

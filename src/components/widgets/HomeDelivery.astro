@@ -1,0 +1,78 @@
+---
+/**
+ * HomeDelivery — the M11 delivery-and-repeat-orders block on the homepage.
+ *
+ * The four delivery statements are rendered as a scannable list: each one
+ * carries a short heading above the original paragraph, so a buyer can grab
+ * the point without reading the wall. Headings are the only new copy; the
+ * body wording is unchanged.
+ *
+ * Layout: two equal columns on desktop (list left, workshop image right),
+ * vertically centred, stacked on mobile (text first, image second).
+ * Pure static HTML/CSS — zero client JS.
+ */
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import Image from '~/components/common/Image.astro';
+import type { HomeDeliveryPoint } from '~/data/_home-page';
+
+interface Props {
+  id?: string;
+  title: string;
+  points: ReadonlyArray<HomeDeliveryPoint>;
+  image: { src: string; alt: string; width: number; height: number };
+  cta: { label: string; href: string };
+}
+
+const { id, title, points, image, cta } = Astro.props;
+---
+
+<WidgetWrapper id={id} containerClass="max-w-7xl mx-auto">
+  <Headline
+    title={title}
+    classes={{
+      container: 'max-w-xl sm:mx-auto lg:max-w-2xl',
+      title: 'text-4xl md:text-5xl font-bold tracking-tighter mb-4 font-heading',
+    }}
+  />
+
+  <div class="mx-auto max-w-7xl p-4 md:px-8">
+    <div class="md:flex md:items-center md:gap-16">
+      <div class="md:basis-1/2">
+        <ul class="m-0 list-none p-0 flex flex-col gap-[1.125rem]">
+          {
+            points.map((point) => (
+              <li>
+                <h3 class="font-heading text-lg font-bold leading-6 text-default">{point.heading}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-muted dark:text-slate-400">{point.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <a
+          href={cta.href}
+          class="mt-8 inline-flex min-h-[40px] items-center gap-1.5 font-medium text-primary hover:underline"
+        >
+          {cta.label}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-10 md:mt-0 md:basis-1/2">
+        <div class="relative m-auto max-w-4xl">
+          <Image
+            class="mx-auto w-full rounded-lg bg-gray-500 shadow-lg"
+            width={500}
+            height={500}
+            widths={[400, 768]}
+            sizes="(max-width: 768px) 100vw, 432px"
+            layout="constrained"
+            format="webp"
+            {...image}
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</WidgetWrapper>

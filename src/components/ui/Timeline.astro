@@ -22,39 +22,80 @@ const {
 
 {
   items && items.length > 0 && (
-    <div class={containerClass}>
+    /* Semantic ordered list: the browser exposes the 01–06 sequence to
+       assistive technology, and the grid turns the former single vertical
+       strip into a compact card matrix. Static HTML only, no JS. */
+    <ol class={twMerge('steps-list list-none m-0 p-0 grid gap-6 sm:grid-cols-2 lg:grid-cols-3', containerClass)}>
       {items.map(({ title, description, icon, classes: itemClasses = {} }, index = 0) => (
-        <div
+        <li
           class={twMerge(
-            'flex intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
+            'steps-item intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
             panelClass,
             itemClasses?.panel
           )}
         >
-          <div class="flex flex-col items-center mr-4 rtl:mr-0 rtl:ml-4">
-            <div>
-              <div class="flex items-center justify-center">
-                {(icon || defaultIcon) && (
-                  <Icon
-                    name={icon || defaultIcon}
-                    class={twMerge('w-10 h-10 p-2 rounded-full border-2', defaultIconClass, itemClasses?.icon)}
-                  />
-                )}
-              </div>
-            </div>
-            {index !== items.length - 1 && <div class="w-px h-full bg-black/10 dark:bg-slate-400/50" />}
+          <div class="steps-item__marker">
+            <span class="steps-item__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            {(icon || defaultIcon) && (
+              <Icon
+                name={icon || defaultIcon}
+                class={twMerge('w-8 h-8 p-1.5 rounded-full border-2', defaultIconClass, itemClasses?.icon)}
+              />
+            )}
           </div>
-          <div class={`pt-1 ${index !== items.length - 1 ? 'pb-8' : ''}`}>
-            {title && <p class={twMerge('text-xl font-bold', titleClass, itemClasses?.title)} set:html={title} />}
+          <div class="steps-item__body">
+            {/* A step title is a real sub-heading: it must appear in the
+                document outline as an h3 under the section h2. */}
+            {title && <h3 class={twMerge('steps-item__title text-xl font-bold', titleClass, itemClasses?.title)} set:html={title} />}
             {description && (
               <p
-                class={twMerge('text-muted mt-2', descriptionClass, itemClasses?.description)}
+                class={twMerge('steps-item__description text-muted mt-2', descriptionClass, itemClasses?.description)}
                 set:html={description}
               />
             )}
           </div>
-        </div>
+        </li>
       ))}
-    </div>
+    </ol>
   )
 }
+
+<style>
+  /* === Steps grid cards =================================================
+   * The six order stages read as a compact 3 x 2 matrix on the desktop and
+   * fold to two / one column on smaller viewports. The number plate is the
+   * only visual anchor; the hairline border keeps the card definition
+   * without introducing a second background colour.
+   */
+  .steps-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--aw-color-border-on-dark);
+    border-left: 2px solid var(--aw-color-accent);
+    border-radius: var(--aw-radius-card);
+  }
+
+  .steps-item__marker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  /* Ordinal plate: 01 … 06 in tabular numerals so the stage order is
+   * readable at a glance. */
+  .steps-item__number {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.12em;
+    color: var(--aw-color-text-on-dark);
+  }
+
+  .steps-item__title {
+    margin-top: 0.25rem;
+    line-height: 1.35;
+  }
+</style>

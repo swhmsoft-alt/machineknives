@@ -14,6 +14,27 @@ const {
   columns = 2,
   defaultIcon,
   image,
+  /**
+   * Stack the card content vertically, top-aligned, so cards read as a
+   * three-tier hierarchy (index / heading / body) instead of a title-only
+   * row. Off by default — existing sections keep their current layout.
+   */
+  stackCards = false,
+  /**
+   * Split layout: image on the left, cards in a 2-column grid on the right.
+   * Used by the homepage standards block so the section no longer stacks a
+   * full-width picture on top of a row of cards. Below `lg` the split
+   * collapses back to a vertical stack automatically.
+   */
+  split = false,
+  /**
+   * Record-card variant: the picture becomes a wide banner (21/9, capped at
+   * 360 px) so the heading, the picture and the first card row stay inside
+   * one screen; the grid becomes a semantic <ul>/<li> list with a numbered
+   * marker above every title and a uniform heading height, so the body copy
+   * of all cards starts on one baseline. Pure static HTML/CSS.
+   */
+  recordCards = false,
 
   id,
   isDark = false,
@@ -22,23 +43,117 @@ const {
 } = Astro.props;
 
 const columnsClass =
-  columns === 4
-    ? 'lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2'
-    : columns === 3
-      ? 'lg:grid-cols-3 sm:grid-cols-2'
-      : columns === 2
-        ? 'sm:grid-cols-2'
-        : '';
+  columns === 5
+    ? 'feature-grid-5'
+    : columns === 4
+      ? 'lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2'
+      : columns === 3
+        ? 'lg:grid-cols-3 sm:grid-cols-2'
+        : columns === 2
+          ? 'sm:grid-cols-2'
+          : '';
+
+// A five-column strip needs more room than the default 5xl container,
+// otherwise every card is squeezed to ~170 px and long words touch the
+// card border. The grid itself reflows by auto-fit, so the extra width
+// never forces a too-narrow column on a mid-size screen.
+const containerWidth = columns === 5 ? 'max-w-7xl' : 'max-w-5xl';
+
+// In the split layout the picture fills its own column, so the centred
+// `max-w-md` sizing carried by the data layer must not be applied.
+const imageProps =
+  split && image && typeof image !== 'string'
+    ? { ...image, class: 'h-full w-full object-cover' }
+    : image;
 ---
 
-<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-5xl features-section ${classes?.container ?? ''}`} bg={bg}>
+<WidgetWrapper
+  id={id}
+  isDark={isDark}
+  containerClass={`${containerWidth} features-section ${classes?.container ?? ''}`}
+  bg={bg}
+>
   <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
 
   {
-    image && (
+    split && image && (
+      <div class="features-split mt-10 lg:grid lg:grid-cols-12 lg:items-start lg:gap-10">
+        <div class="features-split__media aspect-[4/3] overflow-hidden rounded-lg shadow-lg lg:col-span-5">
+          {typeof image === 'string' ? (
+            <Fragment set:html={image} />
+          ) : (
+            <Image
+              class="h-full w-full object-cover"
+              widths={[400, 768]}
+              sizes="(max-width: 1024px) 100vw, 420px"
+              layout="cover"
+              format="webp"
+              {...imageProps}
+            />
+          )}
+        </div>
+        <div class="features-split__cards grid gap-5 sm:grid-cols-2 lg:col-span-7">
+          {items.map(({ title: itemTitle, number, description, icon, callToAction }) => (
+            <div
+              class:list={[
+                'feature-card feature-card--column h-full intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
+              ]}
+            >
+              <div class="mt-0.5 flex-1">
+                {number && <p class="font-mono text-xs tabular-nums tracking-[0.18em] text-muted">{number}</p>}
+                {itemTitle && (
+                  <h3
+                    class:list={[
+                      { 'mt-2': number },
+                      'features-split__title text-lg font-bold leading-snug',
+                    ]}
+                  >
+                    {itemTitle}
+                  </h3>
+                )}
+                {description && (
+                  <p
+                    class:list={[
+                      { 'mt-3': itemTitle },
+                      'text-sm text-muted',
+                    ]}
+                    set:html={description}
+                  />
+                )}
+                {callToAction && (
+                  <div class:list={[{ 'mt-3': itemTitle || description }]}>
+                    <Button variant="link" {...callToAction} class="inline-flex min-h-[40px] items-center" />
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  {
+    !split && image && (
       <div class="mx-auto mb-10 max-w-4xl">
         {typeof image === 'string' ? (
           <Fragment set:html={image} />
+        ) : recordCards ? (
+          /* Banner crop: the picture keeps its full width but is cropped to a
+           * 21/9 strip (capped at 360 px), so the heading, the picture and the
+           * first card row fit into one screen instead of pushing the cards
+           * to the next one. */
+          <div class="overflow-hidden rounded-lg shadow-lg" style="aspect-ratio: 21 / 9; max-height: 360px;">
+            <Image
+              class="rounded-lg shadow-lg"
+              style="height: 100%; width: 100%; object-fit: cover; object-position: center;"
+              widths={[400, 768, 1200]}
+              sizes="(max-width: 768px) 100vw, 896px"
+              layout="constrained"
+              format="webp"
+              {...image}
+            />
+          </div>
         ) : (
           <Image
             class="w-full rounded-lg shadow-lg"
@@ -54,25 +169,110 @@ const columnsClass =
   }
 
   {
-    items.length > 0 && (
-      <div class:list={['grid mx-auto gap-6 md:gap-8', columnsClass]}>
-        {items.map(({ title: itemTitle, description, icon, callToAction }) => (
-          <div class="feature-card intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
-            <div class="flex flex-row max-w-none">
-              {(icon || defaultIcon) && (
-                <div class="flex justify-center feature-icon-wrap">
-                  <Icon
-                    name={icon || defaultIcon}
-                    class="feature-icon"
-                  />
+    items.length > 0 && !split && recordCards && (
+      /* Record-card variant: a semantic list of inspection records. Every
+       * entry carries a RECORD nn marker above its title, and the title box
+       * keeps a fixed minimum height so all body copy of a row starts on one
+       * baseline. Grid items stretch, so the cards of a row stay equal in
+       * height. */
+      <ul class:list={['features-records grid mx-auto gap-6 md:gap-8', columnsClass]}>
+        {items.map(({ title: itemTitle, number, description, icon, callToAction }) => (
+          <li
+            class:list={[
+              'feature-card feature-card--column feature-card--record intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
+            ]}
+          >
+            <div class="mt-0.5 flex-1">
+              {number && (
+                <p class="font-mono text-xs uppercase tabular-nums tracking-[0.18em] text-muted">{number}</p>
+              )}
+              {itemTitle && (
+                <h3
+                  class:list={[
+                    { 'mt-2': number },
+                    'feature-card--record-title text-xl md:text-[1.3rem] font-bold leading-snug',
+                  ]}
+                >
+                  {itemTitle}
+                </h3>
+              )}
+              {description && (
+                <p
+                  class:list={[
+                    { 'mt-3': itemTitle },
+                    'text-muted',
+                  ]}
+                  set:html={description}
+                />
+              )}
+              {callToAction && (
+                <div class:list={[{ 'mt-3': itemTitle || description }]}>
+                  <Button variant="link" {...callToAction} class="inline-flex min-h-[40px] items-center" />
                 </div>
               )}
-              <div class="mt-0.5 flex-1">
-                {itemTitle && <h3 class="text-xl md:text-[1.3rem] font-bold">{itemTitle}</h3>}
-                {description && <p class:list={[{ 'mt-3': itemTitle }, 'text-muted']} set:html={description} />}
+            </div>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    items.length > 0 && !split && !recordCards && (
+      <div class:list={['grid mx-auto gap-6 md:gap-8', columnsClass]}>
+        {items.map(({ title: itemTitle, number, description, icon, callToAction }) => (
+          <div
+            class:list={[
+              'feature-card intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
+              { 'feature-card--stack': columns === 5 },
+              { 'feature-card--column': stackCards },
+            ]}
+          >
+            <div
+              class:list={[
+                'flex flex-row max-w-none',
+                { 'flex-1': columns === 5 },
+                { 'flex-col': stackCards },
+              ]}
+            >
+              {(icon || defaultIcon) && (
+                <div class="flex justify-center feature-icon-wrap">
+                  <Icon name={icon || defaultIcon} class="feature-icon" />
+                </div>
+              )}
+              <div
+                class:list={[
+                  'mt-0.5 flex-1',
+                  { 'flex flex-col': columns === 5 || stackCards },
+                ]}
+              >
+                {number && <p class="font-mono text-xs tabular-nums tracking-[0.18em] text-muted">{number}</p>}
+                {itemTitle && (
+                  <h3
+                    class:list={[
+                      { 'mt-2': number },
+                      'text-xl md:text-[1.3rem] font-bold leading-snug',
+                      { 'feature-card-title': columns === 5 },
+                    ]}
+                  >
+                    {itemTitle}
+                  </h3>
+                )}
+                {description && (
+                  <p
+                    class:list={[
+                      { 'mt-3': itemTitle },
+                      'text-muted',
+                      { 'grow': columns === 5 },
+                    ]}
+                    set:html={description}
+                  />
+                )}
                 {callToAction && (
                   <div class:list={[{ 'mt-3': itemTitle || description }]}>
-                    <Button variant="link" {...callToAction} />
+                    {/* Tap-target padding: the link must reach 40 px on
+                        touch screens without changing the label or URL. */}
+                    <Button variant="link" {...callToAction} class="inline-flex min-h-[40px] items-center" />
                   </div>
                 )}
               </div>
@@ -95,7 +295,9 @@ const columnsClass =
     border-radius: var(--aw-radius-card);
     background-color: var(--aw-color-surface);
     box-shadow: var(--aw-shadow-card);
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
   }
   .feature-card:hover {
     border-color: var(--aw-color-accent);
@@ -112,5 +314,126 @@ const columnsClass =
     color: var(--aw-color-text-on-accent);
     background-color: var(--aw-color-graphite);
     border-radius: var(--aw-radius-sm);
+  }
+
+  /* === Five-column strip (capability trust bar) =====================
+   * Three layout problems are solved here, without touching a single
+   * word of the copy:
+   *
+   * 1. Column width — `auto-fit` + `minmax` lets the row reflow into
+   *    5 / 4 / 3 / 2 / 1 columns depending on the available width, so
+   *    no screen ever gets a squeezed 170 px column.
+   * 2. Text breathing room — the card padding is trimmed and the icon
+   *    is scaled down inside this strip only, so long words such as
+   *    "documentation" keep a real gap to the card border.
+   * 3. Baseline alignment — the card becomes a vertical flex box and
+   *    the description grows, so every CTA lands on the same line.
+   */
+  .feature-grid-5 {
+    grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  }
+
+  .feature-grid-5 .feature-card {
+    padding: 1.25rem;
+  }
+
+  .feature-grid-5 .feature-icon-wrap {
+    margin-right: 0.75rem;
+  }
+
+  .feature-grid-5 .feature-icon {
+    width: 2rem;
+    height: 2rem;
+    padding: 0.375rem;
+  }
+
+  /* Titles stay readable but fit two lines at the narrowest column. */
+  .feature-grid-5 .feature-card-title {
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* The card is a column box; the description takes the free space so
+     the CTA of every card sits on the same baseline. */
+  .feature-grid-5 .feature-card--stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* === Stacked card body (technical input cards) =====================
+   * The card becomes a top-aligned vertical flex box: heading first,
+   * engineering note underneath. No fixed height — the grid row keeps
+   * all three cards equally tall because grid items stretch by default.
+   */
+  .feature-card--column {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .feature-card--column .feature-icon-wrap {
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+
+  /* === Record cards (inspection evidence) =============================
+   * The six records read as a document list, so the grid is a <ul> with
+   * list markers removed. The title box keeps a fixed two-line minimum
+   * height, which makes the body copy of every card in a row start on the
+   * same baseline — the title text itself is untouched.
+   */
+  .features-records {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .features-records > .feature-card--record {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .feature-card--record-title {
+    min-height: 2.6em;
+  }
+
+  @media (max-width: 639px) {
+    .feature-card--record-title {
+      min-height: 0;
+    }
+  }
+
+  /* === Split layout (standards block) =================================
+   * The picture sits in the left column and the cards form a 2x2 grid on
+   * the right. The picture is capped so a tall source cannot stretch the
+   * row, and the cards stretch to a common height so the four baselines
+   * of the 2x2 grid stay aligned.
+   */
+  .features-split__media {
+    max-height: 30rem;
+  }
+
+  .features-split__cards > .feature-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Two title lines at most — the body text then starts on one baseline
+     across all four cards. */
+  .features-split__title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (max-width: 1023px) {
+    .features-split__media {
+      max-height: 22rem;
+      margin-bottom: 2rem;
+    }
   }
 </style>

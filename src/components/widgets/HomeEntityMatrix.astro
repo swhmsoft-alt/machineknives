@@ -29,8 +29,9 @@ const { id, title, intro, groups } = Astro.props;
     subtitle={intro}
     classes={{
       container: 'max-w-3xl mx-auto sm:text-center',
-      title: 'text-4xl md:text-5xl font-bold tracking-tighter mb-4 font-heading',
-      subtitle: 'max-w-3xl mx-auto sm:text-center text-xl text-muted dark:text-slate-400',
+      title:
+        'text-4xl md:text-5xl font-bold tracking-tighter mb-4 font-heading text-balance mx-auto max-w-[26ch]',
+      subtitle: 'max-w-[62ch] mx-auto sm:text-center text-xl text-muted dark:text-slate-400',
     }}
   />
 
@@ -38,20 +39,22 @@ const { id, title, intro, groups } = Astro.props;
     groups.length > 0 && (
       <div class="grid gap-6 md:grid-cols-3 md:gap-8">
         {groups.map((group) => (
-          <div class="intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade rounded-lg border border-slate-200 p-5 shadow-sm dark:border-slate-700 md:p-6">
+          <div class="intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade flex h-full flex-col rounded-lg border border-slate-200 p-5 pb-7 shadow-sm dark:border-slate-700 md:p-6 md:pb-8">
             <h3 class="font-heading text-xl font-bold text-default">{group.title}</h3>
             <p class="mt-2 text-sm text-muted dark:text-slate-400">{group.description}</p>
 
-            <ul class="mt-4 space-y-2.5 border-t border-slate-200 pt-4 dark:border-slate-700">
+            <ul class="mt-5 list-none border-t border-slate-200 p-0 pt-1 dark:border-slate-700">
               {group.links.map((link) => (
-                <li>
+                <li class="border-b border-slate-200/70 last:border-b-0 dark:border-slate-700/60">
                   <a
                     href={link.href}
-                    class="group inline-flex items-center gap-1.5 text-sm font-medium text-default transition-colors hover:text-primary"
+                    class="group inline-flex min-h-[40px] w-full items-center justify-between gap-3 py-1.5 text-sm font-medium text-default transition-colors hover:text-primary"
                   >
-                    <span class="inline-block h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-                    {link.label}
-                    <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                    <span>{link.label}</span>
+                    <span
+                      class="shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    >
                       →
                     </span>
                   </a>

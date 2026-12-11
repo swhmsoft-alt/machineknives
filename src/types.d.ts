@@ -139,6 +139,12 @@ export interface Stat {
 
 export interface Item {
   title?: string;
+  /**
+   * Optional ordinal marker (e.g. "01") rendered as a spec-plate index
+   * above the item title. Used where a list of rules reads better as a
+   * numbered plate than as a set of equal headings.
+   */
+  number?: string;
   description?: string;
   icon?: string;
   classes?: Record<string, string>;
@@ -317,6 +323,12 @@ export interface Features extends Omit<Headline, 'classes'>, Widget {
   defaultIcon?: string;
   isBeforeContent?: boolean;
   isAfterContent?: boolean;
+  /**
+   * "records" — render the card grid as a semantic <ul>/<li> list with a
+   * numbered marker above every title and a uniform title height, and crop
+   * the section picture to a wide banner strip.
+   */
+  recordCards?: boolean;
 }
 
 export interface Faqs extends Omit<Headline, 'classes'>, Widget {
