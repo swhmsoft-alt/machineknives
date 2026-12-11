@@ -5,7 +5,7 @@ import Hero from '~/components/widgets/Hero.astro';
 import Features from '~/components/widgets/Features.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import Steps from '~/components/widgets/Steps.astro';
-import Content from '~/components/widgets/Content.astro';
+import ProcessFlow from '~/components/widgets/ProcessFlow.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
 import ProductCategories from '~/components/ProductCategories.astro';
@@ -29,6 +29,12 @@ import {
   PROPRIETARY_FRAME,
   STANDARDS_REFERENCED,
 } from '~/data/_products-overview';
+
+import {
+  CAPACITY_NODES,
+  MANUFACTURING_FLOW_NODES,
+  QUALITY_GATE_NODES,
+} from '~/data/_process-flow';
 
 const SITE_URL = 'https://custommachineknives.com';
 const PAGE_URL = `${SITE_URL}/products/`;
@@ -328,39 +334,45 @@ const jsonLd = JSON.stringify({
     </div>
   </section>
 
-  <Content
+  <ProcessFlow
     id="capabilities"
-    isReversed
     tagline="Manufacturing Capabilities"
     title="What Lies Behind the Quote"
     subtitle="Every step of the chain — design, tool-room, heat treatment, grinding, PVD coating and quality lab — is specified and verified by our own engineering team. You deal with one engineering team end-to-end."
+    nodes={MANUFACTURING_FLOW_NODES}
     items={[
       {
+        key: 'design',
         title: 'Design office',
         description:
           'SolidWorks, AutoCAD and Mastercam. Engineers fluent in CAD-to-CAM, including direct import of customer STEP / IGES / DXF files.',
       },
       {
+        key: 'tool-room',
         title: 'Tool-room',
         description:
           'CNC milling, turning and wire EDM. Fixtures built in our engineering workshop to hold tight tolerances without grinding vibration.',
       },
       {
+        key: 'heat-treatment',
         title: 'Heat treatment',
         description:
           'Vacuum hardening and tempering (12 and 30 bar quench) plus cryogenic treatment, performed at qualified partner plants. Hardness verified per batch against a certified test block.',
       },
       {
+        key: 'grinding',
         title: 'Precision grinding',
         description:
           'Five-axis CNC profile grinding, surface grinding and cylindrical grinding, specified and verified by our own engineering team against the approved drawing.',
       },
       {
+        key: 'pvd',
         title: 'PVD coating',
         description:
           'PVD coating (TiN / TiCN / CrN / DLC) at qualified partner plants. Coating thickness measured on a Calotest rig and recorded in the batch file.',
       },
       {
+        key: 'quality',
         title: 'Quality lab',
         description:
           'CMM, optical comparator, surface roughness tester, micro-hardness tester. Inspection reports archived per batch with the mill certificate and hardness survey.',
@@ -429,38 +441,45 @@ const jsonLd = JSON.stringify({
     items={OVERVIEW_FAQS.map((f) => ({ ...f }))}
   />
 
-  <Content
+  <ProcessFlow
     id="risk-mitigation"
     tagline="Quality and Risk Mitigation"
     title="Risk Reduction, Built into Every Order"
     subtitle="Every batch carries a paper trail. Every dimension is CMM-checked. Every hardness is recorded. Here is what we do to keep risk on our side of the table."
+    nodes={QUALITY_GATE_NODES}
     items={[
       {
+        key: 'traceability',
         title: 'Material traceability',
         description:
           'Steel arrives with a mill certificate. We never blend grades and never substitute without written approval.',
       },
       {
+        key: 'heat-treatment',
         title: 'In-house heat treatment',
         description:
           'Two vacuum furnaces and a cryogenic cell. Distortion is minimised through controlled quench rates; hardness is mapped on every batch.',
       },
       {
+        key: 'cmm',
         title: 'CMM inspection',
         description:
           'Every dimension you specify is checked on a coordinate measuring machine. Reports are shipped with the parts.',
       },
       {
+        key: 'adhesion',
         title: 'PVD coating adhesion',
         description:
           'Coating adhesion is verified per VDI 3198 on every coated batch. Thickness is held to ±2 µm uniformity.',
       },
       {
+        key: 'ppap',
         title: 'PPAP and ISIR documentation',
         description:
           'Available on request for automotive and medical customers. Includes initial sample, dimensional and material reports.',
       },
       {
+        key: 'audit',
         title: 'Audited quality system',
         description:
           'Applied across every plant in our manufacturing network and audited on a rolling schedule. Batch records are archived against the blade serial number.',
@@ -468,28 +487,33 @@ const jsonLd = JSON.stringify({
     ]}
   />
 
-  <Content
+  <ProcessFlow
     id="capacity"
     tagline="Capacity and Lead Time"
     title="Capacity and Lead Time"
     subtitle="If you can plan against it, we can hold capacity for it. Here is how we schedule custom work alongside repeat-orders and batch runs."
+    nodes={CAPACITY_NODES}
     items={[
       {
+        key: 'material-secured',
         title: 'Material secured early',
         description:
           'Common grades are secured at the order-confirmation step so that the heat-treatment slot is not waiting on steel.',
       },
       {
+        key: 'batch-scheduling',
         title: 'Quarterly batch scheduling',
         description:
           'Recurring customers run on a quarterly cadence (e.g. 200–500 pieces / quarter). Capacity is reserved at the order-confirmation step.',
       },
       {
+        key: 'capacity-reserved',
         title: 'Capacity reserved per order',
         description:
           'Production slots are reserved in the plant that runs the order, with a second qualified plant on standby for each critical process.',
       },
       {
+        key: 'dispatch',
         title: 'Dispatch and logistics',
         description:
           'Export crating, FOB / CIF / DAP terms arranged by our shipping team. Typical European lead time 4–6 weeks by sea; air-freight on request.',

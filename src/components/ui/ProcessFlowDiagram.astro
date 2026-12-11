@@ -1,0 +1,344 @@
+---
+/**
+ * ProcessFlowDiagram — engineering-blueprint drawing of a process chain.
+ *
+ * Pure vector, no raster asset, no client-side JavaScript. The drawing uses
+ * the same visual language as SupplierBlueprint.astro (blueprint blue
+ * #0F4C81 on a drawing sheet, 1px technical line work, grid pattern,
+ * corner registration crosses, site-typeface annotation) so it sits next to
+ * the blade blueprints without a style break.
+ *
+ * Every node carries `data-node="<key>"`. The ProcessFlow widget toggles
+ * `.is-active` on the matching node when the reader hovers or focuses the
+ * corresponding step in the adjacent list. Without JavaScript the drawing
+ * still shows the full chain — the highlight is progressive enhancement.
+ */
+import ProcessGlyph from '~/components/ui/ProcessGlyph.astro';
+import type { ProcessFlowNode } from '~/data/_process-flow';
+
+export interface Props {
+  /** Nodes to draw, in process order. */
+  nodes: ReadonlyArray<ProcessFlowNode>;
+  /** Unique prefix for the <defs> ids — required when several drawings share a page. */
+  uid: string;
+  /** Accessible label of the drawing. */
+  label: string;
+  /** Extra classes on the <svg> element. */
+  class?: string;
+}
+
+const { nodes, uid, label, class: className } = Astro.props;
+
+/* ── geometry (build-time, static output) ──────────────────────────────── */
+
+const SHEET_W = 440;
+const CARD_W = 184;
+const CARD_H = 148;
+const COL_GAP = 20;
+const ROW_GAP = 26;
+const GRID_X = 28;
+const GRID_Y = 62;
+
+const COLS = 2;
+const ROWS = Math.ceil(nodes.length / COLS);
+
+/** Height of the blade cross-section strip under the grid. */
+const FOOTER_H = 132;
+
+const gridH = ROWS * CARD_H + (ROWS - 1) * ROW_GAP;
+const sheetH = GRID_Y + gridH + FOOTER_H;
+
+/** Blade edge cross-section drawn under the station grid. */
+const FOOTER_Y = GRID_Y + gridH + 18;
+const EDGE_TOP = FOOTER_Y + 18;
+const EDGE_BOT = FOOTER_Y + 74;
+const EDGE_X = 96;
+const EDGE_BACK_X = 300;
+
+const fmt = (n: number) => n.toFixed(1);
+
+/** Top-left corner of station `i` in the serpentine grid. */
+function cardOrigin(i: number): { x: number; y: number } {
+  const row = Math.floor(i / COLS);
+  const col = i % COLS;
+  const serpentine = row % 2 === 1 ? COLS - 1 - col : col;
+  return {
+    x: GRID_X + serpentine * (CARD_W + COL_GAP),
+    y: GRID_Y + row * (CARD_H + ROW_GAP),
+  };
+}
+---
+
+<svg
+  viewBox={`0 0 ${SHEET_W} ${sheetH}`}
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  style="font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; font-weight: 500; letter-spacing: 0.05em;"
+  role="img"
+  aria-label={label}
+  class={className}
+>
+  <defs>
+    <pattern id={`${uid}-grid`} width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" stroke="#0F4C81" stroke-opacity="0.07" stroke-width="1"></path>
+    </pattern>
+    {
+      /* Halftone dot screen — gives the station plates a shaded side without
+        leaving the pure line-art language. */
+    }
+    <pattern id={`${uid}-halftone`} width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1.3" cy="1.3" r="0.9" fill="#0F4C81" fill-opacity="0.20"></circle>
+    </pattern>
+    {
+      /* Per-plate fade: the plate colour washes over the dot screen toward the
+        top-left, so every station is lit from the same direction but shaded
+        on its own footprint. */
+    }
+    <linearGradient id={`${uid}-fade`} x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#EEF2F7" stop-opacity="1"></stop>
+      <stop offset="55%" stop-color="#EEF2F7" stop-opacity="0.15"></stop>
+      <stop offset="100%" stop-color="#EEF2F7" stop-opacity="0"></stop>
+    </linearGradient>
+    {/* Paper depth wash — light from the top-left. */}
+    <linearGradient id={`${uid}-sheet`} x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7"></stop>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.1"></stop>
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.2"></stop>
+    </linearGradient>
+    <filter id={`${uid}-lift`} x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.5" flood-color="#0F4C81" flood-opacity="0.2"></feDropShadow>
+    </filter>
+    <marker
+      id={`${uid}-arrow`}
+      viewBox="0 0 10 10"
+      refX="8"
+      refY="5"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto-start-reverse"
+    >
+      <path d="M0 1L9 5L0 9Z" fill="#0F4C81" fill-opacity="0.6"></path>
+    </marker>
+  </defs>
+
+  <rect width={SHEET_W} height={sheetH} fill="#F8FAFC"></rect>
+  <rect width={SHEET_W} height={sheetH} fill={`url(#${uid}-grid)`}></rect>
+  <rect width={SHEET_W} height={sheetH} fill={`url(#${uid}-sheet)`}></rect>
+
+  {/* corner registration crosses */}
+  <g stroke="#0F4C81" stroke-opacity="0.45" stroke-width="1">
+    <path d="M10 16h14M17 9v14"></path>
+    <path d={`M${SHEET_W - 24} 16h14M${SHEET_W - 17} 9v14`}></path>
+    <path d={`M10 ${sheetH - 16}h14M17 ${sheetH - 23}v14`}></path>
+    <path d={`M${SHEET_W - 24} ${sheetH - 16}h14M${SHEET_W - 17} ${sheetH - 23}v14`}></path>
+  </g>
+
+  {/* sheet title */}
+  <text
+    x={SHEET_W / 2}
+    y="26"
+    text-anchor="middle"
+    font-size="9"
+    fill="#0F4C81"
+    fill-opacity="0.8"
+    letter-spacing="0.133em">PROCESS CHAIN · TO DRAWING</text
+  >
+  <path d={`M18 38H${SHEET_W - 18}`} stroke="#0F4C81" stroke-opacity="0.3" stroke-width="1"></path>
+
+  {/* ── connectors between stations (serpentine) ────────────────────── */}
+  {
+    nodes.slice(0, -1).map((_, i) => {
+      const a = cardOrigin(i);
+      const b = cardOrigin(i + 1);
+      const sameRow = Math.abs(a.y - b.y) < 1;
+      if (sameRow) {
+        const dir = b.x > a.x ? 1 : -1;
+        const x1 = dir > 0 ? a.x + CARD_W : a.x;
+        const x2 = dir > 0 ? b.x - 4 : b.x + CARD_W + 4;
+        return (
+          <path
+            d={`M${fmt(x1)} ${fmt(a.y + CARD_H / 2)}H${fmt(x2)}`}
+            stroke="#0F4C81"
+            stroke-opacity="0.55"
+            stroke-width="1.3"
+            marker-end={`url(#${uid}-arrow)`}
+          />
+        );
+      }
+      /* row change: out of the trailing edge, down the gutter, into the next card */
+      const exitX = a.x + CARD_W + 10;
+      const enterX = b.x - 10;
+      const y1 = a.y + CARD_H / 2;
+      const y2 = b.y + CARD_H / 2;
+      return (
+        <path
+          d={`M${fmt(a.x + CARD_W)} ${fmt(y1)}H${fmt(exitX)}V${fmt(y2)}H${fmt(enterX)}`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.3"
+          marker-end={`url(#${uid}-arrow)`}
+        />
+      );
+    })
+  }
+
+  {/* ── stations: one drawn pictogram per stage ────────────────────── */}
+  {
+    nodes.map((node, i) => {
+      const { x, y } = cardOrigin(i);
+      const gx = x + CARD_W / 2 - 44;
+      const gy = y + 12;
+      return (
+        <g class="pf-node" data-node={node.key}>
+          <rect
+            class="pf-card"
+            x={x}
+            y={y}
+            width={CARD_W}
+            height={CARD_H}
+            rx="3"
+            fill="#EEF2F7"
+            stroke="#0F4C81"
+            stroke-opacity="0.5"
+            stroke-width="1"
+            filter={`url(#${uid}-lift)`}
+          />
+          {/* halftone screen over the whole plate, then the plate colour is
+              washed back in toward the top-left so only the shaded half
+              keeps its dots */}
+          <rect class="pf-screen" x={x} y={y} width={CARD_W} height={CARD_H} rx="3" fill={`url(#${uid}-halftone)`} />
+          <rect class="pf-screen-fade" x={x} y={y} width={CARD_W} height={CARD_H} rx="3" fill={`url(#${uid}-fade)`} />
+          {/* stage number plate — picks up the brand accent when the matching
+              step in the adjacent list is hovered or focused */}
+          <rect
+            class="pf-plate"
+            x={x + 8}
+            y={y + 8}
+            width="26"
+            height="18"
+            rx="2"
+            fill="#F8FAFC"
+            stroke="#0F4C81"
+            stroke-opacity="0.5"
+            stroke-width="0.9"
+          />
+          <text
+            class="pf-code"
+            x={x + 21}
+            y={y + 21}
+            text-anchor="middle"
+            font-size="10"
+            fill="#0F4C81"
+            fill-opacity="0.9"
+          >
+            {node.code}
+          </text>
+          {/* the pictogram — the actual drawing */}
+          <g transform={`translate(${fmt(gx)} ${fmt(gy)})`}>
+            <ProcessGlyph glyph={node.glyph} />
+          </g>
+          {/* stage name */}
+          <text
+            x={x + CARD_W / 2}
+            y={y + CARD_H - 26}
+            text-anchor="middle"
+            font-size="10"
+            fill="#0F4C81"
+            fill-opacity="0.9"
+            letter-spacing="0.04em"
+          >
+            {node.title.toUpperCase()}
+          </text>
+          {/* short technical annotation */}
+          <text
+            x={x + CARD_W / 2}
+            y={y + CARD_H - 12}
+            text-anchor="middle"
+            font-size="7.5"
+            fill="#0F4C81"
+            fill-opacity="0.62"
+            letter-spacing="0.04em"
+          >
+            {node.note}
+          </text>
+        </g>
+      );
+    })
+  }
+
+  {/* ── footer: blade edge cross-section (the product this chain makes) ── */}
+  <g>
+    <path d={`M18 ${FOOTER_Y}H${SHEET_W - 18}`} stroke="#0F4C81" stroke-opacity="0.3" stroke-width="1"></path>
+    <text x="18" y={FOOTER_Y + 12} font-size="7.5" fill="#0F4C81" fill-opacity="0.7" letter-spacing="0.08em"
+      >EDGE SECTION</text
+    >
+
+    {/* substrate: hatched body with the ground bevel running down to the edge */}
+    <path
+      d={`M${EDGE_X} ${EDGE_TOP} H${EDGE_BACK_X} V${EDGE_BOT} H${EDGE_X + 26} L${EDGE_X} ${EDGE_TOP + 30} Z`}
+      fill={`url(#${uid}-hatch)`}
+      stroke="#0F4C81"
+      stroke-opacity="0.7"
+      stroke-width="1.2"></path>
+    {/* PVD coating band on the bevel face */}
+    <path
+      d={`M${EDGE_X} ${EDGE_TOP} L${EDGE_X + 26} ${EDGE_TOP + 30} L${EDGE_X + 21} ${EDGE_TOP + 34} L${EDGE_X - 5} ${EDGE_TOP + 5} Z`}
+      fill="#B23A2E"
+      fill-opacity="0.62"
+      stroke="#B23A2E"
+      stroke-opacity="0.95"
+      stroke-width="1"></path>
+    {/* bevel angle arc */}
+    <path
+      d={`M${EDGE_X + 4} ${EDGE_TOP + 34} A 34 34 0 0 0 ${EDGE_X + 34} ${EDGE_TOP + 30}`}
+      stroke="#0F4C81"
+      stroke-opacity="0.6"
+      stroke-width="0.9"></path>
+    <text x={EDGE_X + 36} y={EDGE_TOP + 52} font-size="7.5" fill="#0F4C81" fill-opacity="0.85">BEVEL</text>
+    {/* coating leader */}
+    <path
+      d={`M${EDGE_X - 5} ${EDGE_TOP + 5} L${EDGE_X - 30} ${EDGE_TOP - 8}`}
+      stroke="#0F4C81"
+      stroke-opacity="0.6"
+      stroke-width="0.9"></path>
+    <text x={EDGE_X - 34} y={EDGE_TOP - 10} text-anchor="end" font-size="7.5" fill="#B23A2E" fill-opacity="0.9"
+      >PVD</text
+    >
+    {/* thickness dimension */}
+    <path
+      d={`M${EDGE_BACK_X + 16} ${EDGE_TOP}V${EDGE_BOT}M${EDGE_BACK_X + 12} ${EDGE_TOP}h8M${EDGE_BACK_X + 12} ${EDGE_BOT}h8`}
+      stroke="#0F4C81"
+      stroke-opacity="0.65"
+      stroke-width="0.9"></path>
+    <text x={EDGE_BACK_X + 24} y={EDGE_TOP + 32} font-size="7.5" fill="#0F4C81" fill-opacity="0.85">t</text>
+  </g>
+</svg>
+
+<style>
+  /* Active stage — set by ProcessFlow.astro when the matching list step is
+     hovered or focused. Purely additive: no class means the neutral state. */
+  .pf-node rect.pf-card {
+    transition:
+      fill 0.18s ease,
+      stroke-opacity 0.18s ease,
+      stroke-width 0.18s ease;
+  }
+  .pf-node.is-active rect.pf-card {
+    fill: #e2eaf3;
+    stroke-opacity: 0.95;
+    stroke-width: 1.6;
+  }
+  .pf-node.is-active text {
+    fill-opacity: 1;
+  }
+  /* The active station picks up the brand accent — the only colour accent
+     on the sheet, used as a pointer rather than as decoration. */
+  .pf-node.is-active rect.pf-plate {
+    fill: #f6e7e5;
+    stroke: #b23a2e;
+    stroke-opacity: 0.9;
+  }
+  .pf-node.is-active text.pf-code {
+    fill: #b23a2e;
+  }
+</style>

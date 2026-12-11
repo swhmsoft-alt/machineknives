@@ -4,8 +4,10 @@ import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import Features from '~/components/widgets/Features.astro';
-import Content from '~/components/widgets/Content.astro';
+import ProcessFlow from '~/components/widgets/ProcessFlow.astro';
 import PrecisionCta from '~/components/widgets/PrecisionCta.astro';
+
+import { MANUFACTURING_FLOW_NODES } from '~/data/_process-flow';
 
 const metadata = {
   title: 'About Custom Machine Knives',
@@ -71,39 +73,45 @@ const heroImage = { src: "/images/about/manufacturing-facility-overview.webp", a
     ]}
   />
 
-  <Content
+  <ProcessFlow
     id="manufacturing"
-    isReversed
     tagline="Manufacturing"
     title="What is Behind the Quote"
     subtitle="A tour of the capabilities behind our quotes — our own engineering office, and the specialised production network we direct into, and why each step matters for your blade."
+    nodes={MANUFACTURING_FLOW_NODES}
     items={[
       {
+        key: 'design',
         title: 'Design office',
         description:
           'SolidWorks, AutoCAD and Mastercam. Engineers fluent in CAD-to-CAM, including direct import of customer STEP / IGES files.',
       },
       {
+        key: 'tool-room',
         title: 'Tool-room',
         description:
           'CNC milling, turning and wire EDM. Fixtures built in our engineering workshop to hold tight tolerances without grinding vibration.',
       },
       {
+        key: 'heat-treatment',
         title: 'Heat treatment',
         description:
           'Vacuum hardening and tempering (12 and 30 bar quench) plus cryogenic treatment, performed at qualified partner plants. Hardness verified per batch against a certified test block.',
       },
       {
+        key: 'grinding',
         title: 'Precision grinding',
         description:
           'Five-axis CNC profile grinding, surface grinding and cylindrical grinding, specified and verified by our own engineering team against the approved drawing.',
       },
       {
+        key: 'pvd',
         title: 'PVD coating',
         description:
           'PVD coating (TiN / TiCN / CrN / DLC) at qualified partner plants. Coating thickness measured on a Calotest rig and recorded in the batch file.',
       },
       {
+        key: 'quality',
         title: 'Quality lab',
         description:
           'CMM, optical comparator, surface roughness tester, micro-hardness tester. Inspection reports archived per batch with the mill certificate and hardness survey.',

@@ -1,0 +1,184 @@
+---
+/**
+ * ProcessFlow — blueprint drawing + linked process list.
+ *
+ * Replaces the empty-image column of the Content widget: the left column
+ * carries an engineering drawing of the process chain, the right column
+ * carries the readable steps. Hovering or focusing a step highlights the
+ * matching node on the drawing and updates the ACTIVE STAGE parameter card.
+ *
+ * Progressive enhancement — without JavaScript the drawing shows the whole
+ * chain and the list stays fully readable; only the live highlight is lost.
+ */
+import { Icon } from 'astro-icon/components';
+import Headline from '~/components/ui/Headline.astro';
+import ProcessFlowDiagram from '~/components/ui/ProcessFlowDiagram.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import type { ProcessFlowNode, ProcessFlowStep } from '~/data/_process-flow';
+
+export interface Props {
+  /** Section id — also the anchor target. */
+  id?: string;
+  /** Small uppercase kicker above the title. */
+  tagline?: string;
+  /** Section title. */
+  title: string;
+  /** Section subtitle. */
+  subtitle?: string;
+  /** Nodes drawn on the blueprint. */
+  nodes: ReadonlyArray<ProcessFlowNode>;
+  /** Steps listed next to the drawing. */
+  items: ReadonlyArray<ProcessFlowStep>;
+  /** Extra classes on the wrapper container. */
+  classes?: { container?: string };
+}
+
+const { id, tagline, title, subtitle, nodes, items, classes = {} } = Astro.props;
+
+const uid = `pfd-${id ?? 'flow'}`;
+const firstNode = nodes[0];
+const lastNode = nodes[nodes.length - 1];
+---
+
+<WidgetWrapper id={id} containerClass={`max-w-7xl mx-auto ${classes.container ?? ''}`}>
+  <Headline
+    title={title}
+    subtitle={subtitle}
+    tagline={tagline}
+    classes={{
+      container: 'max-w-xl sm:mx-auto lg:max-w-3xl',
+      title: 'text-4xl md:text-5xl font-bold tracking-tighter mb-4 font-heading',
+      subtitle: 'max-w-3xl mx-auto sm:text-center text-xl text-muted dark:text-slate-400',
+    }}
+  />
+
+  <div class="mt-10 md:mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12 items-start" data-pf-root>
+    {/* ── blueprint drawing ─────────────────────────────────────────── */}
+    <div class="lg:col-span-7">
+      <div class="overflow-hidden rounded-lg border border-slate-200 shadow-sm dark:border-slate-700">
+        <ProcessFlowDiagram
+          nodes={nodes}
+          uid={uid}
+          label={`Technical drawing of the ${nodes.length}-stage process chain, from ${firstNode.title} to ${lastNode.title}`}
+          class="h-auto w-full"
+        />
+      </div>
+
+      {
+        /* the drawing carries the visuals — the card below it only echoes the
+          stage number and the short technical annotation, never the prose */
+      }
+      <div
+        class="mt-4 flex items-center gap-3 rounded-lg border border-slate-200 shadow-sm dark:border-slate-700"
+        data-pf-card
+        aria-live="polite"
+      >
+        <span
+          class="inline-flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-green-600 font-mono text-xs text-gray-50 dark:bg-green-700"
+          data-pf-code
+        >
+          {firstNode.code}
+        </span>
+        <p class="font-mono text-xs uppercase tracking-wider text-primary" data-pf-spec>
+          {firstNode.note}
+        </p>
+      </div>
+    </div>
+
+    {/* ── process list ──────────────────────────────────────────────── */}
+    <div class="lg:col-span-5">
+      <ul class="grid gap-y-6 gap-x-8">
+        {
+          items.map((item) => {
+            const node = nodes.find((n) => n.key === item.key);
+            return (
+              <li
+                class="pf-step"
+                data-step={item.key}
+                data-code={node?.code ?? ''}
+                data-note={node?.note ?? ''}
+                tabindex="0"
+              >
+                <div class="flex flex-row max-w-none">
+                  <div class="flex justify-center">
+                    <Icon
+                      name="tabler:check"
+                      class="flex h-7 w-7 items-center justify-center rounded-full bg-green-600 text-gray-50 p-1 mr-2 dark:bg-green-700"
+                    />
+                  </div>
+                  <div class="mt-0.5 min-w-0">
+                    <h3 class="text-lg font-medium leading-6 text-default ml-2">{item.title}</h3>
+                    <p class="mt-2 text-muted dark:text-slate-400 ml-2">{item.description}</p>
+                  </div>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+
+    <script>
+      /**
+       * Link the process list to the blueprint drawing.
+       *
+       * Every ProcessFlow widget on the page is handled independently: the
+       * script scopes itself to each widget root so several drawings can share
+       * one page without cross-talk.
+       */
+      document.querySelectorAll<HTMLElement>('[data-pf-root]').forEach((root) => {
+        const card = root.querySelector<HTMLElement>('[data-pf-card]');
+        if (!card) return;
+
+        const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-step]'));
+        const nodes = Array.from(root.querySelectorAll<SVGGElement>('[data-node]'));
+        const codeEl = card.querySelector<HTMLElement>('[data-pf-code]');
+        const noteEl = card.querySelector<HTMLElement>('[data-pf-spec]');
+        if (!codeEl || !noteEl || steps.length === 0) return;
+
+        const activate = (key: string | undefined) => {
+          nodes.forEach((node) => {
+            node.classList.toggle('is-active', key !== undefined && node.dataset.node === key);
+          });
+          steps.forEach((step) => {
+            step.classList.toggle('is-active', key !== undefined && step.dataset.step === key);
+          });
+
+          const step = key === undefined ? undefined : steps.find((s) => s.dataset.step === key);
+          if (!step) return;
+
+          codeEl.textContent = step.dataset.code ?? '';
+          noteEl.textContent = step.dataset.note ?? '';
+        };
+
+        steps.forEach((step) => {
+          const key = step.dataset.step;
+          step.addEventListener('mouseenter', () => activate(key));
+          step.addEventListener('focus', () => activate(key));
+          step.addEventListener('mouseleave', () => activate(undefined));
+          step.addEventListener('blur', () => activate(undefined));
+        });
+      });
+    </script>
+
+    <style>
+      .pf-step {
+        cursor: default;
+        outline: none;
+      }
+      .pf-step h3 {
+        transition: color 0.18s ease;
+      }
+      .pf-step:hover h3,
+      .pf-step:focus h3,
+      .pf-step.is-active h3 {
+        color: var(--aw-color-primary, #2563eb);
+      }
+      .pf-step:focus-visible {
+        outline: 2px solid var(--aw-color-primary, #2563eb);
+        outline-offset: 6px;
+        border-radius: 2px;
+      }
+    </style>
+  </div>
+</WidgetWrapper>

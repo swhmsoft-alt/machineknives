@@ -97,6 +97,7 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
   viewBox="0 0 320 200"
   fill="none"
   xmlns="http://www.w3.org/2000/svg"
+  style="font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; font-weight: 500; letter-spacing: 0.05em;"
   role="img"
   aria-label={label}
   class={className}
@@ -105,26 +106,78 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
     <pattern id={`${uid}-grid`} width="16" height="16" patternUnits="userSpaceOnUse">
       <path d="M16 0H0V16" stroke="#0F4C81" stroke-opacity="0.07" stroke-width="1"></path>
     </pattern>
-    <linearGradient id={`${uid}-steel`} x1="0" y1="0" x2="0.35" y2="1">
+    <linearGradient id={`${uid}-steel-grad`} x1="0" y1="0" x2="0.35" y2="1">
       <stop offset="0%" stop-color="#F1F5F9"></stop>
       <stop offset="38%" stop-color="#D7DFE9"></stop>
       <stop offset="62%" stop-color="#B7C3D1"></stop>
       <stop offset="100%" stop-color="#8FA0B4"></stop>
     </linearGradient>
-    <linearGradient id={`${uid}-edge`} x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id={`${uid}-edge-grad`} x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#94A3B8"></stop>
       <stop offset="45%" stop-color="#E2E8F0"></stop>
       <stop offset="100%" stop-color="#64748B"></stop>
     </linearGradient>
+    {
+      /* The steel body fill is a pattern, not a plain gradient: the metal
+        gradient plus a halftone dot screen that fades in toward the shaded
+        side. Only the fill definition changed — every geometry below keeps
+        referencing `url(#…-steel)`. */
+    }
+    <pattern id={`${uid}-steel`} width="320" height="200" patternUnits="userSpaceOnUse">
+      <rect width="320" height="200" fill={`url(#${uid}-steel-grad)`}></rect>
+      <rect width="320" height="200" fill={`url(#${uid}-halftone)`} mask={`url(#${uid}-shade)`}></rect>
+    </pattern>
+    <pattern id={`${uid}-edge`} width="320" height="200" patternUnits="userSpaceOnUse">
+      <rect width="320" height="200" fill={`url(#${uid}-edge-grad)`}></rect>
+      <rect width="320" height="200" fill={`url(#${uid}-halftone-dense)`} mask={`url(#${uid}-shade)`}></rect>
+    </pattern>
     <linearGradient id={`${uid}-carbide`} x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#475569"></stop>
       <stop offset="50%" stop-color="#94A3B8"></stop>
       <stop offset="100%" stop-color="#1E293B"></stop>
     </linearGradient>
+    {
+      /* Halftone dot screen — used to give the body a shaded side without
+        leaving the line-art language. Dots stay blueprint blue so the sheet
+        still reads as one drawing. */
+    }
+    <pattern id={`${uid}-halftone`} width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.6" cy="1.6" r="1" fill="#0F4C81" fill-opacity="0.20"></circle>
+    </pattern>
+    <pattern id={`${uid}-halftone-dense`} width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.95" fill="#0F4C81" fill-opacity="0.26"></circle>
+    </pattern>
+    {
+      /* Paper depth: a soft light from the top-left, a cool fall-off to the
+        bottom-right. Keeps the sheet from reading as a flat rectangle. */
+    }
+    <linearGradient id={`${uid}-sheet`} x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"></stop>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.12"></stop>
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.22"></stop>
+    </linearGradient>
+    {/* Shade ramp: the halftone screen fades in toward the shaded side. */}
+    <linearGradient id={`${uid}-ramp`} x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#000000"></stop>
+      <stop offset="50%" stop-color="#000000"></stop>
+      <stop offset="100%" stop-color="#FFFFFF"></stop>
+    </linearGradient>
+    <mask id={`${uid}-shade`}>
+      <rect width="320" height="200" fill={`url(#${uid}-ramp)`}></rect>
+    </mask>
+    {/* Very soft lift — reads as paper depth, not as a drop-shadow gimmick. */}
+    <filter id={`${uid}-lift`} x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.6" flood-color="#0F4C81" flood-opacity="0.20"></feDropShadow>
+    </filter>
   </defs>
 
   <rect width="320" height="200" fill="#F8FAFC"></rect>
   <rect width="320" height="200" fill={`url(#${uid}-grid)`}></rect>
+  {
+    /* paper depth wash — light from the top-left, cool fall-off to the
+      bottom-right. Very low contrast on purpose. */
+  }
+  <rect width="320" height="200" fill={`url(#${uid}-sheet)`}></rect>
 
   <g stroke="#0F4C81" stroke-opacity="0.45" stroke-width="1">
     <path d="M6 14h16M14 6v16"></path>
@@ -142,22 +195,60 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M52 100H268" />
         </g>
         <circle cx="160" cy="100" r="70" fill="#E7ECF3" stroke="#0F4C81" stroke-opacity="0.35" stroke-width="0.8" />
-        <circle cx="160" cy="100" r="64" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1.1" />
-        <circle cx="160" cy="100" r="57" fill="none" stroke="#0F4C81" stroke-opacity="0.4" stroke-width="0.8" stroke-dasharray="4 3" />
+        <circle
+          cx="160"
+          cy="100"
+          r="64"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.1"
+          filter={`url(#${uid}-lift)`}
+        />
+        <circle
+          cx="160"
+          cy="100"
+          r="57"
+          fill="none"
+          stroke="#0F4C81"
+          stroke-opacity="0.4"
+          stroke-width="0.8"
+          stroke-dasharray="4 3"
+        />
         <circle cx="160" cy="100" r="53" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.4" />
         <g fill="#F1F5F9" stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.9">
           <circle cx="160" cy="72" r="6" />
           <circle cx="188" cy="128" r="6" />
           <circle cx="132" cy="128" r="6" />
         </g>
-        <circle cx="160" cy="100" r="22" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.6" stroke-width="1.1" />
-        <circle cx="160" cy="100" r="15" fill="none" stroke="#0F4C81" stroke-opacity="0.3" stroke-width="0.7" />
+        <circle cx="160" cy="100" r="22" fill="#F6E7E5" stroke="#B23A2E" stroke-opacity="0.7" stroke-width="1.2" />
+        <circle cx="160" cy="100" r="15" fill="none" stroke="#B23A2E" stroke-opacity="0.35" stroke-width="0.7" />
         <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
           <path d="M100 176H220" />
           <path d="M100 172v8M220 172v8" />
         </g>
-        <text x="160" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">DISC KNIFE · BOLT CIRCLE</text>
-        <text x="160" y="26" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.7" letter-spacing="0.6">CENTRE BORE · TO DRAWING</text>
+        <text
+          x="160"
+          y="190"
+          text-anchor="middle"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.05em"
+        >
+          DISC KNIFE · BOLT CIRCLE
+        </text>
+        <text
+          x="160"
+          y="26"
+          text-anchor="middle"
+          font-size="7.5"
+          fill="#0F4C81"
+          fill-opacity="0.7"
+          letter-spacing="0.08em"
+        >
+          CENTRE BORE · TO DRAWING
+        </text>
       </g>
     )
   }
@@ -170,10 +261,28 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M160 18V182" />
           <path d="M52 100H268" />
         </g>
-        <circle cx="160" cy="100" r="72" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1.1" />
+        <circle
+          cx="160"
+          cy="100"
+          r="72"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.1"
+          filter={`url(#${uid}-lift)`}
+        />
         <circle cx="160" cy="100" r="44" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.6" stroke-width="1.1" />
         <circle cx="160" cy="100" r="56" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.3" />
-        <circle cx="160" cy="100" r="38" fill="none" stroke="#0F4C81" stroke-opacity="0.3" stroke-width="0.7" stroke-dasharray="3 3" />
+        <circle
+          cx="160"
+          cy="100"
+          r="38"
+          fill="none"
+          stroke="#0F4C81"
+          stroke-opacity="0.3"
+          stroke-width="0.7"
+          stroke-dasharray="3 3"
+        />
         <g fill="#F1F5F9" stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.9">
           <circle cx="160" cy="42" r="6" />
           <circle cx="218" cy="100" r="6" />
@@ -186,9 +295,23 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M160 186V172" />
           <path d="M156 172h8" />
         </g>
-        <text x="172" y="22" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">OUTER Ø</text>
-        <text x="172" y="180" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">BORE Ø</text>
-        <text x="160" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">RING KNIFE · OPEN CENTRE</text>
+        <text x="172" y="22" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">
+          OUTER Ø
+        </text>
+        <text x="172" y="180" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">
+          BORE Ø
+        </text>
+        <text
+          x="160"
+          y="196"
+          text-anchor="middle"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.05em"
+        >
+          RING KNIFE · OPEN CENTRE
+        </text>
       </g>
     )
   }
@@ -201,7 +324,16 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M160 14V186" />
           <path d="M46 100H274" />
         </g>
-        <circle cx="160" cy="100" r="74" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1.1" />
+        <circle
+          cx="160"
+          cy="100"
+          r="74"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.1"
+          filter={`url(#${uid}-lift)`}
+        />
         <g stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9">
           {Array.from({ length: 24 }, (_, i) => {
             const a = i * 15;
@@ -219,7 +351,17 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
             return <circle cx={x} cy={y} r="4.5" />;
           })}
         </g>
-        <text x="160" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">SEGMENTED DISC · HUB + BOLT RING</text>
+        <text
+          x="160"
+          y="190"
+          text-anchor="middle"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.05em"
+        >
+          SEGMENTED DISC · HUB + BOLT RING
+        </text>
       </g>
     )
   }
@@ -232,7 +374,14 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M160 14V186" />
           <path d="M46 100H274" />
         </g>
-        <path d={TOOTHED_RIM} fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1" />
+        <path
+          d={TOOTHED_RIM}
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1"
+          filter={`url(#${uid}-lift)`}
+        />
         <circle cx="160" cy="100" r="58" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="0.9" />
         <circle cx="160" cy="100" r="20" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.6" stroke-width="1.1" />
         <circle cx="160" cy="100" r="13" fill="none" stroke="#0F4C81" stroke-opacity="0.3" stroke-width="0.7" />
@@ -240,9 +389,31 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M160 100L224 52" />
           <path d="M158 96h4M220 48l4 4-4 4" />
         </g>
-        <text x="230" y="50" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">R</text>
-        <text x="160" y="186" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">TOOTHED RIM · CUSTOM PROFILE</text>
-        <text x="160" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.7" letter-spacing="0.6">TOOTH COUNT TO DRAWING</text>
+        <text x="230" y="50" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">
+          R
+        </text>
+        <text
+          x="160"
+          y="186"
+          text-anchor="middle"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.05em"
+        >
+          TOOTHED RIM · CUSTOM PROFILE
+        </text>
+        <text
+          x="160"
+          y="196"
+          text-anchor="middle"
+          font-size="7.5"
+          fill="#0F4C81"
+          fill-opacity="0.7"
+          letter-spacing="0.08em"
+        >
+          TOOTH COUNT TO DRAWING
+        </text>
       </g>
     )
   }
@@ -255,8 +426,21 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M40 100H280" />
         </g>
         <path d="M44 72 H276 L268 64 H52 Z" fill="#CBD5E1" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9" />
-        <path d="M44 72 H276 V128 H44 Z" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1.1" />
-        <path d="M44 128 H276 L268 136 H52 Z" fill={`url(#${uid}-edge)`} stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9" />
+        <path
+          d="M44 72 H276 V128 H44 Z"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.1"
+          filter={`url(#${uid}-lift)`}
+        />
+        <path
+          d="M44 128 H276 L268 136 H52 Z"
+          fill={`url(#${uid}-edge)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.45"
+          stroke-width="0.9"
+        />
         <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9">
           <rect x="70" y="86" width="46" height="12" rx="6" />
           <rect x="137" y="86" width="46" height="12" rx="6" />
@@ -266,12 +450,24 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M96 136 L96 150" />
           <path d="M96 150 A 14 14 0 0 0 106 144" />
         </g>
-        <text x="112" y="152" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">BEVEL ANGLE</text>
+        <text x="112" y="152" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">
+          BEVEL ANGLE
+        </text>
         <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
           <path d="M44 176H276" />
           <path d="M44 172v8M276 172v8" />
         </g>
-        <text x="160" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">STRIP BLADE · MOUNTING SLOTS</text>
+        <text
+          x="160"
+          y="190"
+          text-anchor="middle"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.05em"
+        >
+          STRIP BLADE · MOUNTING SLOTS
+        </text>
       </g>
     )
   }
@@ -283,7 +479,14 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
         <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
           <path d="M40 100H280" />
         </g>
-        <path d={SERRATED_BAR} fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1" />
+        <path
+          d={SERRATED_BAR}
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1"
+          filter={`url(#${uid}-lift)`}
+        />
         <path d="M46 78H274" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.2" />
         <path d="M46 126H274L266 132H54Z" fill="#CBD5E1" stroke="#0F4C81" stroke-opacity="0.4" stroke-width="0.8" />
         <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.4" stroke-width="0.9">
@@ -295,8 +498,28 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M46 152H274" />
           <path d="M46 148v8M274 148v8" />
         </g>
-        <text x="160" y="168" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">SERRATED STRIP</text>
-        <text x="160" y="188" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.7" letter-spacing="0.6">TOOTH PITCH TO DRAWING</text>
+        <text
+          x="160"
+          y="168"
+          text-anchor="middle"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.05em"
+        >
+          SERRATED STRIP
+        </text>
+        <text
+          x="160"
+          y="188"
+          text-anchor="middle"
+          font-size="7.5"
+          fill="#0F4C81"
+          fill-opacity="0.7"
+          letter-spacing="0.08em"
+        >
+          TOOTH PITCH TO DRAWING
+        </text>
       </g>
     )
   }
@@ -308,8 +531,21 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
         <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
           <path d="M40 100H280" />
         </g>
-        <path d={HOOK_BAR} fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1" />
-        <path d="M46 128H274L266 134H54Z" fill={`url(#${uid}-edge)`} stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9" />
+        <path
+          d={HOOK_BAR}
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1"
+          filter={`url(#${uid}-lift)`}
+        />
+        <path
+          d="M46 128H274L266 134H54Z"
+          fill={`url(#${uid}-edge)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.45"
+          stroke-width="0.9"
+        />
         <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9">
           <rect x="74" y="84" width="44" height="12" rx="6" />
           <rect x="138" y="84" width="44" height="12" rx="6" />
@@ -319,8 +555,20 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M96 134L96 152" />
           <path d="M92 152h8" />
         </g>
-        <text x="102" y="156" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">HOOK DEPTH</text>
-        <text x="160" y="186" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">HOOKED / COMB PROFILE</text>
+        <text x="102" y="156" font-size="7.5" fill="#0F4C81" fill-opacity="0.85">
+          HOOK DEPTH
+        </text>
+        <text
+          x="160"
+          y="186"
+          text-anchor="middle"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.05em"
+        >
+          HOOKED / COMB PROFILE
+        </text>
       </g>
     )
   }
@@ -332,18 +580,65 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
         <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
           <path d="M160 18V182" />
         </g>
-        <circle cx="150" cy="100" r="58" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1.1" />
+        <circle
+          cx="150"
+          cy="100"
+          r="58"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.1"
+          filter={`url(#${uid}-lift)`}
+        />
         <circle cx="150" cy="100" r="46" fill="#F8FAFC" stroke="#0F4C81" stroke-opacity="0.5" stroke-width="1" />
-        <circle cx="150" cy="100" r="38" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.4" stroke-width="0.9" />
+        <circle
+          cx="150"
+          cy="100"
+          r="38"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.4"
+          stroke-width="0.9"
+        />
         <circle cx="150" cy="100" r="30" fill="#F8FAFC" stroke="#0F4C81" stroke-opacity="0.35" stroke-width="0.8" />
-        <circle cx="150" cy="100" r="22" fill={`url(#${uid}-edge)`} stroke="#0F4C81" stroke-opacity="0.35" stroke-width="0.8" />
-        <path d="M198 76 L286 52 L286 68 L204 86 Z" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1" />
-        <path d="M204 86 L286 68 L286 74 L205 92 Z" fill={`url(#${uid}-edge)`} stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.8" />
+        <circle
+          cx="150"
+          cy="100"
+          r="22"
+          fill={`url(#${uid}-edge)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.35"
+          stroke-width="0.8"
+        />
+        <path
+          d="M198 76 L286 52 L286 68 L204 86 Z"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1"
+        />
+        <path
+          d="M204 86 L286 68 L286 74 L205 92 Z"
+          fill={`url(#${uid}-edge)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.45"
+          stroke-width="0.8"
+        />
         <g stroke="#0F4C81" stroke-opacity="0.65" stroke-width="0.8">
           <path d="M96 176H204" />
           <path d="M96 172v8M204 172v8" />
         </g>
-        <text x="150" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">BAND KNIFE · COILED SUPPLY</text>
+        <text
+          x="150"
+          y="190"
+          text-anchor="middle"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.05em"
+        >
+          BAND KNIFE · COILED SUPPLY
+        </text>
       </g>
     )
   }
@@ -356,7 +651,13 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M160 14V186" />
           <path d="M34 100H286" />
         </g>
-        <g fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1">
+        <g
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1"
+          filter={`url(#${uid}-lift)`}
+        >
           <path d="M160 62 L196 88 L176 140 L144 140 L124 88 Z" />
           <path d="M198 92 L246 104 L232 148 L186 138 Z" />
           <path d="M122 92 L74 104 L88 148 L134 138 Z" />
@@ -372,7 +673,9 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M120 62 A 46 46 0 0 1 168 56" />
           <path d="M168 56 l-1 7 l7 -2 Z" fill="#0F4C81" fill-opacity="0.55" stroke="none" />
         </g>
-        <text x="60" y="172" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">ROTOR · CENTRAL BORE</text>
+        <text x="60" y="172" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.05em">
+          ROTOR · CENTRAL BORE
+        </text>
       </g>
     )
   }
@@ -384,7 +687,14 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
         <g stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="12 4 3 4">
           <path d="M40 100H280" />
         </g>
-        <path d="M60 84 H232 L256 100 L232 116 H60 Z" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1.1" />
+        <path
+          d="M60 84 H232 L256 100 L232 116 H60 Z"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.1"
+          filter={`url(#${uid}-lift)`}
+        />
         <g stroke="#0F4C81" stroke-opacity="0.4" stroke-width="0.9">
           <path d="M84 86 L110 114" />
           <path d="M112 86 L138 114" />
@@ -392,7 +702,13 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M168 86 L194 114" />
           <path d="M196 86 L222 114" />
         </g>
-        <path d="M256 88 L282 88 L282 112 L256 112 Z" fill="#CBD5E1" stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.9" />
+        <path
+          d="M256 88 L282 88 L282 112 L256 112 Z"
+          fill="#CBD5E1"
+          stroke="#0F4C81"
+          stroke-opacity="0.5"
+          stroke-width="0.9"
+        />
         <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9">
           <rect x="76" y="92" width="44" height="12" rx="6" />
           <rect x="140" y="92" width="44" height="12" rx="6" />
@@ -401,8 +717,28 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M60 176H256" />
           <path d="M60 172v8M256 172v8" />
         </g>
-        <text x="158" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">HELICAL CUTTER · FLUTED BODY</text>
-        <text x="158" y="26" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" fill="#0F4C81" fill-opacity="0.7" letter-spacing="0.6">SHANK Ø · FLUTE COUNT TO DRAWING</text>
+        <text
+          x="158"
+          y="190"
+          text-anchor="middle"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.05em"
+        >
+          HELICAL CUTTER · FLUTED BODY
+        </text>
+        <text
+          x="158"
+          y="26"
+          text-anchor="middle"
+          font-size="7.5"
+          fill="#0F4C81"
+          fill-opacity="0.7"
+          letter-spacing="0.08em"
+        >
+          SHANK Ø · FLUTE COUNT TO DRAWING
+        </text>
       </g>
     )
   }
@@ -421,10 +757,27 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           stroke="#0F4C81"
           stroke-opacity="0.55"
           stroke-width="1.1"
+          filter={`url(#${uid}-lift)`}
         />
-        <path d="M160 40 L232 72 L160 104 L88 72 Z" fill="#DCE3EB" stroke="#0F4C81" stroke-opacity="0.35" stroke-width="0.8" />
+        <path
+          d="M160 40 L232 72 L160 104 L88 72 Z"
+          fill="#DCE3EB"
+          stroke="#0F4C81"
+          stroke-opacity="0.35"
+          stroke-width="0.8"
+        />
         <circle cx="160" cy="100" r="24" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.6" stroke-width="1.1" />
-        <rect x="152" y="90" width="16" height="20" rx="3" fill="#F1F5F9" stroke="#0F4C81" stroke-opacity="0.55" stroke-width="0.9" />
+        <rect
+          x="152"
+          y="90"
+          width="16"
+          height="20"
+          rx="3"
+          fill="#F1F5F9"
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="0.9"
+        />
         <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9">
           <circle cx="124" cy="72" r="5" />
           <circle cx="196" cy="72" r="5" />
@@ -433,7 +786,17 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M88 176H232" />
           <path d="M88 172v8M232 172v8" />
         </g>
-        <text x="160" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">FLAT PLATE · KEYED BORE</text>
+        <text
+          x="160"
+          y="190"
+          text-anchor="middle"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.05em"
+        >
+          FLAT PLATE · KEYED BORE
+        </text>
       </g>
     )
   }
@@ -446,8 +809,21 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M40 100H280" />
         </g>
         <path d="M44 76 H276 L268 68 H52 Z" fill="#CBD5E1" stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9" />
-        <path d="M44 76 H276 V124 H44 Z" fill={`url(#${uid}-steel)`} stroke="#0F4C81" stroke-opacity="0.55" stroke-width="1.1" />
-        <path d="M44 124 H276 L268 132 H52 Z" fill={`url(#${uid}-edge)`} stroke="#0F4C81" stroke-opacity="0.45" stroke-width="0.9" />
+        <path
+          d="M44 76 H276 V124 H44 Z"
+          fill={`url(#${uid}-steel)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.55"
+          stroke-width="1.1"
+          filter={`url(#${uid}-lift)`}
+        />
+        <path
+          d="M44 124 H276 L268 132 H52 Z"
+          fill={`url(#${uid}-edge)`}
+          stroke="#0F4C81"
+          stroke-opacity="0.45"
+          stroke-width="0.9"
+        />
         <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="0.5" stroke-width="0.9">
           {Array.from({ length: 10 }, (_, i) => (
             <circle cx={62 + i * 21} cy="100" r="4.5" />
@@ -457,9 +833,18 @@ const SERRATED_BAR = serratedBar(46, 274, 78, 126, 15);
           <path d="M44 176H276" />
           <path d="M44 172v8M276 172v8" />
         </g>
-        <text x="160" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0F4C81" fill-opacity="0.85" letter-spacing="0.4">PERFORATED STRIP · ROW OF HOLES</text>
+        <text
+          x="160"
+          y="190"
+          text-anchor="middle"
+          font-size="8"
+          fill="#0F4C81"
+          fill-opacity="0.85"
+          letter-spacing="0.05em"
+        >
+          PERFORATED STRIP · ROW OF HOLES
+        </text>
       </g>
     )
   }
 </svg>
-

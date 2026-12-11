@@ -50,3 +50,24 @@
 1. The current active terminal is PowerShell on Windows. Use PowerShell-compatible syntax (semicolons `;` instead of `&&`, `Select-String` instead of `grep`, `Get-Content` instead of `cat`).
 2. For long-running builds, detach via `Start-Process npx.cmd astro build -RedirectStandardOutput build.log` to avoid 60s shell-integration timeout.
 3. ALWAYS quote paths containing square brackets (e.g., `'src/pages/[...slug].astro'`) — PowerShell treats `[...]` as glob.
+
+## Rule: Technical CAD Blueprint SVG Visual & Architecture Standard
+
+1. Visual Default & Aesthetic
+When creating new diagrams, process flows, technical illustrations, or structural UI graphics, **default to a "Technical CAD Blueprint" vector SVG style** instead of raster images or generic flat icons:
+- **Linework**: Crisp hairline strokes (`1px`–`1.5px`), technical drafting aesthetics, dashed dimension lines (`stroke-dasharray`), centerlines, crosshair alignment marks (`+`), and subtle engineering grid backgrounds.
+- **Color Tokens**: Strictly bind to existing CSS variables / Tailwind theme colors (e.g., `currentColor`, `var(--aw-color-primary)`, subtle slate/gray borders) so light/dark modes remain consistent.
+
+2. Typography & Font Boundary (CRITICAL)
+To maintain visual unity with the site's self-hosted **Inter** font (`var(--font-inter)`) while respecting real-world ISO/ASME engineering drafting conventions, follow this strict boundary:
+
+- **Inline UI & Diagram Components (`*.astro` components)**:
+  - **MUST** inherit the site font: `font-family="var(--font-inter), sans-serif"`. **Never** hardcode `ui-monospace` or `monospace`.
+  - Preserve the "technical blueprint" feel by applying uppercase labels (`text-transform: uppercase`), tight-to-wide tracking (`letter-spacing="0.06em"` to `"0.1em"`), and tabular numerals (`font-variant-numeric: tabular-nums`) for specifications/tolerances.
+- **Standalone Product Blueprint Assets (`public/images/products/axis-*-blueprint.svg`)**:
+  - **DO NOT** convert these to inline SVGs, **DO NOT** embed base64 fonts, and **DO NOT** modify `src/pages/products/[...slug].astro` to change how they render.
+  - Keep them loaded via standard `<img>` tags with descriptive `alt` attributes for SEO, preserving their standalone monospace CAD dimension styling.
+
+3. Scope of Execution
+- Apply the Inter font migration **only** to existing inline SVG components (`BladeBlueprint.astro`, `SupplierBlueprint.astro`, `ProcessFlowDiagram.astro`, `ProcessGlyph.astro`, etc.).
+- Apply the full Technical CAD Blueprint standard to **all newly created** diagrams and visual components going forward.
