@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576" width="1024" height="576" role="img" aria-label="Technical CAD blueprint of pointed tip blade geometries: a pointed piercing tip blade, a rotary punch disc with three points and a pointed slitter knife, all dimensioned to the buyer drawing.">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0F4C81" stroke-opacity="0.11" stroke-width="1.45"/>
+    </pattern>
+    <pattern id="grid-lg" width="160" height="160" patternUnits="userSpaceOnUse">
+      <rect width="160" height="160" fill="url(#grid)"/>
+      <path d="M160 0H0V160" fill="none" stroke="#0F4C81" stroke-opacity="0.22" stroke-width="1.45"/>
+    </pattern>
+    <linearGradient id="steel" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="38%" stop-color="#D7DFE9"/>
+      <stop offset="62%" stop-color="#B7C3D1"/>
+      <stop offset="100%" stop-color="#8FA0B4"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="45%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1L10 5L0 9Z" fill="#0F4C81" fill-opacity="1.00"/>
+    </marker>
+  </defs>
+  <rect width="1024" height="576" fill="#F8FAFC"/>
+  <rect width="1024" height="576" fill="url(#grid-lg)"/>
+  <rect x="16" y="16" width="992" height="544" fill="none" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.17"/>
+  <rect x="28" y="28" width="968" height="520" fill="none" stroke="#0F4C81" stroke-opacity="0.43" stroke-width="1.45"/>
+
+  <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.74">
+    <path d="M28 52h22M39 41v22"/>
+    <path d="M996 52h-22M985 41v22"/>
+    <path d="M28 524h22M39 513v22"/>
+    <path d="M996 524h-22M985 513v22"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0F4C81">
+    <text x="46" y="58" font-size="17" letter-spacing="2.2" fill-opacity="1.00" font-weight="700">POINTED TIP BLADES — GENERAL ARRANGEMENT</text>
+    <text x="46" y="80" font-size="11" letter-spacing="1.2" fill-opacity="1.00">PIERCING, PUNCHING AND INSERTION FORMS · TIP ANGLE, RELIEF AND EDGE RADIUS TAKEN FROM THE DRAWING</text>
+  </g>
+  <g>
+    <g>
+      <rect x="44.0" y="104.0" width="292.0" height="248.0" fill="none" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.45"/>
+      <text x="44.0" y="94.0" font-family="ui-monospace, monospace" font-size="14" letter-spacing="1.2" fill="#0F4C81" fill-opacity="1.00" font-weight="700">VIEW A · POINTED PIERCING BLADE</text>
+    </g>
+    <g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30" stroke-dasharray="14 5 4 5">
+      <path d="M190.0 108.0V322.0"/>
+    </g>
+    <path d="M150.0 306.0L230.0 306.0L230.0 234.0L190.0 134.0L150.0 234.0Z" fill="url(#steel)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.03"/>
+    <path d="M150.0 234.0L190.0 134.0L230.0 234.0" fill="none" stroke="#FFFFFF" stroke-opacity="1.00" stroke-width="2.32"/>
+    <path d="M150.0 306.0L230.0 306.0" fill="none" stroke="url(#edge)" stroke-width="5.80"/>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.45">
+      <path d="M138.0 252.0L160.0 224.0"/>
+      <path d="M242.0 252.0L220.0 224.0"/>
+      <path d="M140.0 248.0A 62 62 0 0 1 240.0 248.0" fill="none" stroke-dasharray="4 3"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.32">
+      <path d="M224.0 226.0L268.0 262.0"/>
+    </g>
+    <text x="328.0" y="266.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0F4C81" fill-opacity="1.00" font-weight="700">TIP ANGLE TO DRAWING</text>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.32">
+      <path d="M156.0 228.0L106.0 270.0"/>
+    </g>
+    <text x="52.0" y="274.0" text-anchor="start" font-family="ui-monospace, monospace" font-size="13" fill="#0F4C81" fill-opacity="1.00" font-weight="700">RELIEF ANGLE</text>
+    </g>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="190.0" y="378.0" text-anchor="middle" font-size="15" letter-spacing="0.9" fill-opacity="1.00" font-weight="700">POINTED TIP BLADE</text>
+      <text x="190.0" y="397.0" text-anchor="middle" font-size="12" letter-spacing="0.4" fill-opacity="1.00">TIP ANGLE / RELIEF TO DRAWING</text>
+    </g>
+  </g>
+  <g>
+    <g>
+      <rect x="366.0" y="104.0" width="292.0" height="248.0" fill="none" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.45"/>
+      <text x="366.0" y="94.0" font-family="ui-monospace, monospace" font-size="14" letter-spacing="1.2" fill="#0F4C81" fill-opacity="1.00" font-weight="700">VIEW B · ROTARY PUNCH DISC</text>
+    </g>
+    <g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30" stroke-dasharray="14 5 4 5">
+      <path d="M512.0 112.0V324.0"/>
+      <path d="M406.0 218.0H618.0"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <path d="M512.0 126.0V110.0"/>
+      <path d="M512.0 310.0V326.0"/>
+      <path d="M512.0 110.0V326.0" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    </g>
+    <text x="506.0" y="348.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0F4C81" fill-opacity="1.00" font-weight="600">OD TO DRAWING</text>
+    <path d="M584.0 218.0L558.0 138.3L476.0 155.6L476.0 155.6L420.0 218.0L476.0 280.4L476.0 280.4L558.0 297.7L584.0 218.0Z" fill="url(#steel)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.03"/>
+    <circle cx="512.0" cy="218.0" r="72.0" fill="none" stroke="#FFFFFF" stroke-opacity="1.00" stroke-width="2.03"/>
+    <circle cx="512.0" cy="218.0" r="27.6" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+    <circle cx="512.0" cy="218.0" r="17.5" fill="none" stroke="#0F4C81" stroke-opacity="0.72" stroke-width="1.20"/>
+    <g fill="#F1F5F9" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <circle cx="554.3" cy="218.0" r="6"/>
+      <circle cx="512.0" cy="175.7" r="6"/>
+      <circle cx="469.7" cy="218.0" r="6"/>
+      <circle cx="512.0" cy="260.3" r="6"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.32">
+      <path d="M562.6 167.4L624.0 161.0"/>
+    </g>
+    <text x="652.0" y="162.8" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0F4C81" fill-opacity="1.00" font-weight="700">POINT PROFILE</text>
+    </g>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="512.0" y="378.0" text-anchor="middle" font-size="15" letter-spacing="0.9" fill-opacity="1.00" font-weight="700">ROTARY PUNCH DISC</text>
+      <text x="512.0" y="397.0" text-anchor="middle" font-size="12" letter-spacing="0.4" fill-opacity="1.00">POINT PROFILE / BORE TO DRAWING</text>
+    </g>
+  </g>
+  <g>
+    <g>
+      <rect x="688.0" y="104.0" width="292.0" height="248.0" fill="none" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.45"/>
+      <text x="688.0" y="94.0" font-family="ui-monospace, monospace" font-size="14" letter-spacing="1.2" fill="#0F4C81" fill-opacity="1.00" font-weight="700">VIEW C · POINTED SLITTER KNIFE</text>
+    </g>
+    <g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30" stroke-dasharray="14 5 4 5">
+      <path d="M700.0 218.0H968.0"/>
+    </g>
+    <path d="M770.0 184.0L944.0 184.0L944.0 252.0L770.0 252.0L724.0 218.0Z" fill="url(#steel)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.89"/>
+    <path d="M770.0 184.0L724.0 218.0L770.0 252.0" fill="none" stroke="url(#edge)" stroke-width="4.64"/>
+    <path d="M770.0 184.0L944.0 184.0" fill="none" stroke="#FFFFFF" stroke-opacity="1.00" stroke-width="2.03"/>
+    <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <rect x="784.7" y="212.0" width="52" height="12" rx="6"/>
+      <rect x="826.0" y="212.0" width="52" height="12" rx="6"/>
+      <rect x="867.3" y="212.0" width="52" height="12" rx="6"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.32">
+      <path d="M746.0 218.0L728.0 272.0"/>
+    </g>
+    <text x="694.0" y="276.0" text-anchor="start" font-family="ui-monospace, monospace" font-size="13" fill="#0F4C81" fill-opacity="1.00" font-weight="700">POINT RADIUS TO DRAWING</text>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.32">
+      <path d="M934.0 186.0L920.0 150.0"/>
+    </g>
+    <text x="974.0" y="146.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0F4C81" fill-opacity="1.00" font-weight="700">BEVEL ANGLE</text>
+    </g>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="834.0" y="378.0" text-anchor="middle" font-size="15" letter-spacing="0.9" fill-opacity="1.00" font-weight="700">POINTED SLITTER KNIFE</text>
+      <text x="834.0" y="397.0" text-anchor="middle" font-size="12" letter-spacing="0.4" fill-opacity="1.00">POINT RADIUS TO DRAWING</text>
+    </g>
+  </g>
+  <g>
+    <rect x="676" y="452" width="320" height="86" fill="#FFFFFF" fill-opacity="1.00" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.89"/>
+    <path d="M676 478H996M676 508H996M836 478V538" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="686" y="470" font-size="11" letter-spacing="1.2" fill-opacity="1.00" font-weight="700">DRAWING</text>
+      <text x="686" y="497" font-size="15" letter-spacing="0.8" fill-opacity="1.00" font-weight="700">POINTED TIP</text>
+      <text x="846" y="470" font-size="11" letter-spacing="1.2" fill-opacity="1.00" font-weight="700">SCALE</text>
+      <text x="846" y="497" font-size="15" letter-spacing="0.8" fill-opacity="1.00" font-weight="700">NTS</text>
+      <text x="686" y="531" font-size="11" letter-spacing="1" fill-opacity="1.00" font-weight="700">GRADES</text>
+      <text x="746" y="531" font-size="12" letter-spacing="0.6" fill-opacity="1.00">D2 · SKD11</text>
+      <text x="846" y="531" font-size="12" letter-spacing="0.6" fill-opacity="1.00">M2 HSS · CARBIDE</text>
+    </g>
+  </g>
+
+  <g font-family="ui-monospace, monospace" fill="#0F4C81">
+    <text x="46" y="470" font-size="13" letter-spacing="1.2" fill-opacity="1.00" font-weight="700">NOTES</text>
+    <text x="46" y="490" font-size="12" letter-spacing="0.2" fill-opacity="1.00">1. GEOMETRY SHOWN IS THE PRODUCTION FORM — NOT A STOCK SIZE.</text>
+    <text x="46" y="508" font-size="12" letter-spacing="0.2" fill-opacity="1.00">2. FINAL SIZE, ANGLE, HARDNESS AND TOLERANCE ARE CONFIRMED FROM THE DRAWING.</text>
+    <text x="46" y="526" font-size="12" letter-spacing="0.2" fill-opacity="1.00">3. GRAPHICAL CONTENT ONLY — NO INVENTORY DIMENSION IS PUBLISHED ON THIS SHEET.</text>
+  </g>
+</svg>

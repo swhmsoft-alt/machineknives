@@ -38,6 +38,11 @@ export interface AxisEntry {
   sourceGroupCount: number | null;
   /** Hero image — placeholder until real photography is supplied. */
   heroImage: string;
+  /**
+   * Alt text for the hero image. Optional: when absent the template falls
+   * back to a generic description built from the H1.
+   */
+  heroAlt?: string;
   reviewRequired: boolean;
   /** ISO date of the human sign-off; present once reviewRequired is false. */
   reviewedAt?: string;
@@ -355,12 +360,127 @@ const INDUSTRY_AXIS_ENTRIES_2: AxisEntry[] = [
 const AXIS_REVIEW_REQUIRED = false;
 const AXIS_REVIEWED_AT = '2026-12-07';
 
+/**
+ * Per-axis hero artwork.
+ *
+ * Every axis page — shape and industry alike — carries a technical CAD
+ * blueprint sheet drawn from the blade geometries that axis covers (generated
+ * by `scripts/generate-axis-blueprints.mjs` into
+ * `public/images/products/axis-<slug>-blueprint.svg`). The sheet shows FORM
+ * only — no stock size is printed on it, so it can never mislead a buyer.
+ */
+const INDUSTRY_BLUEPRINTS: Record<string, { heroImage: string; heroAlt: string }> = {
+  packaging: {
+    heroImage: '/images/products/axis-packaging-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of packaging blade geometries: a rotary form-fill-seal knife, a circular film slitter disc and a straight pouch knife, all dimensioned to the buyer drawing.',
+  },
+  'paper-cutting': {
+    heroImage: '/images/products/axis-paper-cutting-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of paper cutting blade geometries: a slitter disc, a toothed trimmer disc and a tapered guillotine paper knife, all dimensioned to the buyer drawing.',
+  },
+  'food-processing': {
+    heroImage: '/images/products/axis-food-processing-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of food processing blade geometries: a slicing disc, a band knife coil and a straight portioning knife, all dimensioned to the buyer drawing.',
+  },
+  'rubber-tire': {
+    heroImage: '/images/products/axis-rubber-tire-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of rubber and tire processing blade geometries: a tire cutter disc, a toothed shredder disc and a hooked shredder blade, all dimensioned to the buyer drawing.',
+  },
+  'textile-nonwoven': {
+    heroImage: '/images/products/axis-textile-nonwoven-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of textile and non-woven cutting blade geometries: a round cross-cut knife, a toothed slitter disc and a straight fibre cutting knife, all dimensioned to the buyer drawing.',
+  },
+  'meat-poultry': {
+    heroImage: '/images/products/axis-meat-poultry-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of meat and poultry processing blade geometries: a portioning disc, a straight cutting-line knife and a hook comb deboning knife, all dimensioned to the buyer drawing.',
+  },
+  'plastic-cutting': {
+    heroImage: '/images/products/axis-plastic-cutting-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of plastic cutting blade geometries: a granulator rotor, a segmented shredder disc and a straight plastic film knife, all dimensioned to the buyer drawing.',
+  },
+  metalworking: {
+    heroImage: '/images/products/axis-metalworking-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of metalworking blade geometries: a coil slitting disc, an open-centre ring knife and a tapered shear knife, all dimensioned to the buyer drawing.',
+  },
+  'leather-cutting': {
+    heroImage: '/images/products/axis-leather-cutting-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of leather cutting blade geometries: a round leather cutter, a skiving wedge knife and a straight splitting knife, all dimensioned to the buyer drawing.',
+  },
+  'divider-machine': {
+    heroImage: '/images/products/axis-divider-machine-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of divider machine blade geometries: a dividing disc, a straight lane separator and a tapered splitting knife, all dimensioned to the buyer drawing.',
+  },
+  'carton-cutting': {
+    heroImage: '/images/products/axis-carton-cutting-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of carton cutting blade geometries: a carton cutting disc, a straight slotting blade and a tapered erector blade, all dimensioned to the buyer drawing.',
+  },
+  cardboard: {
+    heroImage: '/images/products/axis-cardboard-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of cardboard cutting blade geometries: a corrugated slitting disc, a toothed cross-cut disc and a straight board trimming knife, all dimensioned to the buyer drawing.',
+  },
+  'lithium-electrode': {
+    heroImage: '/images/products/axis-lithium-electrode-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of lithium electrode blade geometries: an electrode slitting disc, an open-centre splitting ring knife and a straight coated foil knife, all dimensioned to the buyer drawing.',
+  },
+  'wood-garden': {
+    heroImage: '/images/products/axis-wood-garden-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of wood and garden blade geometries: a circular saw blade, a toothed mower disc and a hooked chipper knife, all dimensioned to the buyer drawing.',
+  },
+};
+
+/**
+ * Shape-axis hero artwork. Each shape axis gets its own three-panel profile
+ * sheet: the forms that axis is named after, not one shared placeholder.
+ */
+const SHAPE_BLUEPRINTS: Record<string, { heroImage: string; heroAlt: string }> = {
+  'pointed-tip': {
+    heroImage: '/images/products/axis-pointed-tip-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of pointed tip blade geometries: a pointed piercing tip blade, a rotary punch disc with three points and a pointed slitter knife, all dimensioned to the buyer drawing.',
+  },
+  razor: {
+    heroImage: '/images/products/axis-razor-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of industrial razor blade geometries: a single-edge razor blade, a double-edge razor blade and a razor slitter disc with insert slots, all dimensioned to the buyer drawing.',
+  },
+  saw: {
+    heroImage: '/images/products/axis-saw-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of saw blade geometries: a circular saw blade with gullet teeth, a band saw blade and a segmented carbide-tipped saw blade, all dimensioned to the buyer drawing.',
+  },
+  carbide: {
+    heroImage: '/images/products/axis-carbide-blueprint.svg',
+    heroAlt:
+      'Technical CAD blueprint of carbide knife geometries: a solid carbide knife, a carbide-tipped holder with brazed tips and a carbide insert plate, all dimensioned to the buyer drawing.',
+  },
+};
+
 /** Every axis entry, shape axis first. */
 export const AXIS_CATALOG: AxisEntry[] = [
   ...SHAPE_AXIS_ENTRIES,
   ...INDUSTRY_AXIS_ENTRIES,
   ...INDUSTRY_AXIS_ENTRIES_2,
-].map((entry) => ({ ...entry, reviewRequired: AXIS_REVIEW_REQUIRED, reviewedAt: AXIS_REVIEWED_AT }));
+].map((entry) => ({
+  ...entry,
+  // Every axis page carries its own CAD blueprint sheet.
+  ...(SHAPE_BLUEPRINTS[entry.slug] ?? INDUSTRY_BLUEPRINTS[entry.slug] ?? {}),
+  reviewRequired: AXIS_REVIEW_REQUIRED,
+  reviewedAt: AXIS_REVIEWED_AT,
+}));
 
 const AXIS_BY_SLUG = new Map(AXIS_CATALOG.map((entry) => [entry.slug, entry]));
 

@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576" width="1024" height="576" role="img" aria-label="Technical CAD blueprint of saw blade geometries: a circular saw blade with gullet teeth, a band saw blade and a segmented carbide-tipped saw blade, all dimensioned to the buyer drawing.">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0F4C81" stroke-opacity="0.11" stroke-width="1.45"/>
+    </pattern>
+    <pattern id="grid-lg" width="160" height="160" patternUnits="userSpaceOnUse">
+      <rect width="160" height="160" fill="url(#grid)"/>
+      <path d="M160 0H0V160" fill="none" stroke="#0F4C81" stroke-opacity="0.22" stroke-width="1.45"/>
+    </pattern>
+    <linearGradient id="steel" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="38%" stop-color="#D7DFE9"/>
+      <stop offset="62%" stop-color="#B7C3D1"/>
+      <stop offset="100%" stop-color="#8FA0B4"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="45%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1L10 5L0 9Z" fill="#0F4C81" fill-opacity="1.00"/>
+    </marker>
+  </defs>
+  <rect width="1024" height="576" fill="#F8FAFC"/>
+  <rect width="1024" height="576" fill="url(#grid-lg)"/>
+  <rect x="16" y="16" width="992" height="544" fill="none" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.17"/>
+  <rect x="28" y="28" width="968" height="520" fill="none" stroke="#0F4C81" stroke-opacity="0.43" stroke-width="1.45"/>
+
+  <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.74">
+    <path d="M28 52h22M39 41v22"/>
+    <path d="M996 52h-22M985 41v22"/>
+    <path d="M28 524h22M39 513v22"/>
+    <path d="M996 524h-22M985 513v22"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0F4C81">
+    <text x="46" y="58" font-size="17" letter-spacing="2.2" fill-opacity="1.00" font-weight="700">SAW BLADES &amp; TOOTHED KNIVES — GENERAL ARRANGEMENT</text>
+    <text x="46" y="80" font-size="11" letter-spacing="1.2" fill-opacity="1.00">CIRCULAR, BAND AND SEGMENTED SAW FORMS · TOOTH PROFILE, PITCH AND SET MATCHED TO THE MATERIAL</text>
+  </g>
+  <g>
+    <g>
+      <rect x="44.0" y="104.0" width="292.0" height="248.0" fill="none" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.45"/>
+      <text x="44.0" y="94.0" font-family="ui-monospace, monospace" font-size="14" letter-spacing="1.2" fill="#0F4C81" fill-opacity="1.00" font-weight="700">VIEW A · CIRCULAR SAW BLADE</text>
+    </g>
+    <g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30" stroke-dasharray="14 5 4 5">
+      <path d="M190.0 112.0V324.0"/>
+      <path d="M84.0 218.0H296.0"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <path d="M190.0 126.0V110.0"/>
+      <path d="M190.0 310.0V326.0"/>
+      <path d="M190.0 110.0V326.0" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    </g>
+    <text x="184.0" y="348.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0F4C81" fill-opacity="1.00" font-weight="600">OD TO DRAWING</text>
+    <path d="M267.0 218.0L281.8 211.5L266.1 206.0L266.1 206.0L279.6 197.2L263.2 194.2L263.2 194.2L275.3 183.5L258.6 183.0L258.6 183.0L268.8 170.5L252.3 172.7L252.3 172.7L260.4 158.8L244.4 163.6L244.4 163.6L250.3 148.5L235.3 155.7L235.3 155.7L238.7 139.9L225.0 149.4L225.0 149.4L225.9 133.3L213.8 144.8L213.8 144.8L212.2 128.7L202.0 141.9L202.0 141.9L197.9 126.3L190.0 141.0L190.0 141.0L183.5 126.2L178.0 141.9L178.0 141.9L169.2 128.4L166.2 144.8L166.2 144.8L155.5 132.7L155.0 149.4L155.0 149.4L142.5 139.2L144.7 155.7L144.7 155.7L130.8 147.6L135.6 163.6L135.6 163.6L120.5 157.7L127.7 172.7L127.7 172.7L111.9 169.3L121.4 183.0L121.4 183.0L105.3 182.1L116.8 194.2L116.8 194.2L100.7 195.8L113.9 206.0L113.9 206.0L98.3 210.1L113.0 218.0L113.0 218.0L98.2 224.5L113.9 230.0L113.9 230.0L100.4 238.8L116.8 241.8L116.8 241.8L104.7 252.5L121.4 253.0L121.4 253.0L111.2 265.5L127.7 263.3L127.7 263.3L119.6 277.2L135.6 272.4L135.6 272.4L129.7 287.5L144.7 280.3L144.7 280.3L141.3 296.1L155.0 286.6L155.0 286.6L154.1 302.7L166.2 291.2L166.2 291.2L167.8 307.3L178.0 294.1L178.0 294.1L182.1 309.7L190.0 295.0L190.0 295.0L196.5 309.8L202.0 294.1L202.0 294.1L210.8 307.6L213.8 291.2L213.8 291.2L224.5 303.3L225.0 286.6L225.0 286.6L237.5 296.8L235.3 280.3L235.3 280.3L249.2 288.4L244.4 272.4L244.4 272.4L259.5 278.3L252.3 263.3L252.3 263.3L268.1 266.7L258.6 253.0L258.6 253.0L274.7 253.9L263.2 241.8L263.2 241.8L279.3 240.2L266.1 230.0L266.1 230.0L281.7 225.9L267.0 218.0Z" fill="url(#steel)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.89"/>
+    <circle cx="190.0" cy="218.0" r="75.0" fill="none" stroke="#FFFFFF" stroke-opacity="1.00" stroke-width="2.03"/>
+    <circle cx="190.0" cy="218.0" r="51.5" fill="#E7ECF3" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.45"/>
+    <circle cx="190.0" cy="218.0" r="25.8" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.74"/>
+    <circle cx="190.0" cy="218.0" r="16.6" fill="none" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.20"/>
+    <g fill="#F1F5F9" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <circle cx="228.6" cy="218.0" r="5.5"/>
+      <circle cx="170.7" cy="184.5" r="5.5"/>
+      <circle cx="170.7" cy="251.5" r="5.5"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.32">
+      <path d="M245.2 161.0L302.0 155.4"/>
+    </g>
+    <text x="330.0" y="157.3" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0F4C81" fill-opacity="1.00" font-weight="700">TOOTH PROFILE</text>
+    </g>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="190.0" y="378.0" text-anchor="middle" font-size="15" letter-spacing="0.9" fill-opacity="1.00" font-weight="700">CIRCULAR SAW BLADE</text>
+      <text x="190.0" y="397.0" text-anchor="middle" font-size="12" letter-spacing="0.4" fill-opacity="1.00">TOOTH PROFILE / ARBOR TO DRAWING</text>
+    </g>
+  </g>
+  <g>
+    <g>
+      <rect x="366.0" y="104.0" width="292.0" height="248.0" fill="none" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.45"/>
+      <text x="366.0" y="94.0" font-family="ui-monospace, monospace" font-size="14" letter-spacing="1.2" fill="#0F4C81" fill-opacity="1.00" font-weight="700">VIEW B · BAND SAW BLADE</text>
+    </g>
+    <g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30" stroke-dasharray="14 5 4 5">
+      <path d="M380.0 218.0H644.0"/>
+    </g>
+    <path d="M404.0 192.0L408.9 183.0L413.8 192.0L418.7 183.0L423.6 192.0L428.5 183.0L433.5 192.0L438.4 183.0L443.3 192.0L448.2 183.0L453.1 192.0L458.0 183.0L462.9 192.0L467.8 183.0L472.7 192.0L477.6 183.0L482.5 192.0L487.5 183.0L492.4 192.0L497.3 183.0L502.2 192.0L507.1 183.0L512.0 192.0L516.9 183.0L521.8 192.0L526.7 183.0L531.6 192.0L536.5 183.0L541.5 192.0L546.4 183.0L551.3 192.0L556.2 183.0L561.1 192.0L566.0 183.0L570.9 192.0L575.8 183.0L580.7 192.0L585.6 183.0L590.5 192.0L595.5 183.0L600.4 192.0L605.3 183.0L610.2 192.0L615.1 183.0L620.0 192.0L620.0 248.0L404.0 248.0Z" fill="url(#steel)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.74"/>
+    <path d="M404.0 192.0H620.0" fill="none" stroke="#FFFFFF" stroke-opacity="1.00" stroke-width="1.89"/>
+    <path d="M404.0 248.0H620.0" fill="none" stroke="url(#edge)" stroke-width="4.35"/>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.32">
+      <path d="M448.0 184.0L420.0 152.0"/>
+    </g>
+    <text x="424.0" y="148.0" text-anchor="start" font-family="ui-monospace, monospace" font-size="13" fill="#0F4C81" fill-opacity="1.00" font-weight="700">GULLET PROFILE TO DRAWING</text>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.32">
+      <path d="M604.0 248.0L596.0 284.0"/>
+    </g>
+    <text x="652.0" y="288.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0F4C81" fill-opacity="1.00" font-weight="700">THICKNESS TO DRAWING</text>
+    </g>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="512.0" y="378.0" text-anchor="middle" font-size="15" letter-spacing="0.9" fill-opacity="1.00" font-weight="700">BAND SAW BLADE</text>
+      <text x="512.0" y="397.0" text-anchor="middle" font-size="12" letter-spacing="0.4" fill-opacity="1.00">GULLET PROFILE TO DRAWING</text>
+    </g>
+  </g>
+  <g>
+    <g>
+      <rect x="688.0" y="104.0" width="292.0" height="248.0" fill="none" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.45"/>
+      <text x="688.0" y="94.0" font-family="ui-monospace, monospace" font-size="14" letter-spacing="1.2" fill="#0F4C81" fill-opacity="1.00" font-weight="700">VIEW C · SEGMENTED SAW BLADE</text>
+    </g>
+    <g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30" stroke-dasharray="14 5 4 5">
+      <path d="M706.0 218.0H962.0"/>
+    </g>
+    <g>
+      <path d="M726.0 194.0L729.4 185.0L732.9 194.0L736.3 185.0L739.8 194.0L743.2 185.0L746.7 194.0L750.1 185.0L753.6 194.0L757.0 185.0L760.4 194.0L763.9 185.0L767.3 194.0L770.8 185.0L774.2 194.0L777.7 185.0L781.1 194.0L784.6 185.0L788.0 194.0L788.0 248.0L726.0 248.0Z" fill="url(#steel)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+      <g fill="#94A3B8" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+        <rect x="725.4" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="732.3" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="739.2" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="746.1" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="753.0" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="759.9" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="766.8" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="773.7" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="780.6" y="182.0" width="8" height="9" rx="1.5"/>
+      </g>
+    </g>
+    <g>
+      <path d="M803.0 194.0L806.4 185.0L809.9 194.0L813.3 185.0L816.8 194.0L820.2 185.0L823.7 194.0L827.1 185.0L830.6 194.0L834.0 185.0L837.4 194.0L840.9 185.0L844.3 194.0L847.8 185.0L851.2 194.0L854.7 185.0L858.1 194.0L861.6 185.0L865.0 194.0L865.0 248.0L803.0 248.0Z" fill="url(#steel)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+      <g fill="#94A3B8" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+        <rect x="802.4" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="809.3" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="816.2" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="823.1" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="830.0" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="836.9" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="843.8" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="850.7" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="857.6" y="182.0" width="8" height="9" rx="1.5"/>
+      </g>
+    </g>
+    <g>
+      <path d="M880.0 194.0L883.4 185.0L886.9 194.0L890.3 185.0L893.8 194.0L897.2 185.0L900.7 194.0L904.1 185.0L907.6 194.0L911.0 185.0L914.4 194.0L917.9 185.0L921.3 194.0L924.8 185.0L928.2 194.0L931.7 185.0L935.1 194.0L938.6 185.0L942.0 194.0L942.0 248.0L880.0 248.0Z" fill="url(#steel)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+      <g fill="#94A3B8" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+        <rect x="879.4" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="886.3" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="893.2" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="900.1" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="907.0" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="913.9" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="920.8" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="927.7" y="182.0" width="8" height="9" rx="1.5"/>
+        <rect x="934.6" y="182.0" width="8" height="9" rx="1.5"/>
+      </g>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.32">
+      <path d="M756.0 182.0L730.0 152.0"/>
+    </g>
+    <text x="734.0" y="148.0" text-anchor="start" font-family="ui-monospace, monospace" font-size="13" fill="#0F4C81" fill-opacity="1.00" font-weight="700">CARBIDE TIP TO DRAWING</text>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.32">
+      <path d="M844.8 248.0L824.8 284.0"/>
+    </g>
+    <text x="974.0" y="288.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#0F4C81" fill-opacity="1.00" font-weight="700">SEGMENT WIDTH</text>
+    </g>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="834.0" y="378.0" text-anchor="middle" font-size="15" letter-spacing="0.9" fill-opacity="1.00" font-weight="700">SEGMENTED SAW BLADE</text>
+      <text x="834.0" y="397.0" text-anchor="middle" font-size="12" letter-spacing="0.4" fill-opacity="1.00">CARBIDE TIP TO DRAWING</text>
+    </g>
+  </g>
+  <g>
+    <rect x="676" y="452" width="320" height="86" fill="#FFFFFF" fill-opacity="1.00" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.89"/>
+    <path d="M676 478H996M676 508H996M836 478V538" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="686" y="470" font-size="11" letter-spacing="1.2" fill-opacity="1.00" font-weight="700">DRAWING</text>
+      <text x="686" y="497" font-size="15" letter-spacing="0.8" fill-opacity="1.00" font-weight="700">SAW</text>
+      <text x="846" y="470" font-size="11" letter-spacing="1.2" fill-opacity="1.00" font-weight="700">SCALE</text>
+      <text x="846" y="497" font-size="15" letter-spacing="0.8" fill-opacity="1.00" font-weight="700">NTS</text>
+      <text x="686" y="531" font-size="11" letter-spacing="1" fill-opacity="1.00" font-weight="700">GRADES</text>
+      <text x="746" y="531" font-size="12" letter-spacing="0.6" fill-opacity="1.00">D2 · SKD11</text>
+      <text x="846" y="531" font-size="12" letter-spacing="0.6" fill-opacity="1.00">M2 HSS · CARBIDE</text>
+    </g>
+  </g>
+
+  <g font-family="ui-monospace, monospace" fill="#0F4C81">
+    <text x="46" y="470" font-size="13" letter-spacing="1.2" fill-opacity="1.00" font-weight="700">NOTES</text>
+    <text x="46" y="490" font-size="12" letter-spacing="0.2" fill-opacity="1.00">1. GEOMETRY SHOWN IS THE PRODUCTION FORM — NOT A STOCK SIZE.</text>
+    <text x="46" y="508" font-size="12" letter-spacing="0.2" fill-opacity="1.00">2. FINAL SIZE, ANGLE, HARDNESS AND TOLERANCE ARE CONFIRMED FROM THE DRAWING.</text>
+    <text x="46" y="526" font-size="12" letter-spacing="0.2" fill-opacity="1.00">3. GRAPHICAL CONTENT ONLY — NO INVENTORY DIMENSION IS PUBLISHED ON THIS SHEET.</text>
+  </g>
+</svg>

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576" width="1024" height="576" role="img" aria-label="Technical CAD blueprint of rubber and tire processing blade geometries: a tire cutter disc, a toothed shredder disc and a hooked shredder blade, all dimensioned to the buyer drawing.">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0F4C81" stroke-opacity="0.11" stroke-width="1.45"/>
+    </pattern>
+    <pattern id="grid-lg" width="160" height="160" patternUnits="userSpaceOnUse">
+      <rect width="160" height="160" fill="url(#grid)"/>
+      <path d="M160 0H0V160" fill="none" stroke="#0F4C81" stroke-opacity="0.22" stroke-width="1.45"/>
+    </pattern>
+    <linearGradient id="steel" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="38%" stop-color="#D7DFE9"/>
+      <stop offset="62%" stop-color="#B7C3D1"/>
+      <stop offset="100%" stop-color="#8FA0B4"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="45%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1L10 5L0 9Z" fill="#0F4C81" fill-opacity="1.00"/>
+    </marker>
+  </defs>
+  <rect width="1024" height="576" fill="#F8FAFC"/>
+  <rect width="1024" height="576" fill="url(#grid-lg)"/>
+  <rect x="16" y="16" width="992" height="544" fill="none" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.17"/>
+  <rect x="28" y="28" width="968" height="520" fill="none" stroke="#0F4C81" stroke-opacity="0.43" stroke-width="1.45"/>
+
+  <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.74">
+    <path d="M28 52h22M39 41v22"/>
+    <path d="M996 52h-22M985 41v22"/>
+    <path d="M28 524h22M39 513v22"/>
+    <path d="M996 524h-22M985 513v22"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0F4C81">
+    <text x="46" y="58" font-size="17" letter-spacing="2.2" fill-opacity="1.00" font-weight="700">RUBBER &amp; TIRE PROCESSING BLADES — GENERAL ARRANGEMENT</text>
+    <text x="46" y="80" font-size="11" letter-spacing="1.2" fill-opacity="1.00">SHOCK-LOADED CUTTING FORMS · EDGE GEOMETRY AND GRADE MATCHED TO THE MATERIAL</text>
+  </g>
+  <g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30" stroke-dasharray="14 5 4 5">
+      <path d="M212.0 112.0V332.0"/>
+      <path d="M102.0 222.0H322.0"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <path d="M212.0 126.0V110.0"/>
+      <path d="M212.0 318.0V334.0"/>
+      <path d="M212.0 110.0V334.0" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    </g>
+    <text x="206.0" y="356.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0F4C81" fill-opacity="1.00" font-weight="600">OD TO DRAWING</text>
+    <circle cx="212.0" cy="222.0" r="96.0" fill="url(#steel)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.74"/>
+    <circle cx="212.0" cy="222.0" r="87.0" fill="none" stroke="#FFFFFF" stroke-opacity="1.00" stroke-width="1.89"/>
+    <circle cx="212.0" cy="222.0" r="59.5" fill="none" stroke="#0F4C81" stroke-opacity="0.84" stroke-width="1.20" stroke-dasharray="4 3"/>
+    <circle cx="212.0" cy="222.0" r="28.8" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+    <circle cx="212.0" cy="222.0" r="18.2" fill="none" stroke="#0F4C81" stroke-opacity="0.72" stroke-width="1.20"/>
+    <g fill="#F1F5F9" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <circle cx="256.2" cy="222.0" r="6"/>
+      <circle cx="212.0" cy="177.8" r="6"/>
+      <circle cx="167.8" cy="222.0" r="6"/>
+      <circle cx="212.0" cy="266.2" r="6"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.32">
+      <path d="M281.1 152.9L260.0 174.0"/>
+    </g>
+    <text x="285.0" y="152.9" text-anchor="start" font-family="ui-monospace, monospace" font-size="13" fill="#0F4C81" fill-opacity="1.00" font-weight="700">R</text>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="212.0" y="378.0" text-anchor="middle" font-size="15" letter-spacing="0.9" fill-opacity="1.00" font-weight="700">VIEW A · TIRE CUTTER DISC</text>
+      <text x="212.0" y="397.0" text-anchor="middle" font-size="12" letter-spacing="0.4" fill-opacity="1.00">BORE / KEYWAY TO DRAWING</text>
+    </g>
+  </g>
+  <g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30" stroke-dasharray="14 5 4 5">
+      <path d="M524.0 112.0V332.0"/>
+      <path d="M414.0 222.0H634.0"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <path d="M524.0 126.0V110.0"/>
+      <path d="M524.0 318.0V334.0"/>
+      <path d="M524.0 110.0V334.0" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    </g>
+    <text x="518.0" y="356.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0F4C81" fill-opacity="1.00" font-weight="600">OD TO DRAWING</text>
+    <path d="M606.0 222.0L619.5 212.3L603.9 203.8L603.9 203.8L615.0 191.3L597.9 186.4L597.9 186.4L605.9 171.8L588.1 170.9L588.1 170.9L592.6 154.9L575.1 157.9L575.1 157.9L576.0 141.3L559.6 148.1L559.6 148.1L556.7 131.7L542.2 142.1L542.2 142.1L535.8 126.7L524.0 140.0L524.0 140.0L514.3 126.5L505.8 142.1L505.8 142.1L493.3 131.0L488.4 148.1L488.4 148.1L473.8 140.1L472.9 157.9L472.9 157.9L456.9 153.4L459.9 170.9L459.9 170.9L443.3 170.0L450.1 186.4L450.1 186.4L433.7 189.3L444.1 203.8L444.1 203.8L428.7 210.2L442.0 222.0L442.0 222.0L428.5 231.7L444.1 240.2L444.1 240.2L433.0 252.7L450.1 257.6L450.1 257.6L442.1 272.2L459.9 273.1L459.9 273.1L455.4 289.1L472.9 286.1L472.9 286.1L472.0 302.7L488.4 295.9L488.4 295.9L491.3 312.3L505.8 301.9L505.8 301.9L512.2 317.3L524.0 304.0L524.0 304.0L533.7 317.5L542.2 301.9L542.2 301.9L554.7 313.0L559.6 295.9L559.6 295.9L574.2 303.9L575.1 286.1L575.1 286.1L591.1 290.6L588.1 273.1L588.1 273.1L604.7 274.0L597.9 257.6L597.9 257.6L614.3 254.7L603.9 240.2L603.9 240.2L619.3 233.8L606.0 222.0Z" fill="url(#steel)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+    <circle cx="524.0" cy="222.0" r="80.0" fill="none" stroke="#FFFFFF" stroke-opacity="1.00" stroke-width="1.89"/>
+    <circle cx="524.0" cy="222.0" r="53.8" fill="#E7ECF3" stroke="#0F4C81" stroke-opacity="0.96" stroke-width="1.30"/>
+    <circle cx="524.0" cy="222.0" r="28.8" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+    <circle cx="524.0" cy="222.0" r="18.2" fill="none" stroke="#0F4C81" stroke-opacity="0.72" stroke-width="1.20"/>
+    <g fill="#F1F5F9" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <circle cx="568.2" cy="222.0" r="6"/>
+      <circle cx="524.0" cy="177.8" r="6"/>
+      <circle cx="479.8" cy="222.0" r="6"/>
+      <circle cx="524.0" cy="266.2" r="6"/>
+    </g>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="524.0" y="378.0" text-anchor="middle" font-size="15" letter-spacing="0.9" fill-opacity="1.00" font-weight="700">VIEW B · SHREDDER DISC</text>
+      <text x="524.0" y="397.0" text-anchor="middle" font-size="12" letter-spacing="0.4" fill-opacity="1.00">TOOTH PROFILE TO DRAWING</text>
+    </g>
+  </g>
+  <g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30" stroke-dasharray="14 5 4 5">
+      <path d="M672.0 224.0H948.0"/>
+    </g>
+    <path d="M690.0 190.0L758.6 206.0L792.9 190.0L792.9 206.0L827.1 190.0L827.1 206.0L861.4 190.0L861.4 206.0L895.7 190.0L895.7 206.0L930.0 190.0L930.0 206.0L930.0 190.0L930.0 206.0L930.0 190.0L930.0 258.0L690.0 258.0Z" fill="url(#steel)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+    <path d="M690.0 258.0H930.0L918.0 268.0H702.0Z" fill="url(#edge)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30"/>
+    <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <rect x="717.3" y="210.0" width="52" height="12" rx="6"/>
+      <rect x="784.0" y="210.0" width="52" height="12" rx="6"/>
+      <rect x="850.7" y="210.0" width="52" height="12" rx="6"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.32">
+      <path d="M742.0 272.0L712.0 292.0"/>
+    </g>
+    <text x="716.0" y="298.0" text-anchor="start" font-family="ui-monospace, monospace" font-size="13" fill="#0F4C81" fill-opacity="1.00" font-weight="700">HOOK DEPTH</text>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <path d="M690.0 274.0V290.0"/>
+      <path d="M930.0 274.0V290.0"/>
+      <path d="M690.0 284.0H930.0" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    </g>
+    <text x="810.0" y="306.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0F4C81" fill-opacity="1.00" font-weight="600">LENGTH TO DRAWING</text>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="810.0" y="392.0" text-anchor="middle" font-size="15" letter-spacing="0.9" fill-opacity="1.00" font-weight="700">VIEW C · HOOKED SHREDDER BLADE</text>
+      <text x="810.0" y="411.0" text-anchor="middle" font-size="12" letter-spacing="0.4" fill-opacity="1.00">HOOK DEPTH TO DRAWING</text>
+    </g>
+  </g>
+  <g>
+    <rect x="676" y="452" width="320" height="86" fill="#FFFFFF" fill-opacity="1.00" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.89"/>
+    <path d="M676 478H996M676 508H996M836 478V538" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="686" y="470" font-size="11" letter-spacing="1.2" fill-opacity="1.00" font-weight="700">DRAWING</text>
+      <text x="686" y="497" font-size="15" letter-spacing="0.8" fill-opacity="1.00" font-weight="700">RUBBER &amp; TIRE</text>
+      <text x="846" y="470" font-size="11" letter-spacing="1.2" fill-opacity="1.00" font-weight="700">SCALE</text>
+      <text x="846" y="497" font-size="15" letter-spacing="0.8" fill-opacity="1.00" font-weight="700">NTS</text>
+      <text x="686" y="531" font-size="11" letter-spacing="1" fill-opacity="1.00" font-weight="700">GRADES</text>
+      <text x="746" y="531" font-size="12" letter-spacing="0.6" fill-opacity="1.00">D2 · SKD11</text>
+      <text x="846" y="531" font-size="12" letter-spacing="0.6" fill-opacity="1.00">M2 HSS · CARBIDE</text>
+    </g>
+  </g>
+
+  <g font-family="ui-monospace, monospace" fill="#0F4C81">
+    <text x="46" y="470" font-size="13" letter-spacing="1.2" fill-opacity="1.00" font-weight="700">NOTES</text>
+    <text x="46" y="490" font-size="12" letter-spacing="0.2" fill-opacity="1.00">1. GEOMETRY SHOWN IS THE PRODUCTION FORM — NOT A STOCK SIZE.</text>
+    <text x="46" y="508" font-size="12" letter-spacing="0.2" fill-opacity="1.00">2. FINAL SIZE, ANGLE, HARDNESS AND TOLERANCE ARE CONFIRMED FROM THE DRAWING.</text>
+    <text x="46" y="526" font-size="12" letter-spacing="0.2" fill-opacity="1.00">3. GRAPHICAL CONTENT ONLY — NO INVENTORY DIMENSION IS PUBLISHED ON THIS SHEET.</text>
+  </g>
+</svg>

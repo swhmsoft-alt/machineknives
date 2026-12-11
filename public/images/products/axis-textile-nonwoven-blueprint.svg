@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576" width="1024" height="576" role="img" aria-label="Technical CAD blueprint of textile and non-woven cutting blade geometries: a round cross-cut knife, a toothed slitter disc and a straight fibre cutting knife, all dimensioned to the buyer drawing.">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0F4C81" stroke-opacity="0.11" stroke-width="1.45"/>
+    </pattern>
+    <pattern id="grid-lg" width="160" height="160" patternUnits="userSpaceOnUse">
+      <rect width="160" height="160" fill="url(#grid)"/>
+      <path d="M160 0H0V160" fill="none" stroke="#0F4C81" stroke-opacity="0.22" stroke-width="1.45"/>
+    </pattern>
+    <linearGradient id="steel" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="38%" stop-color="#D7DFE9"/>
+      <stop offset="62%" stop-color="#B7C3D1"/>
+      <stop offset="100%" stop-color="#8FA0B4"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="45%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1L10 5L0 9Z" fill="#0F4C81" fill-opacity="1.00"/>
+    </marker>
+  </defs>
+  <rect width="1024" height="576" fill="#F8FAFC"/>
+  <rect width="1024" height="576" fill="url(#grid-lg)"/>
+  <rect x="16" y="16" width="992" height="544" fill="none" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.17"/>
+  <rect x="28" y="28" width="968" height="520" fill="none" stroke="#0F4C81" stroke-opacity="0.43" stroke-width="1.45"/>
+
+  <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.74">
+    <path d="M28 52h22M39 41v22"/>
+    <path d="M996 52h-22M985 41v22"/>
+    <path d="M28 524h22M39 513v22"/>
+    <path d="M996 524h-22M985 513v22"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0F4C81">
+    <text x="46" y="58" font-size="17" letter-spacing="2.2" fill-opacity="1.00" font-weight="700">TEXTILE &amp; NON-WOVEN CUTTING BLADES — GENERAL ARRANGEMENT</text>
+    <text x="46" y="80" font-size="11" letter-spacing="1.2" fill-opacity="1.00">CROSS-CUTTER, SLITTER AND FIBRE CUTTING FORMS · EDGE GEOMETRY MATCHED TO THE WEB</text>
+  </g>
+  <g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30" stroke-dasharray="14 5 4 5">
+      <path d="M212.0 112.0V332.0"/>
+      <path d="M102.0 222.0H322.0"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <path d="M212.0 126.0V110.0"/>
+      <path d="M212.0 318.0V334.0"/>
+      <path d="M212.0 110.0V334.0" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    </g>
+    <text x="206.0" y="356.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0F4C81" fill-opacity="1.00" font-weight="600">OD TO DRAWING</text>
+    <circle cx="212.0" cy="222.0" r="96.0" fill="url(#steel)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.74"/>
+    <circle cx="212.0" cy="222.0" r="87.0" fill="none" stroke="#FFFFFF" stroke-opacity="1.00" stroke-width="1.89"/>
+    <circle cx="212.0" cy="222.0" r="59.5" fill="none" stroke="#0F4C81" stroke-opacity="0.84" stroke-width="1.20" stroke-dasharray="4 3"/>
+    <circle cx="212.0" cy="222.0" r="28.8" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+    <circle cx="212.0" cy="222.0" r="18.2" fill="none" stroke="#0F4C81" stroke-opacity="0.72" stroke-width="1.20"/>
+    <g fill="#F1F5F9" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <circle cx="256.2" cy="222.0" r="6"/>
+      <circle cx="212.0" cy="177.8" r="6"/>
+      <circle cx="167.8" cy="222.0" r="6"/>
+      <circle cx="212.0" cy="266.2" r="6"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.32">
+      <path d="M281.1 152.9L260.0 174.0"/>
+    </g>
+    <text x="285.0" y="152.9" text-anchor="start" font-family="ui-monospace, monospace" font-size="13" fill="#0F4C81" fill-opacity="1.00" font-weight="700">R</text>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="212.0" y="378.0" text-anchor="middle" font-size="15" letter-spacing="0.9" fill-opacity="1.00" font-weight="700">VIEW A · ROUND CROSS-CUT KNIFE</text>
+      <text x="212.0" y="397.0" text-anchor="middle" font-size="12" letter-spacing="0.4" fill-opacity="1.00">BORE TO DRAWING</text>
+    </g>
+  </g>
+  <g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30" stroke-dasharray="14 5 4 5">
+      <path d="M524.0 112.0V332.0"/>
+      <path d="M414.0 222.0H634.0"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <path d="M524.0 126.0V110.0"/>
+      <path d="M524.0 318.0V334.0"/>
+      <path d="M524.0 110.0V334.0" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    </g>
+    <text x="518.0" y="356.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0F4C81" fill-opacity="1.00" font-weight="600">OD TO DRAWING</text>
+    <path d="M608.0 222.0L619.5 212.6L606.4 205.6L606.4 205.6L615.9 194.1L601.6 189.9L601.6 189.9L608.7 176.7L593.8 175.3L593.8 175.3L598.2 161.1L583.4 162.6L583.4 162.6L584.9 147.8L570.7 152.2L570.7 152.2L569.3 137.3L556.1 144.4L556.1 144.4L551.9 130.1L540.4 139.6L540.4 139.6L533.4 126.5L524.0 138.0L524.0 138.0L514.6 126.5L507.6 139.6L507.6 139.6L496.1 130.1L491.9 144.4L491.9 144.4L478.7 137.3L477.3 152.2L477.3 152.2L463.1 147.8L464.6 162.6L464.6 162.6L449.8 161.1L454.2 175.3L454.2 175.3L439.3 176.7L446.4 189.9L446.4 189.9L432.1 194.1L441.6 205.6L441.6 205.6L428.5 212.6L440.0 222.0L440.0 222.0L428.5 231.4L441.6 238.4L441.6 238.4L432.1 249.9L446.4 254.1L446.4 254.1L439.3 267.3L454.2 268.7L454.2 268.7L449.8 282.9L464.6 281.4L464.6 281.4L463.1 296.2L477.3 291.8L477.3 291.8L478.7 306.7L491.9 299.6L491.9 299.6L496.1 313.9L507.6 304.4L507.6 304.4L514.6 317.5L524.0 306.0L524.0 306.0L533.4 317.5L540.4 304.4L540.4 304.4L551.9 313.9L556.1 299.6L556.1 299.6L569.3 306.7L570.7 291.8L570.7 291.8L584.9 296.2L583.4 281.4L583.4 281.4L598.2 282.9L593.8 268.7L593.8 268.7L608.7 267.3L601.6 254.1L601.6 254.1L615.9 249.9L606.4 238.4L606.4 238.4L619.5 231.4L608.0 222.0Z" fill="url(#steel)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+    <circle cx="524.0" cy="222.0" r="87.0" fill="none" stroke="#FFFFFF" stroke-opacity="1.00" stroke-width="1.89"/>
+    <circle cx="524.0" cy="222.0" r="57.6" fill="none" stroke="#0F4C81" stroke-opacity="0.84" stroke-width="1.20" stroke-dasharray="4 3"/>
+    <circle cx="524.0" cy="222.0" r="28.8" fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+    <circle cx="524.0" cy="222.0" r="18.2" fill="none" stroke="#0F4C81" stroke-opacity="0.72" stroke-width="1.20"/>
+    <g fill="#F1F5F9" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <circle cx="568.2" cy="222.0" r="6"/>
+      <circle cx="524.0" cy="177.8" r="6"/>
+      <circle cx="479.8" cy="222.0" r="6"/>
+      <circle cx="524.0" cy="266.2" r="6"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="2.32">
+      <path d="M587.4 158.6L568.2 177.8"/>
+    </g>
+    <text x="591.2" y="158.6" text-anchor="start" font-family="ui-monospace, monospace" font-size="13" fill="#0F4C81" fill-opacity="1.00" font-weight="700">R</text>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="524.0" y="378.0" text-anchor="middle" font-size="15" letter-spacing="0.9" fill-opacity="1.00" font-weight="700">VIEW B · SLITTER DISC</text>
+      <text x="524.0" y="397.0" text-anchor="middle" font-size="12" letter-spacing="0.4" fill-opacity="1.00">TOOTH COUNT TO DRAWING</text>
+    </g>
+  </g>
+  <g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30" stroke-dasharray="14 5 4 5">
+      <path d="M672.0 224.0H948.0"/>
+    </g>
+    <path d="M690.0 190.0H930.0L942.0 180.0H702.0Z" fill="#CBD5E1" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30"/>
+    <path d="M690.0 190.0H930.0V258.0H690.0Z" fill="url(#steel)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.74"/>
+    <path d="M690.0 258.0H930.0L918.0 268.0H702.0Z" fill="url(#edge)" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30"/>
+    <g fill="#EEF2F7" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <rect x="717.3" y="218.0" width="52" height="12" rx="6"/>
+      <rect x="784.0" y="218.0" width="52" height="12" rx="6"/>
+      <rect x="850.7" y="218.0" width="52" height="12" rx="6"/>
+    </g>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <path d="M736.0 268.0V286.0"/>
+      <path d="M736.0 286.0A 16 16 0 0 0 748.0 279.0"/>
+    </g>
+    <text x="754.0" y="288.0" font-family="ui-monospace, monospace" font-size="11" fill="#0F4C81" fill-opacity="1.00" font-weight="600">BEVEL ANGLE</text>
+    <g stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.30">
+      <path d="M690.0 274.0V290.0"/>
+      <path d="M930.0 274.0V290.0"/>
+      <path d="M690.0 284.0H930.0" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    </g>
+    <text x="810.0" y="306.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#0F4C81" fill-opacity="1.00" font-weight="600">LENGTH TO DRAWING</text>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="810.0" y="392.0" text-anchor="middle" font-size="15" letter-spacing="0.9" fill-opacity="1.00" font-weight="700">VIEW C · FIBRE CUTTING KNIFE</text>
+      <text x="810.0" y="411.0" text-anchor="middle" font-size="12" letter-spacing="0.4" fill-opacity="1.00">MOUNTING SLOTS TO DRAWING</text>
+    </g>
+  </g>
+  <g>
+    <rect x="676" y="452" width="320" height="86" fill="#FFFFFF" fill-opacity="1.00" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.89"/>
+    <path d="M676 478H996M676 508H996M836 478V538" stroke="#0F4C81" stroke-opacity="1.00" stroke-width="1.59"/>
+    <g font-family="ui-monospace, monospace" fill="#0F4C81">
+      <text x="686" y="470" font-size="11" letter-spacing="1.2" fill-opacity="1.00" font-weight="700">DRAWING</text>
+      <text x="686" y="497" font-size="15" letter-spacing="0.8" fill-opacity="1.00" font-weight="700">TEXTILE &amp; NON-WOVEN</text>
+      <text x="846" y="470" font-size="11" letter-spacing="1.2" fill-opacity="1.00" font-weight="700">SCALE</text>
+      <text x="846" y="497" font-size="15" letter-spacing="0.8" fill-opacity="1.00" font-weight="700">NTS</text>
+      <text x="686" y="531" font-size="11" letter-spacing="1" fill-opacity="1.00" font-weight="700">GRADES</text>
+      <text x="746" y="531" font-size="12" letter-spacing="0.6" fill-opacity="1.00">D2 · SKD11</text>
+      <text x="846" y="531" font-size="12" letter-spacing="0.6" fill-opacity="1.00">M2 HSS · CARBIDE</text>
+    </g>
+  </g>
+
+  <g font-family="ui-monospace, monospace" fill="#0F4C81">
+    <text x="46" y="470" font-size="13" letter-spacing="1.2" fill-opacity="1.00" font-weight="700">NOTES</text>
+    <text x="46" y="490" font-size="12" letter-spacing="0.2" fill-opacity="1.00">1. GEOMETRY SHOWN IS THE PRODUCTION FORM — NOT A STOCK SIZE.</text>
+    <text x="46" y="508" font-size="12" letter-spacing="0.2" fill-opacity="1.00">2. FINAL SIZE, ANGLE, HARDNESS AND TOLERANCE ARE CONFIRMED FROM THE DRAWING.</text>
+    <text x="46" y="526" font-size="12" letter-spacing="0.2" fill-opacity="1.00">3. GRAPHICAL CONTENT ONLY — NO INVENTORY DIMENSION IS PUBLISHED ON THIS SHEET.</text>
+  </g>
+</svg>
