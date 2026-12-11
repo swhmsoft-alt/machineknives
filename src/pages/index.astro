@@ -53,6 +53,22 @@ const heroImage = {
   alt: 'CNC cutting head over a flat steel sheet, sparks thrown from the cut line',
 };
 
+// Hero eyebrow positioning tag (above the H1).
+const heroEyebrow = 'PRINT-TO-PART · CMM REVERSE ENGINEERING · 1-PC MOQ';
+
+// Compact 3-column metric strip rendered below the hero CTA buttons.
+const heroSpecStrip = [
+  { title: 'MOQ: 1 PC', subtitle: 'Prototypes to Production' },
+  { title: 'Flatness ≤ 0.01 mm', subtitle: 'Precision Ground' },
+  { title: 'Batch Evidence', subtitle: 'CMM & EN 10204 3.1 MTC' },
+];
+
+// Engineering overlay badges on the hero image (real HTML text).
+const heroImageBadges = {
+  topLeft: 'OD 60–600 mm',
+  bottomRight: 'Flatness ≤ 0.01 mm · HRC 58–62',
+};
+
 const inspectionItems: Item[] = HOME_INSPECTION.items.map((item) => ({
   number: item.number,
   title: item.title,
@@ -133,7 +149,16 @@ const materialTable = {
 
 <Layout metadata={metadata}>
   <!-- M1 · Hero -->
-  <Hero title={HOME_HERO.h1} subtitle={HOME_HERO.intro} actions={heroActions} image={heroImage} />
+  <Hero
+    title={HOME_HERO.h1}
+    subtitle={HOME_HERO.intro}
+    actions={heroActions}
+    image={heroImage}
+    eyebrow={heroEyebrow}
+    specStrip={heroSpecStrip}
+    imageBadges={heroImageBadges}
+    balanced
+  />
 
   <!-- M14 · Entity entry matrix — shape / duty / steel -->
   <HomeEntityMatrix

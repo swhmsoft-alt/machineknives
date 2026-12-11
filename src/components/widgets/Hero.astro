@@ -14,16 +14,28 @@ const {
   // Optional engineering spec strip rendered below the main grid.
   // Each entry: { label, value } — e.g. HRC, Lead time, Tolerance.
   specs,
+  // Optional uppercase positioning tag rendered directly above the <h1>.
+  eyebrow,
+  // Optional compact 3-column metric strip rendered below the CTA buttons
+  // inside the text column. Each entry: { title, subtitle }.
+  specStrip,
+  // Optional HTML overlay badges on the hero image.
+  // Each entry: { topLeft?, bottomRight? }.
+  imageBadges,
+  // Opt-in: make the image column stretch to the full height of the text
+  // column on desktop so the two columns share one baseline.
+  balanced = false,
   id,
 } = Astro.props;
 ---
 
 <section class="relative not-prose hero-section" {...id ? { id } : {}}>
   <div class="relative max-w-7xl mx-auto px-4 md:px-6">
-    <div class="hero-grid">
+    <div class:list={["hero-grid", balanced && "hero-grid--balanced"]}>
       {/* Left: text column */}
       <div class="hero-text">
         {tagline && <p class="hero-eyebrow" set:html={tagline} />}
+        {eyebrow && <p class="hero-eyebrow-tag" set:html={eyebrow} />}
         {title && <h1 class="hero-title" set:html={title} />}
         {subtitle && <p class="hero-subtitle" set:html={subtitle} />}
         {actions && (
@@ -39,27 +51,49 @@ const {
             )}
           </div>
         )}
+        {specStrip && specStrip.length > 0 && (
+          <dl class="hero-metric-strip">
+            {specStrip.map(({ title: metricTitle, subtitle: metricSubtitle }) => (
+              <div class="hero-metric">
+                <dt class="hero-metric-title" set:html={metricTitle} />
+                <dd class="hero-metric-subtitle" set:html={metricSubtitle} />
+              </div>
+            ))}
+          </dl>
+        )}
         {content && <Fragment set:html={content} />}
       </div>
 
       {/* Right: image column */}
       {image && (
         <div class="hero-image">
-          {typeof image === "string" ? (
-            <Fragment set:html={image} />
-          ) : (
-            <Image
-              class="hero-img-el"
-              widths={[400, 768, 1024]}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              loading="eager"
-              fetchpriority="high"
-              width={1024}
-              height={576}
-              format="webp"
-              {...image}
-            />
-          )}
+          <div class="hero-image-frame">
+            {typeof image === "string" ? (
+              <Fragment set:html={image} />
+            ) : (
+              <Image
+                class="hero-img-el"
+                widths={[400, 768, 1024]}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                loading="eager"
+                fetchpriority="high"
+                width={1024}
+                height={576}
+                format="webp"
+                {...image}
+              />
+            )}
+            {imageBadges && (imageBadges.topLeft || imageBadges.bottomRight) && (
+              <div class="hero-badges" aria-hidden="false">
+                {imageBadges.topLeft && (
+                  <span class="hero-badge hero-badge--tl">{imageBadges.topLeft}</span>
+                )}
+                {imageBadges.bottomRight && (
+                  <span class="hero-badge hero-badge--br">{imageBadges.bottomRight}</span>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -110,12 +144,113 @@ const {
     display: flex;
     justify-content: center;
   }
+  .hero-image-frame {
+    position: relative;
+    width: 100%;
+  }
   .hero-img-el {
     width: 100%;
     height: auto;
     border: 1px solid var(--aw-color-rule);
     border-radius: var(--aw-radius-sm);
     background-color: var(--aw-color-surface);
+  }
+
+  /* === Balanced variant (opt-in, homepage hero) ===
+   * The image column stretches to the full height of the text column so the
+   * two columns share one baseline and no whitespace is left underneath. */
+  .hero-grid--balanced {
+    align-items: stretch;
+  }
+  .hero-grid--balanced .hero-image {
+    align-items: stretch;
+  }
+  .hero-grid--balanced .hero-image-frame {
+    display: flex;
+    min-height: 380px;
+    aspect-ratio: 4 / 3;
+  }
+  .hero-grid--balanced .hero-img-el {
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (min-width: 768px) {
+    .hero-grid--balanced .hero-image-frame {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+  }
+
+  /* === Eyebrow positioning tag (above the H1) === */
+  .hero-eyebrow-tag {
+    margin-bottom: 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--aw-color-accent);
+    font-feature-settings: 'tnum';
+  }
+
+  /* === Compact 3-column metric strip (below the CTA buttons) === */
+  .hero-metric-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--aw-color-rule);
+  }
+  @media (min-width: 640px) {
+    .hero-metric-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .hero-metric-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--aw-color-graphite);
+    font-feature-settings: 'tnum';
+  }
+  .hero-metric-subtitle {
+    margin: 0.15rem 0 0;
+    font-size: 0.8rem;
+    color: var(--aw-color-graphite-700);
+  }
+
+  /* === Engineering overlay badges on the hero image === */
+  .hero-badges {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero-badge {
+    position: absolute;
+    display: inline-block;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-feature-settings: 'tnum';
+    font-variant-numeric: tabular-nums;
+    color: var(--aw-color-graphite);
+    background-color: color-mix(in srgb, var(--aw-color-paper) 88%, transparent);
+    border: 1px solid var(--aw-color-rule);
+    border-radius: var(--aw-radius-sm);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  }
+  .hero-badge--tl {
+    top: 0.85rem;
+    left: 0.85rem;
+  }
+  .hero-badge--br {
+    right: 0.85rem;
+    bottom: 0.85rem;
   }
 
   .hero-eyebrow {
