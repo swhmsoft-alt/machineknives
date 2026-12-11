@@ -14,35 +14,64 @@ const {
   isDark = false,
   classes = {},
   bg = await Astro.slots.render("bg"),
+  /**
+   * "default" — centred loose column of values with hairline separators.
+   * "spec-grid" — engineering spec nameplate: a 1px ruled grid of cells,
+   * left-aligned, numbered 01 / 02 / 03, single-line values.
+   */
+  variant = "default",
 } = Astro.props;
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto stats-section ${classes?.container ?? ""}`} bg={bg}>
-  <Headline title={title} subtitle={subtitle} tagline={tagline} />
-  <div class="flex flex-wrap justify-center -m-4 text-center">
-    {
-      stats &&
-        stats.map(({ amount, title: statTitle, icon }) => (
-          <div class="stats-item p-4 md:w-1/4 sm:w-1/2 w-full min-w-[220px] text-center">
-            {icon && (
-              <div class="flex items-center justify-center mx-auto mb-3">
-                <Icon name={icon} class="w-7 h-7" style="color: var(--aw-color-graphite-700)" />
-              </div>
-            )}
-            {amount && (
-              <div class="stats-amount font-heading">
-                {amount}
-              </div>
-            )}
-            {statTitle && (
-              <div class="stats-label">
-                {statTitle}
-              </div>
-            )}
-          </div>
-        ))
-    }
-  </div>
+  {
+    variant === "spec-grid" ? (
+      <>
+        <Headline title={title} subtitle={subtitle} tagline={tagline} classes={{ container: "max-w-3xl mb-8 md:mb-8" }} />
+        <div class="stats-spec-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#D8D5CE]">
+          {stats.map(({ amount, title: statTitle }, idx) => (
+            <div class="spec-cell border-r border-b border-[#D8D5CE] p-6 lg:p-8 text-left">
+              <div class="font-mono text-xs text-neutral-400 mb-4">{String(idx + 1).padStart(2, "0")}</div>
+              {amount && (
+                <div class="spec-amount font-heading text-3xl lg:text-4xl font-bold tracking-tight whitespace-nowrap">
+                  {amount}
+                </div>
+              )}
+              {statTitle && <div class="stats-label mt-2">{statTitle}</div>}
+            </div>
+          ))}
+        </div>
+      </>
+    ) : (
+      <>
+        <Headline title={title} subtitle={subtitle} tagline={tagline} />
+        <div class="flex flex-wrap justify-center -m-4 text-center">
+          {
+            stats &&
+              stats.map(({ amount, title: statTitle, icon }) => (
+                <div class="stats-item p-4 md:w-1/4 sm:w-1/2 w-full min-w-[220px] text-center">
+                  {icon && (
+                    <div class="flex items-center justify-center mx-auto mb-3">
+                      <Icon name={icon} class="w-7 h-7" style="color: var(--aw-color-graphite-700)" />
+                    </div>
+                  )}
+                  {amount && (
+                    <div class="stats-amount font-heading">
+                      {amount}
+                    </div>
+                  )}
+                  {statTitle && (
+                    <div class="stats-label">
+                      {statTitle}
+                    </div>
+                  )}
+                </div>
+              ))
+          }
+        </div>
+      </>
+    )
+  }
 </WidgetWrapper>
 
 <style>
@@ -71,6 +100,18 @@ const {
     color: var(--aw-color-graphite-700);
     font-feature-settings: 'tnum';
     /* sentence case — no uppercase, no heavy tracking */
+  }
+
+  /* === Stats: engineering spec nameplate variant ===
+   * "spec-grid" renders the values as a ruled 1px grid of left-aligned
+   * cells (see the grid markup). The main value is tightened so that
+   * every amount stays on a single line and shares one baseline across
+   * the row — "Per batch" used to wrap and break the alignment. */
+
+  .stats-spec-grid .spec-amount {
+    line-height: 1.05;
+    color: var(--aw-color-graphite);
+    font-feature-settings: 'tnum', 'ss01';
   }
 
   .stats-item {

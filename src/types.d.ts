@@ -288,6 +288,12 @@ export interface Team extends Omit<Headline, 'classes'>, Widget {
 
 export interface Stats extends Omit<Headline, 'classes'>, Widget {
   stats?: Array<Stat>;
+  /**
+   * "default" — centred loose column of values with hairline separators.
+   * "spec-grid" — engineering spec nameplate: 1px ruled grid of cells,
+   * left-aligned, numbered 01 / 02 / 03, single-line values.
+   */
+  variant?: 'default' | 'spec-grid';
 }
 
 export interface Pricing extends Omit<Headline, 'classes'>, Widget {
